@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Lưu người thân tin cậy để gọi nhanh khi gặp tình huống đáng ngờ." />
+  <title>Lá Chắn Số | Người thân tin cậy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/home-cards.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/charcount.css">
+  <link rel="stylesheet" href="css/pages/trusted-contacts.css">
+</head>
+
+<body class="has-tabbar">
+  <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m5 12 14 0m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m19 12-14 0m6-6-6 6 6 6" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v.2" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.4 2.2 18.7a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+      <path d="M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M21 16v3a2 2 0 0 1-2 2C9.6 21 3 14.4 3 5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 1.8L8 11a15 15 0 0 0 5 5l1.9-1.9a2 2 0 0 1 1.8-.6l2.6.5A2 2 0 0 1 21 16Z" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7 .3l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7-.3l-2 2a5 5 0 0 0 7 7L13 18" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20m-15 5h4" />
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1L3 20l1.8-5.1a7.5 7.5 0 1 1 15.2-3.4Z" />
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-9.6 9.6a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L8.6 18.3a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-7h6v7" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.8L3 9m0-6v6h6M4 13a8 8 0 0 0 14.4 4.8L21 15m0 6v-6h-6" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h14" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.2.7 3.5 2.8 3.5 6" />
+    </symbol>
+    <symbol id="icon-wifi-off" viewBox="0 0 24 24">
+      <path
+        d="m3 3 18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 9a15 15 0 0 1 4.2-2.7M22 9a15 15 0 0 0-11-3.9M12 20h.01" />
+    </symbol>
+  </svg>
+  <div class="site-shell">
+    <div data-lcs-header-slot></div>
+    <main class="acct-wrap" id="main">
+      <div class="acct-card"><span class="acct-eyebrow">Thiết lập người thân</span>
+        <h1>Người thân tin cậy</h1>
+        <p class="lead">Khi nhận cuộc gọi hay tin nhắn lạ, bạn có thể gọi ngay cho người thân ở trang <a
+            href="ask-family.html" style="color:#00539c;font-weight:700">Hỏi người thân</a> để cùng kiểm tra trước khi
+          làm theo.</p>
+        <div id="f09-root" aria-live="polite"></div>
+      </div>
+      <div class="notice-local"><svg class="ic" aria-hidden="true">
+          <use href="#icon-lock"></use>
+        </svg><span id="store-note">Danh sách chỉ lưu trong trình duyệt này, gắn với tài khoản đang đăng nhập.</span>
+      </div>
+    </main>
+  </div>
+  <script>
+    var ICON = function (n) { return '<svg class="ic" aria-hidden="true"><use href="#icon-' + n + '"></use></svg>' };
+    var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) };
+    (function () {
+      var root = document.getElementById("f09-root"), MAX = 10, armed = null, edit = null, ferr = {}, keep = { name: "", phone: "", preferred: false }, ok = "";
+      function norm(v) { var s = String(v || "").trim(); if (!/^[+0-9\s().-]+$/.test(s)) return null; var n = s.replace(/[\s().-]/g, ""); if (/^0[35789]\d{8}$/.test(n)) return "+84" + n.slice(1); if (/^\+84[35789]\d{8}$/.test(n)) return n; return null }
+      function show(p) { var n = norm(p); if (!n) return esc(p); var d = "0" + n.slice(3); return d.slice(0, 4) + " " + d.slice(4, 7) + " " + d.slice(7) }
+      function list() { return LCS.contacts().filter(function (c) { return c && c.name && norm(c.phone) }) }
+      function save(l) { if (!LCS.saveContacts(l)) { ok = ""; ferr.form = "Trình duyệt đang chặn lưu dữ liệu nên chưa lưu được."; return false } return true }
+      function render(focus) {
+        var nt = document.getElementById("store-note"); if (nt) nt.innerHTML = LCS.mode() === "server" ? "<strong>Lưu trên máy chủ Lá Chắn Số.</strong> Danh sách người thân gắn với tài khoản của bạn, số điện thoại được mã hóa. Số điện thoại chỉ được dùng khi bạn bấm Gọi hoặc Nhắn tin." : "Danh sách chỉ lưu trong trình duyệt này, gắn với tài khoản đang đăng nhập. Số điện thoại chỉ được dùng khi bạn bấm Gọi hoặc Nhắn tin.";
+        var a = LCS.session();
+        if (!a) { root.innerHTML = '<div class="empty-c"><strong>Đăng nhập để lưu người thân</strong>Mỗi tài khoản có danh sách người thân riêng. Bạn vẫn có thể dùng trang Hỏi người thân mà không cần đăng nhập.</div><div class="acct-actions"><a class="btn btn-primary" href="account.html?next=F09">' + ICON("lock") + ' Đăng nhập</a><a class="btn btn-secondary" href="account.html?next=F09&tab=register">Tạo tài khoản</a><a class="btn btn-secondary" href="ask-family.html">' + ICON("phone") + ' Hỏi người thân</a></div>'; return }
+        var l = list(), full = l.length >= MAX;
+        var rows = l.length ? '<ul class="contact-list" aria-label="Người thân đã lưu">' + l.map(function (c, i) { return '<li class="contact-row"><span class="av">' + ICON("users") + '</span><span class="who"><strong>' + esc(c.name) + (c.preferred ? '<span class="pref">Ưu tiên</span>' : '') + '</strong><small>' + show(c.phone) + '</small></span><span class="row-acts"><a class="call" href="tel:' + esc(norm(c.phone)) + '" aria-label="Gọi ' + esc(c.name) + '">' + ICON("phone") + ' Gọi</a>' + (c.preferred ? '' : '<button type="button" data-pref="' + i + '">Đặt ưu tiên</button>') + '<button type="button" data-edit="' + i + '" aria-label="Sửa ' + esc(c.name) + '"' + (edit === i ? ' aria-pressed="true"' : '') + '>Sửa</button><button type="button" class="danger' + (armed === i ? " armed" : "") + '" data-del="' + i + '" aria-label="' + (armed === i ? "Bấm lần nữa để xóa " : "Xóa ") + esc(c.name) + '">' + (armed === i ? "Bấm lần nữa để xóa" : "Xóa") + '</button></span></li>' }).join("") + '</ul>'
+          : '<div class="empty-c"><strong>Chưa có người thân nào</strong>Thêm ít nhất một người bạn tin tưởng, ví dụ con cái, anh chị em hoặc cán bộ Đoàn ở địa phương.</div>';
+        var f = function (id, label, type, ac, hint, ex) { var e = ferr[id]; return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" type="' + type + '" autocomplete="' + ac + '" value="' + esc(keep[id]) + '"' + (e ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : '') + (ex || "") + '/>' + (e ? '<span class="err" id="' + id + '-e">' + esc(e) + '</span>' : hint ? '<span class="hint">' + hint + '</span>' : '') + '</div>' };
+        root.innerHTML = '<p style="margin:0 0 12px;color:#3a4560;font-size:14px">Tài khoản: <strong>' + esc(a.name) + '</strong> · ' + l.length + '/' + MAX + ' người thân</p>' + rows + (ok ? '<div class="form-ok" role="status" style="margin-bottom:14px">' + esc(ok) + '</div>' : '') +
+          '<div class="add-box" id="add-box"><h2>' + (edit !== null ? 'Sửa người thân' : 'Thêm người thân') + '</h2>' + (full && edit === null ? '<p class="hint">Đã đủ ' + MAX + ' người. Xóa bớt để thêm người mới.</p>' :
+            '<form class="acct-form" id="f-add" novalidate>' + f("name", "Tên hoặc cách gọi", "text", "off", "Ví dụ: Con gái, Anh Hai.", ' maxlength="50"') + f("phone", "Số di động", "tel", "tel", "Số di động Việt Nam 10 chữ số (09…, 03…). Dán số dạng +84 sẽ tự chuyển.", ' inputmode="numeric" pattern="[0-9]*" maxlength="10" data-digits="phone" data-cc-min="10"') +
+            '<label class="show-pw"><input type="checkbox" id="preferred" ' + (keep.preferred || !l.length ? "checked" : "") + '/> Đặt làm người ưu tiên</label>' + (ferr.form ? '<div class="form-alert" role="alert">' + esc(ferr.form) + '</div>' : '') + '<div class="acct-actions" style="margin-top:0"><button class="btn btn-primary" type="submit">' + ICON("check-circle") + (edit !== null ? ' Lưu thay đổi' : ' Lưu người thân') + '</button>' + (edit !== null ? '<button class="btn btn-secondary" type="button" id="cancel-edit">Hủy sửa</button>' : '') + '</div></form>') + '</div>' +
+          '<div class="acct-actions"><a class="btn btn-secondary" href="ask-family.html">' + ICON("phone") + ' Mở Hỏi người thân</a></div>';
+        bind(); if (focus) { var t = root.querySelector(focus); if (t) t.focus() }
+      }
+      function bind() {
+        root.querySelectorAll("[data-del]").forEach(function (b) { b.onclick = function () { var i = +b.dataset.del; ok = ""; if (armed !== i) { armed = i; render('[data-del="' + i + '"]'); return } edit = null; keep = { name: "", phone: "", preferred: false }; var l = list(), gone = l.splice(i, 1)[0]; if (gone && gone.preferred && l[0]) l[0].preferred = true; armed = null; if (save(l)) ok = "Đã xóa " + gone.name + "."; render("h1") } });
+        root.querySelectorAll("[data-edit]").forEach(function (b) { b.onclick = function () { var i = +b.dataset.edit, c = list()[i]; if (!c) return; armed = null; ok = ""; ferr = {}; edit = i; keep = { name: c.name, phone: show(c.phone), preferred: !!c.preferred }; render("#name"); var box = document.getElementById("add-box"); if (box) box.scrollIntoView({ block: "center" }) } });
+        var ce = document.getElementById("cancel-edit"); if (ce) ce.onclick = function () { edit = null; ferr = {}; keep = { name: "", phone: "", preferred: false }; render("h1") };
+        root.querySelectorAll("[data-pref]").forEach(function (b) { b.onclick = function () { var i = +b.dataset.pref, l = list(); l.forEach(function (c, k) { c.preferred = k === i }); armed = null; if (save(l)) ok = "Đã đặt " + l[i].name + " làm người ưu tiên."; render() } });
+        var fa = document.getElementById("f-add"); if (fa) fa.onsubmit = function (e) {
+          e.preventDefault(); armed = null; ok = ""; var name = fa.querySelector("#name").value.trim(), phone = fa.querySelector("#phone").value, pref = fa.querySelector("#preferred").checked, n = norm(phone), l = list();
+          keep = { name: name, phone: phone, preferred: pref }; ferr = {};
+          if (name.length < 1 || name.length > 50) ferr.name = "Nhập tên hoặc cách gọi (1–50 ký tự).";
+          if (!n) ferr.phone = "Nhập số di động Việt Nam hợp lệ (10 số hoặc +84)."; else if (l.some(function (c, k) { return k !== edit && norm(c.phone) === n })) ferr.phone = "Số này đã có trong danh sách.";
+          if (ferr.name || ferr.phone) { render(ferr.name ? "#name" : "#phone"); return }
+          if (edit !== null && l[edit]) { if (pref) l.forEach(function (c) { c.preferred = false }); l[edit] = { name: name, phone: n, preferred: pref || (!l.some(function (c, k) { return k !== edit && c.preferred })) }; }
+          else { if (l.length >= MAX) { ferr.form = "Đã đủ " + MAX + " người thân."; render(); return } if (pref || !l.length) l.forEach(function (c) { c.preferred = false }); l.push({ name: name, phone: n, preferred: pref || !l.length }); }
+          var was = edit; if (save(l)) { ok = (was !== null ? "Đã lưu thay đổi cho " : "Đã lưu ") + name + "."; keep = { name: "", phone: "", preferred: false }; edit = null } render("#name")
+        };
+      }
+      window.addEventListener("lcs:auth", function () { armed = null; edit = null; ok = ""; render() });
+      window.addEventListener("lcs:save-error", function (e) { ok = ""; ferr = { form: "Chưa lưu được lên máy chủ: " + e.detail }; render() });
+      render();
+    })();
+  </script>
+  <script src="js/lcs-charcount.js" defer></script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Lá Chắn Số | Tiếp nhận và kiểm duyệt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/pages/moderation.css">
+  <link rel="stylesheet" href="css/pages/moderation-extra.css">
+  <style>
+    .report .category .snip {
+      display: block;
+      font-weight: 500;
+      font-size: 13px;
+      color: #334155;
+      margin-top: 4px;
+      word-break: break-word
+    }
+
+    .report .category .snip.d {
+      color: #64748b;
+      font-weight: 400
+    }
+
+    .evidence-preview {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      margin-top: 8px;
+      border-radius: 10px;
+      border: 1px solid #d6dde8;
+      background: #f4f6fa;
+      object-fit: contain;
+      cursor: zoom-in
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#content">Đến nội dung chính</a>
+  <div data-lcs-header-slot></div>
+  <main id="content" tabindex="-1">
+    <div id="notice" role="status" aria-live="polite"></div>
+    <div id="app"></div>
+  </main>
+  <footer>Trang nội bộ · Không phải kênh tiếp nhận của Công an</footer>
+  <script>'use strict';
+    const $ = s => document.querySelector(s), app = $('#app'), notice = $('#notice');
+    const ST = ['PENDING_VERIFICATION', 'UNDER_REVIEW', 'VERIFIED', 'INSUFFICIENT_EVIDENCE', 'REJECTED'];
+    const labels = ['Chờ xác minh', 'Đang xác minh', 'Đã xác minh', 'Chưa đủ căn cứ', 'Bị từ chối'];
+    const styles = ['pending', 'review', 'verified', 'insufficient', 'rejected'];
+    const cats = { fake_authority: 'Giả danh cơ quan chức năng', fake_job: 'Việc nhẹ, lương cao', phishing: 'Đường dẫn giả mạo', fake_gift: 'Thông báo nhận quà', investment: 'Đầu tư giả mạo', other: 'Khác' };
+    const e = s => String(s ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
+    function who(r, row) { const p = r.reporter; const t = p ? e(p.name || p.username) + ' (@' + e(p.username) + ')' : 'Ẩn danh'; return row ? '<span class="who' + (p ? '' : ' anon') + '">Người báo cáo: ' + t + '</span>' : (p ? t + ' · có tài khoản' : 'Ẩn danh · gửi không đăng nhập') }
+    const badge = s => `<span class="status ${styles[ST.indexOf(s)] || 'insufficient'}">${e(labels[ST.indexOf(s)] || s)}</span>`;
+    const date = s => { const d = new Date(s); return Number.isNaN(+d) ? e(s) : e(d.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Asia/Ho_Chi_Minh' })); };
+    const initialFilters = () => ({ search: '', status: 'all', category: 'all', page: 1 });
+    let role = null, filters = initialFilters(), record = null, screen = 'login', working = false, draft = null, lastView = null, lastId = null;
+    const fail = (status, message) => Object.assign(new Error(message), { status });
+    const demoRows = []; // Đã bỏ hồ sơ mẫu (lần 36): chỉ hiện báo cáo thật người dân gửi
+    const UKEY = 'lcs_reports', ROLE_MAP = { reviewer: 'reviewer', volunteer: 'analyst' };
+    function acct() { return window.LCS ? LCS.session() : null }
+    async function syncUserRows() { let list = []; try { list = window.LCS ? await LCS.reports.reviewList() : [] } catch (err) { throw fail(err.status || 0, err.message) } for (const r of list.slice().reverse()) { if (!r || !ST.includes(r.status)) continue; const i = demoRows.findIndex(x => x.id === r.id); if (i < 0) demoRows.unshift({ ...r, fromF02: true }); else if (demoRows[i].fromF02) demoRows[i] = { ...r, fromF02: true }; } }
+    async function api(path, body) {
+      await new Promise(r => setTimeout(r, 100));
+      if (path === '/login') { const a = acct(); if (!a || ROLE_MAP[a.role] !== body.role) throw fail(401, 'Cần đăng nhập tài khoản cán bộ.'); role = body.role; return { role }; } if (path === '/logout') return { ok: true };
+      if (!role) throw fail(401, 'Vui lòng đăng nhập.');
+      if (role !== 'reviewer') throw fail(403, 'Bạn không có quyền truy cập.');
+      if (path.startsWith('/reports?')) { await syncUserRows(); const q = new URLSearchParams(path.split('?')[1]); let rows = demoRows.filter(r => (q.get('status') === 'all' || q.get('status') === r.status) && (q.get('category') === 'all' || q.get('category') === r.category) && r.reference.toUpperCase().replace(/[^A-Z0-9]/g, '').includes(q.get('search').toUpperCase().replace(/[^A-Z0-9]/g, ''))).sort((a, b) => ST.indexOf(a.status) - ST.indexOf(b.status)); return { items: rows, counts: Object.fromEntries(ST.map(s => [s, demoRows.filter(r => r.status === s).length])), total: rows.length, page: 1, page_size: 20 }; }
+      const m = path.match(/^\/reports\/([\w-]+)(\/decision)?$/); if (!m) throw fail(404, 'Không tìm thấy.'); const r = demoRows.find(x => x.id === m[1]); if (!r) throw fail(404, 'Không tìm thấy hồ sơ.');
+      if (m[2]) { const b = body; if (b.expected_status !== r.status || b.expected_updated_at !== r.updated_at) throw fail(409, 'Hồ sơ đã thay đổi.'); if (!((r.status === ST[0] && b.target === ST[1]) || (r.status === ST[1] && [ST[2], ST[3]].includes(b.target)) || ([ST[0], ST[1]].includes(r.status) && b.target === ST[4]))) throw fail(409, 'Không cho phép chuyển trạng thái.'); if (b.reason.trim().length < 10 || b.reason.length > 500) throw fail(422, 'Lý do từ 10–500 ký tự.'); if (b.target === ST[2] && (!b.evidence_checked || b.evidence_basis.trim().length < 10)) throw fail(422, 'Cần nguồn đối chiếu và xác nhận kiểm tra.'); let nr; try { nr = await LCS.reports.decide(r.id, b) } catch (err) { throw fail(err.status || 0, err.message) } Object.assign(r, nr, { fromF02: true }); }
+      return JSON.parse(JSON.stringify(r));
+    }
+    function message(text = '', kind = '') { notice.innerHTML = text ? `<div class="notice ${kind}">${e(text)}</div>` : ''; }
+    function render(html, id) { screen = id; app.innerHTML = html; const h = app.querySelector('h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+    function login() { role = null; record = null; draft = null; filters = initialFilters(); const a = acct(); render(`<section class="card login stack"><div><p class="eyebrow">Truy cập nội bộ</p><h1>Trung tâm kiểm duyệt</h1><p class="muted">Xác minh có căn cứ. Bảo vệ dữ liệu cộng đồng.</p></div>${a && ROLE_MAP[a.role] ? `<div class="role-card"><strong>${e(a.name)}</strong><p>${e(a.roleLabel)} · ${a.role === 'reviewer' ? 'Xem hồ sơ, kiểm tra bằng chứng và ghi quyết định có lý do.' : 'Chỉ xem thống kê đủ ngưỡng riêng tư, không xem hồ sơ gốc.'}</p><button class="primary full" data-act="enter">Vào trung tâm kiểm duyệt</button></div>` : a ? `<div class="error-box" role="alert"><strong>Tài khoản “${e(a.name)}” là tài khoản người dân.</strong> Trang này chỉ dành cho cán bộ Đoàn được cấp quyền. Bạn vẫn có thể gửi báo cáo ở trang Báo cáo.</div><div class="actions"><a class="btnlink primary" href="report.html">Gửi báo cáo lừa đảo</a><a class="btnlink secondary" href="account.html?next=F12">Đổi tài khoản</a></div>` : `<div class="role-card"><strong>Dành cho cán bộ Đoàn</strong><p>Đăng nhập bằng tài khoản cán bộ được Đoàn cấp. Người dân không cần đăng nhập để báo cáo.</p><a class="btnlink primary full" href="account.html?next=F12">Đăng nhập tài khoản cán bộ</a></div>`}<div class="callout info">Chỉ nhân sự được phân quyền mới được xem hồ sơ. Không đồng nghĩa với kết luận của cơ quan chức năng.</div></section>`, 'login'); }
+    async function signIn(r) { const d = await api('/login', { role: r }); role = d.role; if (role === 'reviewer') await queue(); else await aggregate(); }
+    const opts = (obj, value, first) => `<option value="all" ${value === 'all' ? 'selected' : ''}>${first}</option>` + Object.entries(obj).map(([k, v]) => `<option value="${e(k)}" ${k === value ? 'selected' : ''}>${e(v)}</option>`).join('');
+    async function queue() {
+      lastView = 'queue'; record = null; draft = null; render('<div class="loading" role="status">Đang tải danh sách hồ sơ…</div>', 'loading');
+      const q = new URLSearchParams(filters); const d = await api('/reports?' + q);
+      render(`<div class="hero"><div><p class="eyebrow">Hàng đợi xác minh</p><h1>Quản lý báo cáo</h1></div><div class="actions"><button class="secondary" data-act="aggregate">Thống kê đã xác minh</button><button class="primary" data-act="queue">Làm mới</button></div></div><div class="metrics">${ST.map((s, i) => `<div class="metric ${styles[i]}"><span>${labels[i]}</span><strong>${d.counts[s] ?? 0}</strong></div>`).join('')}</div><section class="card"><h2>Danh sách hồ sơ</h2><form id="filter-form" class="filters"><div class="field search"><label for="search">Tìm mã báo cáo</label><input id="search" name="search" maxlength="60" value="${e(filters.search)}" placeholder="VD: LCS-AB2C-D3EF-GH4K"></div><div class="field"><label for="status">Trạng thái</label><select id="status" name="status">${opts(Object.fromEntries(ST.map((s, i) => [s, labels[i]])), filters.status, 'Tất cả trạng thái')}</select></div><div class="field"><label for="category">Hình thức</label><select id="category" name="category">${opts(cats, filters.category, 'Tất cả hình thức')}</select></div><button class="primary" type="submit">Áp dụng</button></form><div class="list" aria-label="Kết quả tìm kiếm">${d.items.length ? d.items.map(r => `<button class="report" data-act="open" data-id="${e(r.id)}"><span>${e(r.reference)}<small>${date(r.created_at)}</small>${who(r, true)}${r.fromF02 ? `<span class="src-f02">Gửi qua trang Báo cáo</span>` : ''}</span><span class="category">${e(cats[r.category] || r.category)}${r.indicator ? `<small class="snip">${e(String(r.indicator).slice(0, 70))}</small>` : ''}${r.description ? `<small class="snip d">${e(String(r.description).slice(0, 110))}${String(r.description).length > 110 ? '…' : ''}</small>` : ''}${r.possible_duplicate ? '<span class="duplicate">! Có khả năng trùng</span>' : ''}</span><span class="statuscol">${badge(r.status)}</span><span class="chevron" aria-hidden="true">›</span></button>`).join('') : `<div class="empty"><strong>Không có hồ sơ phù hợp</strong>Thử thay đổi bộ lọc hoặc làm mới danh sách.<div><button class="ghost" data-act="reset">Xóa bộ lọc</button></div></div>`}</div><div class="pagination"><button class="secondary" data-act="prev" ${d.page <= 1 ? 'disabled' : ''}>Trước</button><small>Trang ${d.page} · ${d.total} hồ sơ</small><button class="secondary" data-act="next" ${d.page * d.page_size >= d.total ? 'disabled' : ''}>Sau</button></div></section>`, 'queue');
+    }
+    async function detail(id) { lastView = 'detail'; lastId = id; render('<div class="loading" role="status">Đang tải hồ sơ…</div>', 'loading'); record = await api('/reports/' + encodeURIComponent(id)); draft = null; renderDetail(); }
+    function renderDetail() { const r = record; const pending = r.status === ST[0], review = r.status === ST[1], final = !pending && !review; render(`<div class="toolbar"><button class="secondary" data-act="queue">← Danh sách</button><button class="secondary" data-act="reload-detail">Tải lại hồ sơ</button></div><div class="hero"><div><p class="eyebrow">Chi tiết hồ sơ</p><h1>${e(r.reference)}</h1>${badge(r.status)}</div></div><div class="two-col"><section class="card stack"><h2>Thông tin báo cáo</h2>${r.possible_duplicate ? '<div class="callout">! Có khả năng trùng. Kiểm tra hồ sơ liên quan, không tự động xác minh.</div>' : ''}<div><div class="fact"><small>Người báo cáo</small><p>${who(r)}</p></div><div class="fact"><small>Hình thức</small><p>${e(cats[r.category] || r.category)}</p></div><div class="fact"><small>Thông tin bị nghi ngờ · chỉ dùng nội bộ</small><p>${e(r.indicator || 'Không rõ')}</p></div><div class="fact"><small>Mô tả của người báo cáo · chưa phải kết luận</small><p>${e(r.description)}</p></div><div class="fact"><small>Khu vực khai báo</small><p>${e(r.ward || 'Chưa cung cấp')} · ${e(r.province)}</p></div><div class="fact"><small>Ảnh bằng chứng</small>${r.has_evidence ? '<button class="secondary" data-act="evidence">Xem ảnh riêng tư</button><div id="evidence-view" class="stack"></div>' : '<p>Không có ảnh đính kèm. Cần đối chiếu nguồn độc lập nếu xác minh.</p>'}</div><div class="fact"><small>Tiếp nhận</small><p>${date(r.created_at)}</p></div></div></section><div class="stack"><section class="card stack"><h2>${final ? 'Quyết định cuối' : 'Xử lý hồ sơ'}</h2>${final ? `<div class="callout info">${r.status === ST[2] ? 'Hồ sơ đã được xác minh theo quy trình nội bộ. Không tự động kết luận cá nhân phạm tội hoặc đưa vào blacklist.' : r.status === ST[4] ? 'Báo cáo đã bị từ chối. Lý do đã được gửi tới người báo cáo qua trang tra cứu.' : 'Chưa đủ căn cứ để xác minh. Không công bố thông tin nhận dạng.'}</div><small>Không thể thay đổi quyết định cuối.</small>` : `<form id="decision-form" class="stack" novalidate>${pending ? '<p class="muted">Bước đầu tiên: nhận hồ sơ để kiểm tra.</p>' : `<div class="field"><label for="target">Kết quả kiểm duyệt</label><select id="target" name="target"><option value="${ST[3]}">Chưa đủ căn cứ</option><option value="${ST[2]}">Đã xác minh</option></select></div>`}<div class="field"><label for="reason">Phản hồi gửi người báo cáo (bắt buộc)</label><textarea id="reason" name="reason" minlength="10" maxlength="500" required placeholder="Ví dụ: Đã đối chiếu với cảnh báo của ngân hàng, số điện thoại này đang mạo danh. Bạn không cần làm gì thêm. (10–500 ký tự)">${e(draft?.reason || '')}</textarea></div>${review ? `<div class="field"><label for="basis">Nguồn đối chiếu / bằng chứng</label><textarea id="basis" name="basis" maxlength="500" placeholder="Nguồn độc lập đã đối chiếu; không nhập thông tin bí mật">${e(draft?.evidence_basis || '')}</textarea><small>Bắt buộc khi chọn Đã xác minh.</small></div><label class="check"><input type="checkbox" id="checked" name="checked" ${draft?.evidence_checked ? 'checked' : ''}>Tôi đã kiểm tra bằng chứng và nguồn đối chiếu.</label>` : ''}<div id="decision-error" role="alert"></div><div class="actions decide"><button class="primary" type="submit">${pending ? 'Tiếp nhận hồ sơ' : 'Xem lại quyết định'}</button><button class="reject" type="submit" data-target="${ST[4]}">Từ chối báo cáo</button></div><small>Phản hồi ở trên hiển thị cho người báo cáo khi họ tra cứu bằng mã hoặc xem trong "Báo cáo của tôi". Không ghi thông tin cá nhân của người khác hay ghi chú nội bộ; nguồn đối chiếu chỉ cán bộ xem được.</small></form><div id="confirm"></div>`}</section><section class="card"><h2>Nhật ký xử lý</h2>${r.events.length ? `<div class="timeline">${r.events.map(x => `<div class="event"><strong>${e(labels[ST.indexOf(x.to_status)] || x.to_status)}</strong><small>${date(x.created_at)} · ${e(x.actor)}</small><p>${e(x.reason)}</p>${x.evidence_basis ? `<small>Nguồn: ${e(x.evidence_basis)}</small>` : ''}</div>`).join('')}</div>` : '<p class="muted">Chưa có thao tác kiểm duyệt.</p>'}</section></div></div>`, 'detail'); if (review && draft) $('#target').value = draft.target; }
+    function stageDecision(form, sub) { const f = new FormData(form); draft = { target: sub && sub.dataset.target === ST[4] ? ST[4] : record.status === ST[0] ? ST[1] : f.get('target'), expected_status: record.status, expected_updated_at: record.updated_at, reason: String(f.get('reason') || '').trim(), evidence_basis: String(f.get('basis') || '').trim(), evidence_checked: f.get('checked') === 'on' }; let error = ''; if (draft.reason.length < 10 || draft.reason.length > 500) error = draft.target === ST[4] ? 'Nhập lý do từ chối (10–500 ký tự). Người báo cáo sẽ đọc được lý do này.' : 'Lý do phải từ 10–500 ký tự.'; else if (draft.target === ST[2] && (draft.evidence_basis.length < 10 || !draft.evidence_checked)) error = 'Cần ghi nguồn đối chiếu (ít nhất 10 ký tự) và xác nhận đã kiểm tra bằng chứng.'; $('#decision-error').innerHTML = error ? `<div class="error-box">${e(error)}</div>` : ''; $('#confirm').innerHTML = ''; if (error) return; $('#confirm').innerHTML = `<section class="confirm stack"><h3>Xác nhận quyết định</h3><p>${badge(record.status)} → ${badge(draft.target)}</p><p><strong>${draft.target === ST[4] ? 'Lý do từ chối (người báo cáo sẽ thấy)' : 'Lý do'}:</strong> ${e(draft.reason)}</p>${draft.evidence_basis ? `<p><strong>Nguồn:</strong> ${e(draft.evidence_basis)}</p>` : ''}<small>Quyết định được lưu cùng nhật ký. Kiểm tra kỹ trước khi xác nhận.</small><div class="actions"><button class="primary" data-act="commit">Xác nhận lưu</button><button class="secondary" data-act="cancel">Sửa lại</button></div></section>`; $('#confirm').scrollIntoView({ block: 'nearest' }); $('#confirm button').focus(); }
+    async function commit() { if (!draft) return; const result = await api('/reports/' + encodeURIComponent(record.id) + '/decision', draft); record = result; draft = null; renderDetail(); message(record.fromF02 ? (record.status === ST[4] ? 'Đã từ chối báo cáo. Người báo cáo sẽ thấy lý do khi tra cứu.' : 'Đã lưu quyết định. Người báo cáo sẽ thấy trạng thái mới khi tra cứu.') : 'Đã lưu quyết định.', 'ok'); }
+    function aggregate() { location.href = 'volunteer-dashboard.html'; } // thống kê dùng chung trang Thống kê
+    async function run(fn) { if (working) return; working = true; message(); try { await fn(); } catch (err) { if (err.status === 401 && role) { login(); message('Phiên đã hết hạn. Vui lòng đăng nhập lại.', 'error'); } else { message(err.message || 'Có lỗi xảy ra. Vui lòng thử lại.', 'error'); if (screen === 'loading') render(`<section class="card stack"><h1>Không tải được dữ liệu</h1><p>${e(err.message)}</p><button class="primary" data-act="retry">Thử lại</button>${role === 'reviewer' ? '<button class="secondary" data-act="queue">Về danh sách</button>' : ''}</section>`, 'error'); } } finally { working = false; } }
+    app.addEventListener('submit', ev => { ev.preventDefault(); const f = ev.target; if (f.id === 'filter-form') { const fd = new FormData(f); filters = { search: fd.get('search'), status: fd.get('status'), category: fd.get('category'), page: 1 }; run(queue); } if (f.id === 'decision-form') stageDecision(f, ev.submitter); });
+    app.addEventListener('input', ev => { if (ev.target.closest('#decision-form') && $('#confirm')) $('#confirm').innerHTML = ''; });
+    document.addEventListener('click', ev => {
+      const b = ev.target.closest('[data-act]'); if (!b || b.disabled) return; const act = b.dataset.act; const commands = {
+        'enter': () => { const a = acct(); if (a && ROLE_MAP[a.role]) return signIn(ROLE_MAP[a.role]); login(); }, 'queue': queue, 'aggregate': aggregate, 'open': () => detail(b.dataset.id), 'reload-detail': () => detail(record.id), 'reset': () => { filters = initialFilters(); return queue(); }, 'prev': () => { filters.page = Math.max(1, filters.page - 1); return queue(); }, 'next': () => { filters.page++; return queue(); }, 'cancel': () => { $('#confirm').innerHTML = ''; }, 'commit': commit, 'logout': async () => { await api('/logout', {}); if (window.LCS) LCS.logout(); login(); }, 'retry': () => lastView === 'detail' && lastId ? detail(lastId) : queue(),
+        'evidence': () => { if (!record?.has_evidence) return; const node = $('#evidence-view'); node.innerHTML = ''; const img = document.createElement('img'); img.className = 'evidence-preview'; img.alt = 'Ảnh bằng chứng riêng tư'; img.src = '/api/lcs/review/evidence?id=' + encodeURIComponent(record.id); img.onerror = () => { node.textContent = 'Không tải được ảnh. Thử lại hoặc kiểm tra nguồn.'; }; img.onclick = () => window.open(img.src, '_blank', 'noopener'); node.append(img); }
+      }; if (commands[act]) run(commands[act]);
+    });
+    window.addEventListener('lcs:auth', () => { const a = acct(), want = (a && ROLE_MAP[a.role]) || null; if (want !== role) { if (want) run(() => signIn(want)); else login(); } });
+    (async function bootModeration() {
+      if (window.LCS && window.LCS.ready) {
+        try { await window.LCS.ready; } catch (e) { }
+      }
+      const a = acct();
+      if (a && ROLE_MAP[a.role]) await run(() => signIn(ROLE_MAP[a.role]));
+      else login();
+    })();
+  </script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Lá Chắn Số - kiểm tra, học và báo cáo dấu hiệu lừa đảo trực tuyến." />
+  <title>Lá Chắn Số | Trang chủ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+  <link rel="stylesheet" href="css/pages/index.css">
+  <link rel="stylesheet" href="css/pages/index-mobile.css">
+  <style>
+    @media (min-width:900px) {
+
+      .feature-grid.learn3,
+      .feature-grid.three {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important
+      }
+    }
+
+    #top-role-section {
+      margin-bottom: 28px;
+    }
+
+    #lcs-mobile-home #mobile-top-role-section {
+      margin-bottom: 24px;
+    }
+
+    #lcs-mobile-home .m-content>.m-section+.m-section,
+    #lcs-mobile-home .m-content>.m-section+.m-hero,
+    #lcs-mobile-home .m-content>.m-hero+.m-section,
+    #lcs-mobile-home .m-content>.m-section+.m-sos,
+    #lcs-mobile-home .m-content>.m-sos+.m-section {
+      margin-top: 20px;
+    }
+
+    #lcs-mobile-home [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body class="has-tabbar">
+  <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m5 12 14 0m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m19 12-14 0m6-6-6 6 6 6" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v.2" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.4 2.2 18.7a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+      <path d="M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M21 16v3a2 2 0 0 1-2 2C9.6 21 3 14.4 3 5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 1.8L8 11a15 15 0 0 0 5 5l1.9-1.9a2 2 0 0 1 1.8-.6l2.6.5A2 2 0 0 1 21 16Z" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7 .3l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7-.3l-2 2a5 5 0 0 0 7 7L13 18" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20m-15 5h4" />
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1L3 20l1.8-5.1a7.5 7.5 0 1 1 15.2-3.4Z" />
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-9.6 9.6a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L8.6 18.3a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-7h6v7" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.8L3 9m0-6v6h6M4 13a8 8 0 0 0 14.4 4.8L21 15m0 6v-6h-6" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h14" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.2.7 3.5 2.8 3.5 6" />
+    </symbol>
+    <symbol id="icon-wifi-off" viewBox="0 0 24 24">
+      <path
+        d="m3 3 18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 9a15 15 0 0 1 4.2-2.7M22 9a15 15 0 0 0-11-3.9M12 20h.01" />
+    </symbol>
+
+    <symbol id="icon-person" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </symbol>
+  </svg>
+  <div class="site-shell">
+    <div data-lcs-header-slot></div>
+    <main class="home" id="main">
+      <section class="home-section" id="top-role-section" aria-labelledby="s-role-top" hidden>
+        <div class="home-section-head">
+          <div>
+            <h2 id="s-role-top">Khu vực cán bộ và tình nguyện viên</h2>
+            <p>Chức năng dành cho tài khoản được cấp quyền.</p>
+          </div>
+        </div>
+        <div class="feature-grid two">
+          <a class="feature staff" href="moderation.html" data-only-role="reviewer">
+            <span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-eye"></use>
+              </svg></span>
+            <strong>Tiếp nhận và xác minh</strong>
+            <small>Xem báo cáo người dân gửi, xác minh có căn cứ và cập nhật trạng thái.</small>
+            <span class="go">Vào trang <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span>
+          </a>
+          <a class="feature staff" href="volunteer-dashboard.html" data-only-role="reviewer,volunteer">
+            <span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-heart"></use>
+              </svg></span>
+            <strong>Đội tình nguyện</strong>
+            <small>Xem thống kê đã xác minh theo khu vực, chọn nội dung tuyên truyền phù hợp.</small>
+            <span class="go">Vào trang <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span>
+          </a>
+        </div>
+      </section>
+      <section class="home-hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Nhận cuộc gọi, tin nhắn lạ?<br /><em>Kiểm tra trước</em>, an tâm hơn.</h1>
+          <p>Kiểm tra số điện thoại, đường dẫn, số tài khoản hay tin nhắn đáng ngờ trong vài giây. Học cách nhận biết
+            chiêu lừa, hỏi người thân và báo cáo để cảnh báo cộng đồng.</p>
+          <div class="hero-cta">
+            <a class="btn btn-star" href="quick-check.html"><svg class="ic" aria-hidden="true">
+                <use href="#icon-search"></use>
+              </svg> Kiểm tra ngay</a>
+            <a class="btn btn-onblue" href="learn.html"><svg class="ic" aria-hidden="true">
+                <use href="#icon-book"></use>
+              </svg> Học 1 phút</a>
+          </div>
+          <div class="situations"><span>Hoặc chọn đúng tình huống của bạn:</span>
+            <ul>
+              <li><a href="quick-check.html?loai=phone"><svg class="ic" aria-hidden="true">
+                    <use href="#icon-phone"></use>
+                  </svg> Cuộc gọi xưng công an, ngân hàng</a></li>
+              <li><a href="quick-check.html?loai=message"><svg class="ic" aria-hidden="true">
+                    <use href="#icon-message"></use>
+                  </svg> Tin nhắn trúng thưởng, việc nhẹ lương cao</a></li>
+              <li><a href="quick-check.html?loai=url"><svg class="ic" aria-hidden="true">
+                    <use href="#icon-link"></use>
+                  </svg> Đường link lạ</a></li>
+              <li><a class="urgent" href="#khan-cap"><svg class="ic" aria-hidden="true">
+                    <use href="#icon-alert"></use>
+                  </svg> Đã lỡ chuyển tiền?</a></li>
+            </ul>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Ghi nhớ 3 không">
+          <h2>Ghi nhớ 3 không</h2>
+          <ol class="three-no">
+            <li><span>1</span>Không vội chuyển tiền</li>
+            <li><span>2</span>Không chia sẻ mã OTP, mật khẩu</li>
+            <li><span>3</span>Không bấm đường dẫn lạ</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section class="home-section" aria-labelledby="s1">
+        <div class="home-section-head">
+          <div>
+            <h2 id="s1">Khi gặp điều đáng ngờ</h2>
+            <p>Dừng lại, kiểm tra, hỏi người tin cậy rồi mới quyết định.</p>
+          </div><a class="lookup-link" href="report.html?tra_cuu=1"><svg class="ic" aria-hidden="true">
+              <use href="#icon-search"></use>
+            </svg> Tra cứu báo cáo bằng mã</a>
+        </div>
+        <div class="feature-grid three">
+          <a class="feature primary" href="quick-check.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-search"></use>
+              </svg></span><strong>Kiểm tra nhanh</strong><small>Số điện thoại, đường dẫn, số tài khoản hoặc tin
+              nhắn.</small><span class="go">Kiểm tra <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+          <a class="feature " href="ask-family.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-users"></use>
+              </svg></span><strong>Hỏi người thân</strong><small>Nhờ người tin cậy cùng xác minh trước khi làm
+              theo.</small><span class="go">Hỏi ngay <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+          <a class="feature danger" href="report.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-flag"></use>
+              </svg></span><strong>Báo cáo lừa đảo</strong><small>Gửi cảnh báo cho cộng đồng. Đã gửi? Tra cứu tiến trình
+              bằng mã.</small><span class="go">Báo cáo <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+        </div>
+      </section>
+
+      <section class="sos" id="khan-cap" aria-labelledby="s-sos">
+        <div>
+          <h2 id="s-sos"><svg class="ic" aria-hidden="true">
+              <use href="#icon-alert"></use>
+            </svg> Đã lỡ chuyển tiền hoặc lộ mã OTP? Làm ngay 4 bước</h2>
+          <p>Càng báo sớm, ngân hàng càng có cơ hội tạm giữ giao dịch. Không cần chờ báo cáo được duyệt.</p>
+          <ol>
+            <li><span><strong>Gọi ngay tổng đài ngân hàng</strong> (số in sau thẻ hoặc trong ứng dụng ngân hàng) để khóa
+                tài khoản, dừng giao dịch.</span></li>
+            <li><span><strong>Đổi mật khẩu</strong> ngân hàng, email, Zalo, Facebook. Không cung cấp thêm mã OTP cho bất
+                kỳ ai.</span></li>
+            <li><span><strong>Trình báo công an</strong> nơi gần nhất, mang theo sao kê và ảnh chụp tin nhắn, cuộc
+                gọi.</span></li>
+            <li><span><strong>Giữ bằng chứng</strong>, báo cho người thân và gửi báo cáo để cảnh báo cộng đồng.</span>
+            </li>
+          </ol>
+        </div>
+        <div class="sos-actions"><a class="btn btn-sos" href="tel:113"><svg class="ic" aria-hidden="true">
+              <use href="#icon-phone"></use>
+            </svg> Gọi 113 (khẩn cấp)</a><a class="btn btn-sos-ghost" href="ask-family.html"><svg class="ic"
+              aria-hidden="true">
+              <use href="#icon-users"></use>
+            </svg> Gọi người thân</a><a class="btn btn-sos-ghost" href="report.html"><svg class="ic" aria-hidden="true">
+              <use href="#icon-flag"></use>
+            </svg> Gửi báo cáo</a></div>
+      </section>
+      <section class="home-section" aria-labelledby="s2">
+        <div class="home-section-head">
+          <div>
+            <h2 id="s2">Học để phòng tránh</h2>
+            <p>Mỗi bài chỉ khoảng 1 phút, không giới hạn thời gian.</p>
+          </div><span class="progress-note" id="progress-note" hidden></span>
+        </div>
+        <div class="feature-grid two learn3">
+          <a class="feature " href="learn.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-book"></use>
+              </svg></span><strong>Học 1 phút</strong><small>Mỗi lần vài tình huống lừa đảo ngẫu nhiên, kèm cách xử lý
+              an toàn.</small><span class="go">Vào học <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+          <a class="feature " href="quiz.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-check-circle"></use>
+              </svg></span><strong>Luyện quiz</strong><small>Chọn 10 hoặc 20 câu ngẫu nhiên, xáo đáp án mỗi lần
+              làm.</small><span class="go">Làm quiz <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+          <a class="feature " href="game.html"><span class="f-icon"><svg class="ic" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <rect x="2.5" y="7" width="19" height="11" rx="5" />
+                <path d="M7.5 10.5v4M5.5 12.5h4" />
+                <circle cx="15.5" cy="11.5" r=".9" fill="currentColor" />
+                <circle cx="17.8" cy="13.8" r=".9" fill="currentColor" />
+              </svg></span><strong>Minigame</strong><small>Học viện Áo Xanh Số 3D: giúp 10 nhân vật xử lý tình huống lừa
+              đảo.</small><span class="go">Vào chơi <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="s4">
+        <div class="home-section-head">
+          <div>
+            <h2 id="s4">Tài khoản của bạn</h2>
+            <p>Không bắt buộc. Đăng nhập để lưu người thân tin cậy và gọi nhanh khi cần.</p>
+          </div>
+        </div>
+        <div class="feature-grid two">
+          <a class="feature" href="account.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-lock"></use>
+              </svg></span><strong>Đăng nhập / Tạo tài khoản</strong><small>Người dân tự tạo tài khoản. Cán bộ Đoàn dùng
+              tài khoản được cấp.</small><span class="go">Mở <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+          <a class="feature" href="trusted-contacts.html"><span class="f-icon"><svg class="ic" aria-hidden="true">
+                <use href="#icon-users"></use>
+              </svg></span><strong>Người thân tin cậy</strong><small>Lưu tối đa 10 người thân để gọi hoặc nhắn tin nhanh
+              ở trang Hỏi người thân.</small><span class="go">Thiết lập <svg class="ic" aria-hidden="true">
+                <use href="#icon-arrow"></use>
+              </svg></span></a>
+        </div>
+      </section>
+      <div class="home-foot"><svg class="ic" aria-hidden="true">
+          <use href="#icon-info"></use>
+        </svg>
+        <div><strong>Không tìm thấy báo cáo không có nghĩa là an toàn.</strong> Kết quả trên Lá Chắn Số chỉ mang tính
+          tham khảo, không phải kết luận pháp lý. Nếu đã chuyển tiền, hãy gọi ngay tổng đài ngân hàng của bạn và trình
+          báo cơ quan công an nơi gần nhất.</div>
+      </div>
+      <footer class="workspace-footer">Lá Chắn Số · Hackathon Đồng Nai 2026</footer>
+    </main>
+  </div>
+
+  <!-- LCS-MOBILE-HOME:START - only visible on mobile; original desktop retained. -->
+  <div id="lcs-mobile-home">
+    <header class="m-head">
+      <div class="m-headrow">
+        <a href="index.html" class="m-brand" aria-label="Lá Chắn Số - Trang chủ"><span class="m-mark"><img
+              src="logo.png" alt="" width="400" height="206"></span><span><strong>LÁ CHẮN SỐ</strong><small>Vì một không
+              gian mạng an toàn</small></span></a>
+        <a class="m-account" href="account.html" data-lcs-acct><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-person"></use>
+          </svg><span class="lcs-acct-t">Tài khoản</span></a>
+      </div>
+    </header>
+    <main class="m-content" id="mobile-main">
+      <section class="m-section" id="mobile-top-role-section" aria-labelledby="m-role-top" hidden>
+        <div class="m-section-title">
+          <h2 id="m-role-top">Khu vực cán bộ &amp; TNV</h2>
+        </div>
+        <div class="m-grid">
+          <a class="m-tile" href="moderation.html" data-only-role="reviewer">
+            <span class="m-tile-top">
+              <span class="m-tile-icon"><svg class="m-icon" aria-hidden="true">
+                  <use href="#icon-eye"></use>
+                </svg></span>
+              <svg class="m-icon" aria-hidden="true">
+                <use href="#icon-chevron"></use>
+              </svg>
+            </span>
+            <strong>Tiếp nhận &amp; xác minh</strong>
+            <small>Kiểm duyệt báo cáo lừa đảo.</small>
+          </a>
+          <a class="m-tile" href="volunteer-dashboard.html" data-only-role="reviewer,volunteer">
+            <span class="m-tile-top">
+              <span class="m-tile-icon"><svg class="m-icon" aria-hidden="true">
+                  <use href="#icon-heart"></use>
+                </svg></span>
+              <svg class="m-icon" aria-hidden="true">
+                <use href="#icon-chevron"></use>
+              </svg>
+            </span>
+            <strong>Đội tình nguyện</strong>
+            <small>Thống kê xác minh theo khu vực.</small>
+          </a>
+        </div>
+      </section>
+      <section class="m-hero" aria-labelledby="mobile-hero-title">
+        <div class="m-hero-kicker"><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-shield"></use>
+          </svg> Bảo vệ bạn và người thân</div>
+        <h1 id="mobile-hero-title">Nhận cuộc gọi,<br>tin nhắn lạ? <em>Kiểm tra trước.</em></h1>
+        <p>Kiểm tra số điện thoại, đường dẫn, số tài khoản và tin nhắn trước khi chuyển tiền.</p>
+        <a class="m-hero-action" href="quick-check.html"><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-search"></use>
+          </svg> Kiểm tra ngay <svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-arrow"></use>
+          </svg></a>
+        <nav class="m-chips" aria-label="Chọn theo tình huống"><a href="quick-check.html?loai=phone">Cuộc gọi xưng công
+            an</a><a href="quick-check.html?loai=message">Tin nhắn trúng thưởng</a><a
+            href="quick-check.html?loai=message">Việc nhẹ lương cao</a><a href="quick-check.html?loai=url">Đường link
+            lạ</a><a href="quick-check.html?loai=bank">Số tài khoản lạ</a></nav>
+      </section>
+      <section class="m-section" aria-labelledby="m-actions-title">
+        <div class="m-section-title">
+          <h2 id="m-actions-title">Bạn cần làm gì?</h2>
+        </div>
+        <div class="m-grid">
+          <a class="m-tile " href="ask-family.html"><span class="m-tile-top"><span class="m-tile-icon"><svg
+                  class="m-icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-users"></use>
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Hỏi người thân</strong><small>Nhờ người tin cậy hỗ trợ.</small></a>
+          <a class="m-tile m-report" href="report.html"><span class="m-tile-top"><span class="m-tile-icon"><svg
+                  class="m-icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-flag"></use>
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Báo cáo lừa đảo</strong><small>Gửi thông tin để xác minh.</small></a>
+          <a class="m-tile " href="report.html?tra_cuu=1"><span class="m-tile-top"><span class="m-tile-icon"><svg
+                  class="m-icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-clock"></use>
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Tra cứu báo cáo</strong><small>Theo dõi tiến trình bằng mã.</small></a>
+        </div>
+      </section>
+      <details class="m-sos" id="khan-cap-m">
+        <summary><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-alert"></use>
+          </svg> Đã lỡ chuyển tiền hoặc lộ mã OTP?<svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-chevron"></use>
+          </svg></summary>
+        <ol>
+          <li><strong>Gọi ngay tổng đài ngân hàng</strong> (số in sau thẻ hoặc trong ứng dụng) để khóa tài khoản, dừng
+            giao dịch.</li>
+          <li><strong>Đổi mật khẩu</strong> ngân hàng, email, Zalo, Facebook. Không đưa thêm mã OTP cho ai.</li>
+          <li><strong>Trình báo công an</strong> nơi gần nhất, mang theo sao kê và ảnh chụp tin nhắn.</li>
+          <li><strong>Giữ bằng chứng</strong>, báo người thân và gửi báo cáo để cảnh báo cộng đồng.</li>
+        </ol>
+        <div class="m-sos-act"><a class="call" href="tel:113"><svg class="m-icon" aria-hidden="true" focusable="false">
+              <use href="#icon-phone"></use>
+            </svg> Gọi 113</a><a href="ask-family.html"><svg class="m-icon" aria-hidden="true" focusable="false">
+              <use href="#icon-users"></use>
+            </svg> Gọi người thân</a></div>
+      </details>
+      <aside class="m-safety" aria-label="Ghi nhớ ba không"><svg class="m-icon" aria-hidden="true" focusable="false">
+          <use href="#icon-alert"></use>
+        </svg>
+        <div><strong>Ghi nhớ 3 không</strong>
+          <ul>
+            <li>Không vội chuyển tiền.</li>
+            <li>Không chia sẻ OTP, mật khẩu.</li>
+            <li>Không bấm đường dẫn lạ.</li>
+          </ul>
+        </div>
+      </aside>
+      <section class="m-section m-learn" aria-labelledby="m-learning-title">
+        <div class="m-section-title">
+          <h2 id="m-learning-title">Học để phòng tránh</h2>
+        </div>
+        <div class="m-grid"><a class="m-tile " href="learn.html"><span class="m-tile-top"><span class="m-tile-icon"><svg
+                  class="m-icon" aria-hidden="true" focusable="false">
+                  <use href="#icon-book"></use>
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Học 1 phút</strong><small>Tình huống và cách xử lý.</small></a><a class="m-tile "
+            href="quiz.html"><span class="m-tile-top"><span class="m-tile-icon"><svg class="m-icon" aria-hidden="true"
+                  focusable="false">
+                  <use href="#icon-check-circle"></use>
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Luyện quiz</strong><small>Thử sức với 10 hoặc 20 câu.</small></a><a
+            class="m-tile m-tile-game" href="game.html"><span class="m-tile-top"><span class="m-tile-icon"><svg
+                  class="m-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="2.5" y="7" width="19" height="11" rx="5" />
+                  <path d="M7.5 10.5v4M5.5 12.5h4" />
+                  <circle cx="15.5" cy="11.5" r=".9" fill="currentColor" />
+                  <circle cx="17.8" cy="13.8" r=".9" fill="currentColor" />
+                </svg></span><svg class="m-icon" aria-hidden="true" focusable="false">
+                <use href="#icon-chevron"></use>
+              </svg></span><strong>Minigame</strong><small>Học viện 3D: giúp 10 nhân vật thoát bẫy lừa đảo.</small></a>
+        </div>
+        <p class="m-progress" id="mobile-progress-note" hidden></p>
+      </section>
+      <section class="m-section" aria-labelledby="m-personal-title">
+        <div class="m-section-title">
+          <h2 id="m-personal-title">Bảo vệ cùng người thân</h2>
+        </div>
+        <div class="m-panel"><a class="m-row" href="trusted-contacts.html"><svg class="m-icon" aria-hidden="true"
+              focusable="false">
+              <use href="#icon-users"></use>
+            </svg><span class="m-row-copy"><strong>Người thân tin cậy</strong><small>Thiết lập tối đa 10 liên
+                hệ.</small></span><svg class="m-icon" aria-hidden="true" focusable="false">
+              <use href="#icon-chevron"></use>
+            </svg></a><a class="m-row" href="account.html"><svg class="m-icon" aria-hidden="true" focusable="false">
+              <use href="#icon-person"></use>
+            </svg><span class="m-row-copy"><strong>Tài khoản của bạn</strong><small>Đăng nhập hoặc tạo tài
+                khoản.</small></span><svg class="m-icon" aria-hidden="true" focusable="false">
+              <use href="#icon-chevron"></use>
+            </svg></a></div>
+      </section>
+      <details class="m-staff">
+        <summary><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-lock"></use>
+          </svg> Khu vực cán bộ và tình nguyện viên <svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-chevron"></use>
+          </svg></summary>
+        <a class="m-row" href="volunteer-dashboard.html"><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-heart"></use>
+          </svg><span class="m-row-copy"><strong>Đội tình nguyện</strong><small>Thống kê đã xác minh · cần đăng
+              nhập.</small></span><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-chevron"></use>
+          </svg></a>
+        <a class="m-row" href="moderation.html"><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-eye"></use>
+          </svg><span class="m-row-copy"><strong>Tiếp nhận và xác minh</strong><small>Kiểm duyệt báo cáo · cần đăng
+              nhập.</small></span><svg class="m-icon" aria-hidden="true" focusable="false">
+            <use href="#icon-chevron"></use>
+          </svg></a>
+      </details>
+      <div class="m-note"><strong>Không tìm thấy báo cáo không có nghĩa là an toàn.</strong><span class="m-note-more">
+          Kết quả chỉ mang tính tham khảo, không phải kết luận pháp lý. Nếu đã chuyển tiền, hãy gọi ngay tổng đài ngân
+          hàng của bạn và trình báo cơ quan công an nơi gần nhất.</span></div>
+      <footer class="m-footer">Lá Chắn Số · Hackathon Đồng Nai 2026</footer>
+    </main>
+  </div>
+  <!-- LCS-MOBILE-HOME:END -->
+
+
+  <script>(function () {
+      var IDS = ["authority", "job", "finance", "account", "link", "shopping"]; function show(d) { d = Array.isArray(d) ? d.filter(function (x) { return IDS.indexOf(x) >= 0 }) : []; var t = d.length ? "Bạn đã hoàn thành " + d.length + "/6 bài học" : "";["progress-note", "mobile-progress-note"].forEach(function (k) { var el = document.getElementById(k); if (!el) return; el.hidden = !t; el.textContent = t; }); }
+      try { show(JSON.parse(localStorage.getItem("lcs_completed") || "[]")) } catch (e) { }
+      if (/^https?:$/.test(location.protocol)) fetch("/api/lcs/learn/progress", { cache: "no-store", credentials: "same-origin" }).then(function (r) { return r.status === 200 ? r.json() : null }).then(function (j) { if (j) show(j.lessons) }).catch(function () { });
+    })();</script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

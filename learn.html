@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Lá Chắn Số | Học 1 phút</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+  <!-- Dữ liệu nội dung nằm ở file riêng trong thư mục data -->
+  <script src="data/lessons.js"></script>
+  <style id="lcs-lesson-video">
+    .lv-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0b1f36;
+      color: #fff
+    }
+
+    .lv-frame video,
+    .lv-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000
+    }
+
+    .lv-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, #00539c, #0b1f36)
+    }
+
+    .lv-empty .icon {
+      width: 44px;
+      height: 44px;
+      opacity: .9
+    }
+
+    .lv-empty span {
+      font-size: 14px;
+      opacity: .85;
+      max-width: 34ch
+    }
+
+    .lv-frame video {
+      cursor: pointer
+    }
+
+    /* v46: thanh điều khiển riêng nằm DƯỚI khung video. Trang dùng CSS zoom cho cỡ chữ, iPhone Safari vẽ thanh điều khiển gốc
+   của <video> lệch khỏi khung khi có zoom, nên không dùng điều khiển gốc nữa (toàn màn hình vẫn dùng trình phát gốc). */
+    .lv-big {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 72px;
+      height: 72px;
+      margin: -36px 0 0 -36px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 40, 85, .72);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, .35);
+      padding: 0
+    }
+
+    .lv-big svg {
+      width: 34px;
+      height: 34px;
+      margin-left: 4px
+    }
+
+    .lv-frame.playing .lv-big {
+      display: none
+    }
+
+    .lv-big:focus-visible,
+    .lv-bar button:focus-visible,
+    .lv-seek:focus-visible {
+      outline: 3px solid #f5c400;
+      outline-offset: 2px
+    }
+
+    .lv-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: #0b1f36;
+      color: #fff
+    }
+
+    .lv-bar button {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      font: inherit;
+      font-weight: 800;
+      font-size: 13px
+    }
+
+    .lv-bar button:hover {
+      background: rgba(255, 255, 255, .12)
+    }
+
+    .lv-bar button svg {
+      width: 24px;
+      height: 24px
+    }
+
+    .lv-bar button[aria-pressed="true"] {
+      background: #f5c400;
+      color: #0b1f36
+    }
+
+    .lv-time {
+      flex: none;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      opacity: .95
+    }
+
+    .lv-seek {
+      flex: 1;
+      min-width: 60px;
+      height: 44px;
+      margin: 0;
+      accent-color: #f5c400;
+      cursor: pointer;
+      background: transparent
+    }
+
+    .lv-wrap:has(.lv-empty) .lv-bar {
+      display: none
+    }
+
+    .lv-wrap {
+      min-width: 0
+    }
+
+    .lv-bar {
+      min-width: 0
+    }
+
+    @media(max-width:600px) {
+      .lv-bar {
+        flex-wrap: wrap;
+        gap: 0 4px;
+        padding: 2px 6px 4px
+      }
+
+      .lv-seek {
+        flex: 1 1 100%;
+        order: -1;
+        height: 36px
+      }
+
+      .lv-time {
+        margin-right: auto;
+        font-size: 15px
+      }
+    }
+
+    .lv-ai {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 2px 0;
+      font-size: 13px;
+      color: #5b6b80
+    }
+
+    .lv-ai .icon {
+      width: 15px;
+      height: 15px;
+      flex: none
+    }
+
+    .lv-wrap:has(.lv-empty) .lv-ai {
+      display: none
+    }
+
+    .lv-sum {
+      border: 1px solid rgba(0, 83, 156, .18);
+      border-radius: 14px;
+      padding: 12px 14px
+    }
+
+    .lv-sum summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 4px 0
+    }
+
+    .lv-sum[open] summary {
+      margin-bottom: 10px
+    }
+
+    .lp-dots {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 4px;
+      flex-wrap: wrap
+    }
+
+    .lp-dots li {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: #eef2f7;
+      color: #5b6b80;
+      border: 2px solid #d6dee9
+    }
+
+    .lp-dots li.on {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff
+    }
+
+    .lp-dots li .icon {
+      width: 18px;
+      height: 18px
+    }
+
+    .lp-count {
+      color: #15803d;
+      font-size: 1.1em
+    }
+
+    .lp-where {
+      margin: 8px 0 0;
+      color: #5b6b80
+    }
+
+    .lp-where .icon {
+      width: 15px;
+      height: 15px;
+      vertical-align: -2px;
+      color: #16a34a
+    }
+
+    .pill.lp-all {
+      background: #dcfce7;
+      color: #166534
+    }
+
+    .tile.lp-done {
+      position: relative;
+      border: 2px solid #22c55e !important;
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7) !important
+    }
+
+    .tile.lp-done .tileicon {
+      background: #16a34a !important;
+      color: #fff !important
+    }
+
+    .tile.lp-done .lp-ok {
+      color: #15803d;
+      font-weight: 700
+    }
+
+    .lp-badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #16a34a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, .4);
+      border: 2px solid #fff
+    }
+
+    .lp-badge .icon {
+      width: 16px;
+      height: 16px;
+      stroke-width: 3
+    }
+  </style>
+</head>
+
+<body class="has-tabbar"><!-- LCS-HEADER:START (giống hệt nhau ở mọi trang, chỉ khác mục đang chọn) -->
+  <div data-lcs-header-slot></div>
+  <main id="app" tabindex="-1"></main>
+  <script>
+    /* Lá Chắn Số - F04 - Học 1 phút. Tách từ F04_F05_F07_Demo.html. */
+    const START = "F04";
+    const LESSONS = (window.LCS_DATA && window.LCS_DATA.lessons) || [];
+    const LCS_RAND = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = LCS_RAND(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
+    const mixQ = q => { const o = shuffle(q.options.map((_, i) => i)); return { ...q, options: o.map(i => q.options[i]), correct: o.indexOf(q.correct) } };
+    'use strict';
+    const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paths = { shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>', book: '<path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z"/>', quiz: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10l1 1 3-3m-4 8 1 1 3-3m2-4h2m-2 6h2"/>', scan: '<path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M4 12h16"/>', phone: '<path d="M21 16v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2h3l2 5-2 2a14 14 0 0 0 6 6l2-2Z"/>', bank: '<path d="m3 8 9-5 9 5M4 9h16M6 9v9m6-9v9m6-9v9M3 21h18"/>', briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/>', gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13m0-13C3 8 6 0 12 8c6-8 9 0 0 0"/>', package: '<path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>', chart: '<path d="M3 3v18h18M7 17v-5m5 5V9m5 8V5"/>', users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m3-15a3 3 0 0 1 0 6m4 9v-3a5 5 0 0 0-4-5"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>', cart: '<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>', chev: '<path d="m9 18 6-6-6-6"/>', back: '<path d="M19 12H5m6-6-6 6 6 6"/>', arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="m5 12 4 4L19 6"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', alert: '<path d="M10.3 4.6 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>', speaker: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>', trophy: '<path d="M8 3h8v7a4 4 0 0 1-8 0V3m0 1H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v6m-5 1h10"/>', flag: '<path d="M4 22V4c4-3 8 3 12 0l4-1v12l-4 1c-4 3-8-3-12 0"/>', paste: '<rect x="6" y="6" width="15" height="15" rx="2"/><path d="M3 16V3h13"/>', refresh: '<path d="M20 7v5h-5M4 17v-5h5m11 0a8 8 0 0 0-14-5m-2 5a8 8 0 0 0 14 5"/>' };
+    const ic = n => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n] || paths.info}</svg>`;
+    const button = (action, label, cls = 'secondary', attrs = '') => `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
+    const notice = (text, tone = '') => `<div class="notice ${tone}">${ic(tone === 'warn' || tone === 'bad' ? 'alert' : tone === 'good' ? 'check' : 'info')}<span>${text}</span></div>`;
+    const progress = (n, t) => `<div class="progress" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${t}" aria-label="Tiến độ"><span style="width:${n / t * 100}%"></span></div>`;
+    const lessonById = id => LESSONS.find(x => x.id === id);
+    let current = START, screen = '', large = false; const app = $('#app');
+    const S = { lessonId: null, lessonAnswer: null, lessonSelected: null, completed: new Set(), quiz: null, quizSelected: null, message: '', msgError: '', result: null, sample: null, ai: false, consent: false, request: 0, reportText: '', reportConsent: false, reportError: '', provider: false, reportRoute: false };
+    const connected = location.protocol === 'http:' || location.protocol === 'https:';
+    function go(mod, next, focus = true) { S.request++; current = mod; screen = next; render(focus) }
+    function start(mod) { if (mod === 'F04') go(mod, 'library'); if (mod === 'F05') go(mod, S.quiz ? (S.quiz.done ? 'score' : 'question') : 'intro'); if (mod === 'F07') go(mod, 'input') }
+    function render(focus = false) { document.querySelectorAll('nav button').forEach(b => { const active = b.dataset.module === current; b.classList.toggle('active', active); active ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }); app.innerHTML = (current === 'F04' ? view04() : current === 'F05' ? view05() : view07()) + '<div class="footer">Lá Chắn Số · Tình huống thường gặp để học tập, không phải kết luận pháp lý.</div>'; if (focus) { app.focus({ preventScroll: true }); window.scrollTo(0, 0) } }
+    function choices(q, chosen, locked, action) { return q.options.map((o, i) => { const tone = locked ? (i === q.correct ? 'correct' : i === chosen ? 'wrong' : '') : ''; return `<button class="choice ${tone}" data-action="${action}" data-index="${i}" aria-pressed="${chosen === i}" ${locked ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span>${locked && i === q.correct ? ic('check') : locked && i === chosen ? ic('x') : ''}</button>` }).join('') }
+    function feedback(q, a) { return `<div class="feedback ${a === q.correct ? 'good' : 'bad'}" role="status"><h3>${ic(a === q.correct ? 'check' : 'info')}${a === q.correct ? 'Chính xác!' : 'Chưa chính xác'}</h3><p>${esc(q.explanation)}</p></div>` }
+    app.addEventListener('click', async e => { const b = e.target.closest('button[data-action]'); if (!b || b.disabled) return; const a = b.dataset.action; await ACT(a, b) });
+    app.addEventListener('input', e => { if (e.target.id === 'message') { S.message = e.target.value; S.sample = null; S.msgError = ''; S.consent = false; S.result = null; $('#msg-count').textContent = `${S.message.length}/2000`; $('#msg-error')?.remove(); e.target.setAttribute('aria-invalid', 'false'); const p = $('#redacted-preview'); if (p) p.textContent = redact(S.message); const c = $('#ai-consent'); if (c) c.checked = false } if (e.target.id === 'redacted-preview') { S.consent = false; const c = $('#ai-consent'); if (c) c.checked = false } if (e.target.id === 'report-text') { S.reportText = e.target.value; S.reportConsent = false; const c = $('#report-consent'); if (c) c.checked = false } });
+    app.addEventListener('change', e => { if (e.target.id === 'ai-toggle') { S.ai = e.target.checked; S.consent = false; render(); $('#ai-toggle')?.focus() } if (e.target.id === 'ai-consent') S.consent = e.target.checked; if (e.target.id === 'report-consent') S.reportConsent = e.target.checked });
+    function init() { if (!LESSONS.length) { app.innerHTML = '<section class="card stack"><h1>Chưa nạp được dữ liệu bài học</h1><p>Không tải được bài học. Vui lòng tải lại trang.</p></section>'; return } loadCompleted(); start(current); initPage(); if (connected) { fetch('/api/f07/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(x => { if (x) { S.provider = x.ai_available === true; S.reportRoute = x.report_route === true; if (current === 'F07' && screen === 'input' && !S.message) render() } }).catch(() => { }) } }
+    /* Tiến độ bài học lưu chung giữa F04 và F05 */
+    function loadCompleted() { try { JSON.parse(localStorage.getItem('lcs_completed') || '[]').forEach(id => { if (lessonById(id)) S.completed.add(id) }) } catch { } }
+    function saveCompleted() { try { localStorage.setItem('lcs_completed', JSON.stringify([...S.completed])) } catch { } }
+    const PAGE = { F00: 'index.html', F03: 'ask-family.html', F01: 'quick-check.html', F02: 'report.html', F04: 'learn.html', F05: 'quiz.html', F07: 'quick-check.html?loai=message', F08: 'check-result.html' };
+    const goPage = (mod, q = '') => location.assign(PAGE[mod] + q);
+    const QS = new URLSearchParams(location.search);
+    /* Học 1 phút: 6 bài cố định theo chủ đề. Mỗi lượt lấy ngẫu nhiên 10/20 câu của bài, xáo thứ tự câu và đáp án */
+    const PER_LESSON = 10, PASS = 8;
+    /* Tiến độ: chỉ lưu các bài đã hoàn thành. Đã đăng nhập: lưu theo tài khoản trên máy chủ; ẩn danh: lưu trên thiết bị */
+    let SYNC = 'device';
+    function syncProgress() {
+      if (!connected) return; fetch('/api/lcs/learn/progress', { cache: 'no-store', credentials: 'same-origin' }).then(r => r.status === 200 ? r.json() : null).then(async j => {
+        if (!j) return; SYNC = 'account'; let ids = (j.lessons || []).filter(id => lessonById(id)); const local = [...S.completed];
+        if (local.some(id => !ids.includes(id))) { try { const r = await fetch('/api/lcs/learn/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ lessons: local }) }); if (r.ok) { ids = ((await r.json()).lessons || []).filter(id => lessonById(id)) } } catch { } }
+        try { localStorage.removeItem('lcs_completed') } catch { } S.completed = new Set(ids); if (current === 'F04' && (screen === 'library' || screen === 'lesson')) render()
+      }).catch(() => { })
+    }
+    function markDone(id) { if (S.completed.has(id)) return; S.completed.add(id); if (SYNC === 'account') { fetch('/api/lcs/learn/progress', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ lessons: [id] }) }).then(r => { if (!r.ok) { SYNC = 'device'; saveCompleted() } }).catch(() => { SYNC = 'device'; saveCompleted() }) } else saveCompleted() }
+    const lessonQs = l => Array.isArray(l.questions) && l.questions.length ? l.questions : (l.question ? [l.question] : []);
+    const ytId = u => { const m = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(String(u || '')); return m ? m[1] : '' };
+    const VIDEO_WAIT = `<div class="lv-empty">${'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg>'}<strong>Video bài học sẽ sớm được cập nhật</strong><span>Bạn có thể đọc tóm tắt bên dưới hoặc làm câu hỏi ngay.</span></div>`;
+    const LV_I = { play: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>', vol: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>', mute: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>', fs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>' };
+    function videoBlock(l) { const y = ytId(l.video); let inner, bar = ''; if (y) inner = `<iframe src="https://www.youtube-nocookie.com/embed/${y}?rel=0&playsinline=1" title="Video: ${esc(l.title)}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`; else if (l.video) { inner = `<video playsinline preload="metadata" ${l.poster ? `poster="${esc(l.poster)}"` : ''} aria-label="Video: ${esc(l.title)}" onerror="this.parentNode.innerHTML=VIDEO_WAIT"><source src="${esc(l.video)}" type="video/mp4" onerror="this.parentNode.parentNode.innerHTML=VIDEO_WAIT">${l.captions ? `<track kind="subtitles" srclang="vi" label="Tiếng Việt" src="${esc(l.captions)}">` : ''}</video><button type="button" class="lv-big" data-lv="play" aria-label="Phát video">${LV_I.play}</button>`; bar = `<div class="lv-bar" role="group" aria-label="Điều khiển video"><button type="button" data-lv="play" aria-label="Phát">${LV_I.play}</button><span class="lv-time" aria-live="off">0:00 / 0:00</span><input class="lv-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Tua video"><button type="button" data-lv="mute" aria-label="Tắt tiếng">${LV_I.vol}</button>${l.captions ? `<button type="button" data-lv="cc" aria-pressed="false" aria-label="Phụ đề">CC</button>` : ''}<button type="button" data-lv="fs" aria-label="Xem toàn màn hình">${LV_I.fs}</button></div>` } else inner = VIDEO_WAIT; return `<div class="lv-wrap"><div class="lv-frame">${inner}</div>${bar}${l.video && l.ai ? `<p class="lv-ai">${ic('info')} Video được tạo bằng AI, nhân vật và tình huống là giả định để minh họa.</p>` : ''}</div>` }
+    /* Điều khiển video (dùng chung cho mọi lần vẽ lại trang: lắng nghe ở document) */
+    (function () {
+      const wrapOf = el => el && el.closest('.lv-wrap'), vidOf = w => w && w.querySelector('video'); const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0') };
+      function sync(v) { const w = wrapOf(v); if (!w) return; const p = !v.paused && !v.ended; w.querySelector('.lv-frame').classList.toggle('playing', p); const b = w.querySelector('.lv-bar [data-lv="play"]'); if (b) { b.innerHTML = p ? LV_I.pause : LV_I.play; b.setAttribute('aria-label', p ? 'Tạm dừng' : 'Phát') } const m = w.querySelector('[data-lv="mute"]'); if (m) { m.innerHTML = v.muted ? LV_I.mute : LV_I.vol; m.setAttribute('aria-label', v.muted ? 'Bật tiếng' : 'Tắt tiếng') } const d = v.duration, s = w.querySelector('.lv-seek'), tm = w.querySelector('.lv-time'); if (tm) tm.textContent = fmt(v.currentTime) + ' / ' + (isFinite(d) ? fmt(d) : '0:00'); if (s && !s.dragging && isFinite(d) && d > 0) s.value = Math.round(v.currentTime / d * 1000) }
+      ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata', 'durationchange', 'volumechange'].forEach(t => document.addEventListener(t, e => { if (e.target.tagName === 'VIDEO') sync(e.target) }, true));
+      function toggle(v) { if (v.paused || v.ended) { const p = v.play(); if (p && p.catch) p.catch(() => { }) } else v.pause() }
+      function full(v) { if (v.requestFullscreen) { v.controls = true; v.requestFullscreen().catch(() => { v.controls = false }) } else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen() } else if (v.webkitRequestFullscreen) { v.controls = true; v.webkitRequestFullscreen() } }
+      document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) document.querySelectorAll('.lv-frame video').forEach(v => v.controls = false) });
+      document.addEventListener('webkitfullscreenchange', () => { if (!document.webkitFullscreenElement) document.querySelectorAll('.lv-frame video').forEach(v => v.controls = false) });
+      document.addEventListener('click', e => {
+        const v0 = e.target.closest('.lv-frame video'); if (v0 && !v0.controls) { toggle(v0); return } const b = e.target.closest('[data-lv]'); if (!b) return; const v = vidOf(wrapOf(b)); if (!v) return; const a = b.dataset.lv;
+        if (a === 'play') toggle(v); else if (a === 'mute') v.muted = !v.muted; else if (a === 'fs') full(v); else if (a === 'cc') { const t = v.textTracks && v.textTracks[0]; if (t) { const on = t.mode !== 'showing'; t.mode = on ? 'showing' : 'hidden'; b.setAttribute('aria-pressed', String(on)) } }
+      });
+      document.addEventListener('input', e => { const s = e.target.closest && e.target.closest('.lv-seek'); if (!s) return; const v = vidOf(wrapOf(s)); if (v && isFinite(v.duration)) { s.dragging = true; v.currentTime = s.value / 1000 * v.duration; s.dragging = false } });
+      document.addEventListener('keydown', e => { const v = e.target.closest && e.target.closest('.lv-frame') && vidOf(wrapOf(e.target)); if (v && e.target === v && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); toggle(v) } });
+    })();
+    function view04() {
+      const l = lessonById(S.lessonId), done = S.completed.size, N = LESSONS.length;
+      if (screen === 'library' || !l) { return `<section class="hero"><div class="copy"><p class="eyebrow">Kỹ năng số</p><h1>Học trong 1 phút</h1><p>${N} bài theo ${N} chủ đề lừa đảo thường gặp. Mỗi bài có một video ngắn khoảng 1 phút và ${PER_LESSON} câu hỏi ngẫu nhiên. Xem hết video hay chuyển ngay sang câu hỏi đều được.</p></div><div class="art">${ic('book')}</div></section><div class="card lp-card"><div class="between"><div><h2>Hành trình của bạn</h2><p class="sub"><strong class="lp-count">${done}/${N}</strong> bài đã hoàn thành · đúng từ ${PASS}/${PER_LESSON} câu là hoàn thành bài</p></div><span class="pill ${done === N ? 'lp-all' : ''}">${done === N ? 'Hoàn thành tất cả' : Math.round(done / N * 100) + '%'}</span></div>${progress(done, N)}<ol class="lp-dots" aria-label="Tiến độ từng bài">${LESSONS.map((x, i) => `<li class="${S.completed.has(x.id) ? 'on' : ''}" title="Bài ${i + 1}: ${esc(x.title)}${S.completed.has(x.id) ? ' (đã hoàn thành)' : ''}">${S.completed.has(x.id) ? ic('check') : i + 1}</li>`).join('')}</ol><p class="small lp-where">${SYNC === 'account' ? ic('check') + ' Tiến độ được lưu vào tài khoản của bạn, xem được trên mọi thiết bị.' : 'Tiến độ đang lưu trên thiết bị này. <a href="account.html">Đăng nhập</a> để lưu theo tài khoản.'}</p></div><div class="section"><h2>${N} bài học</h2><div class="grid">${LESSONS.map((x, i) => { const ok = S.completed.has(x.id); return `<button class="tile ${ok ? 'lp-done' : ''}" data-action="lesson" data-id="${x.id}">${ok ? '<span class="lp-badge" aria-hidden="true">' + ic('check') + '</span>' : ''}<span class="tileicon">${ic(ok ? 'check' : x.icon)}</span><span class="txt"><span class="small">Bài ${i + 1} · ${esc(x.topic)}</span><strong>${esc(x.title)}</strong><small class="${ok ? 'lp-ok' : ''}">${ok ? 'Đã hoàn thành · có thể học lại' : `Chưa hoàn thành · video 1 phút · ${PER_LESSON} câu hỏi`}</small></span>${ic('chev')}</button>` }).join('')}</div></div>` }
+      const idx = LESSONS.indexOf(l), head = `${button('library', ic('back') + ' Danh sách bài học', 'quiet back')}<div class="row"><span class="pill">Bài ${idx + 1}/${N}</span>${S.completed.has(l.id) ? '<span class="pill lp-all">✓ Đã hoàn thành</span>' : ''}<span class="small">${esc(l.topic)}</span></div>`, R = S.ls;
+      if (screen === 'lesson' || !R) { return `<div class="layout"><section class="card stack">${head}<div><p class="eyebrow">Video 1 phút</p><h1>${esc(l.title)}</h1></div>${videoBlock(l)}<div class="cta">${button('lesson-quiz', 'Làm ' + PER_LESSON + ' câu hỏi ngay ' + ic('arrow'), 'primary')}<span class="small">Không bắt buộc xem hết video</span></div><details class="lv-sum" open><summary>Tóm tắt bài học</summary><div class="stack"><div class="notice">${ic(l.icon)}<div><h3>Tình huống thường gặp</h3><p>${esc(l.situation)}</p></div></div><div><h2>3 dấu hiệu cần cảnh giác</h2><ol class="steps">${l.signals.map((x, i) => `<li><span class="num">${i + 1}</span><p>${esc(x)}</p></li>`).join('')}</ol></div><div class="notice good">${ic('shield')}<div><h3>Cách xử lý an toàn</h3><p>${esc(l.action)}</p></div></div></div></details></section><aside class="stack"><section class="card"><h2>Ghi nhớ 3 không</h2><ol class="steps"><li><span class="num">1</span><p>Không vội chuyển tiền.</p></li><li><span class="num">2</span><p>Không chia sẻ OTP.</p></li><li><span class="num">3</span><p>Không bấm link lạ.</p></li></ol></section><section class="card"><h2>Cách tính hoàn thành</h2><p class="sub">Mỗi lượt có ${PER_LESSON} câu lấy ngẫu nhiên từ ${lessonQs(l).length} câu của bài. Trả lời đúng từ ${PASS} câu là hoàn thành bài.</p></section></aside></div>` }
+      if (screen === 'lesson-score') { const sc = R.answers.filter((a, i) => a === R.qs[i].correct).length, ok = sc >= PASS, next = LESSONS[idx + 1]; return `<section class="card stack">${head}<p class="eyebrow">Kết quả bài ${idx + 1} · ${esc(l.title)}</p><div class="score">${ic('trophy')}<div class="value">${sc}<span style="font-size:.38em">/${R.qs.length}</span></div><h2>${ok ? 'Hoàn thành bài học!' : 'Gần được rồi!'}</h2><p>${ok ? 'Bạn đã nắm được các dấu hiệu chính của chủ đề này.' : `Cần đúng từ ${PASS}/${R.qs.length} câu để hoàn thành. Xem lại video hoặc tóm tắt rồi thử lượt câu hỏi khác.`}</p></div>${progress(sc, R.qs.length)}${R.qs.some((q, i) => R.answers[i] !== q.correct) ? `<div><h2>Các câu cần xem lại</h2><div class="stack">${R.qs.map((q, i) => R.answers[i] === q.correct ? '' : `<div class="feedback bad"><p><strong>${esc(q.text)}</strong></p><p>Đáp án đúng: ${esc(q.options[q.correct])}</p><p class="small">${esc(q.explanation)}</p></div>`).join('')}</div></div>` : ''}<div class="cta">${button('lesson-again', ic('refresh') + ' Làm lượt câu hỏi khác', 'secondary')}${button('lesson-video', 'Xem lại video', 'secondary')}${ok && next ? button('lesson-next', 'Bài tiếp theo ' + ic('arrow'), 'primary') : ''}${button('quiz-from-lesson', 'Luyện quiz ' + ic('arrow'), ok && next ? 'secondary' : 'primary')}</div></section>` }
+      const q = R.qs[R.i], locked = R.answers.length > R.i; return `<section class="card stack">${head}<div class="between"><p class="eyebrow" style="margin:0">Câu ${R.i + 1}/${R.qs.length}</p>${button('lesson-video', 'Xem lại video', 'quiet')}</div>${progress(R.i + (locked ? 1 : 0), R.qs.length)}<p class="question">${esc(q.text)}</p><div class="stack">${choices(q, locked ? R.answers[R.i] : S.lessonSelected, locked, 'lesson-select')}</div>${locked ? feedback(q, R.answers[R.i]) + `<div class="cta">${button('lesson-step', R.i === R.qs.length - 1 ? 'Xem kết quả ' + ic('arrow') : 'Câu tiếp theo ' + ic('arrow'), 'primary')}</div>` : button('lesson-submit', 'Kiểm tra câu trả lời', 'primary full', S.lessonSelected === null ? 'disabled' : '')}</section>`
+    }
+    function lessonRound(l) { S.ls = { qs: shuffle(lessonQs(l)).slice(0, PER_LESSON).map(mixQ), answers: [], i: 0 }; S.lessonSelected = null }
+    function openLesson(id) { const l = lessonById(id); if (!l) { go('F04', 'library'); return } S.lessonId = id; S.ls = null; S.lessonSelected = null; try { history.replaceState(null, '', '?lesson=' + encodeURIComponent(id)) } catch { } go('F04', 'lesson') }
+    function act04(a, b) {
+      const l = lessonById(S.lessonId), R = S.ls; switch (a) {
+        case 'lesson': openLesson(b.dataset.id); break; case 'library': try { history.replaceState(null, '', location.pathname) } catch { } go('F04', 'library'); break;
+        case 'lesson-quiz': case 'lesson-again': if (l) { lessonRound(l); go('F04', 'lesson-q') } break;
+        case 'lesson-video': S.ls = null; go('F04', 'lesson'); break;
+        case 'lesson-select': if (R && R.answers.length === R.i) { S.lessonSelected = +b.dataset.index; render(); app.querySelector(`[data-action="lesson-select"][data-index="${S.lessonSelected}"]`)?.focus() } break;
+        case 'lesson-submit': if (R && R.answers.length === R.i && S.lessonSelected !== null) { R.answers.push(S.lessonSelected); render(); app.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' }) } break;
+        case 'lesson-step': if (R && R.answers.length === R.i + 1) { S.lessonSelected = null; if (R.i === R.qs.length - 1) { const sc = R.answers.filter((x, i) => x === R.qs[i].correct).length; if (sc >= PASS) markDone(l.id); go('F04', 'lesson-score') } else { R.i++; go('F04', 'lesson-q') } } break;
+        case 'lesson-next': { const next = LESSONS[LESSONS.indexOf(l) + 1]; next ? openLesson(next.id) : go('F04', 'library'); break }
+        case 'quiz-from-lesson': goPage('F05', l ? '?lesson=' + encodeURIComponent(l.id) : ''); break
+      }
+    }
+    function ACT(a, b) { return act04(a, b) }
+    function initPage() { const id = QS.get('lesson'); if (id && lessonById(id)) openLesson(id); syncProgress() }
+    init();
+  </script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

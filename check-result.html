@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Lá Chắn Số. Kết quả kiểm tra, lý do và việc nên làm tiếp theo." />
+  <title>Lá Chắn Số | Kết quả và hành động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+
+  <style>
+    .ai-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+      color: var(--lcs-blue);
+      background: var(--lcs-blue-soft);
+      border: 1px solid var(--lcs-blue-line);
+      border-radius: 6px;
+      padding: 0 5px;
+      margin-right: 2px;
+      vertical-align: 1px
+    }
+
+    .ai-advice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--lcs-blue-softer);
+      border: 1px solid var(--lcs-blue-line);
+      font-size: 13px;
+      color: var(--lcs-text-2);
+      line-height: 1.6
+    }
+
+    .ai-advice strong {
+      display: block;
+      color: var(--lcs-ink)
+    }
+
+    .ai-advice p {
+      margin: 2px 0 0
+    }
+
+    .ai-advice .ic {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--lcs-blue)
+    }
+
+    .ai-advice.warn {
+      background: var(--lcs-amber-soft);
+      border-color: var(--lcs-warn-line)
+    }
+
+    .ai-advice.warn .ic {
+      color: var(--lcs-warn-mid)
+    }
+  </style>
+</head>
+
+<body class="has-tabbar">
+  <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m5 12 14 0m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m19 12-14 0m6-6-6 6 6 6" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v.2" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.4 2.2 18.7a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+      <path d="M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M21 16v3a2 2 0 0 1-2 2C9.6 21 3 14.4 3 5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 1.8L8 11a15 15 0 0 0 5 5l1.9-1.9a2 2 0 0 1 1.8-.6l2.6.5A2 2 0 0 1 21 16Z" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7 .3l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7-.3l-2 2a5 5 0 0 0 7 7L13 18" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20m-15 5h4" />
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1L3 20l1.8-5.1a7.5 7.5 0 1 1 15.2-3.4Z" />
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-9.6 9.6a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L8.6 18.3a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-7h6v7" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.8L3 9m0-6v6h6M4 13a8 8 0 0 0 14.4 4.8L21 15m0 6v-6h-6" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h14" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.2.7 3.5 2.8 3.5 6" />
+    </symbol>
+    <symbol id="icon-wifi-off" viewBox="0 0 24 24">
+      <path
+        d="m3 3 18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 9a15 15 0 0 1 4.2-2.7M22 9a15 15 0 0 0-11-3.9M12 20h.01" />
+    </symbol>
+  </svg>
+  <div class="site-shell">
+    <div data-lcs-header-slot></div>
+    <main class="main-layout">
+      <aside class="intro-panel" aria-label="Giới thiệu chức năng">
+        <div class="intro-topline"><span class="pill muted"><svg class="ic">
+              <use href="#icon-shield"></use>
+            </svg> KẾT QUẢ KIỂM TRA</span></div>
+        <h1>Hiểu rõ <em>rủi ro</em>,<br />biết việc cần làm.</h1>
+        <p class="intro-desc">Mỗi kết quả đều kèm lý do, nguồn và thời điểm đối chiếu. Kết quả là gợi ý để bạn thận
+          trọng, không phải kết luận ai đó phạm tội.</p>
+        <div class="process-rail" style="margin-top:28px"><span class="rail-title">Ba mức kết quả</span>
+          <div><span class="rail-number" style="background:#14a05a;border-color:#14a05a;color:#fff">✓</span><span>An
+              toàn có điều kiện: có căn cứ tích cực</span></div>
+          <div><span class="rail-number" style="background:#f2a20c;border-color:#f2a20c;color:#fff">?</span><span>Nghi
+              ngờ: thiếu dữ liệu hoặc bất thường</span></div>
+          <div><span class="rail-number" style="background:#e5373a;border-color:#e5373a;color:#fff">!</span><span>Nguy
+              hiểm: bằng chứng rủi ro mạnh</span></div>
+        </div>
+        <p class="intro-footnote"><svg class="ic">
+            <use href="#icon-info"></use>
+          </svg> Không tìm thấy báo cáo ≠ an toàn</p>
+      </aside>
+      <section class="workspace" aria-label="Kết quả kiểm tra">
+        <div class="workspace-header"><span class="runtime-badge demo">Kết quả mang tính tham khảo</span><a
+            class="text-link" href="quick-check.html" style="text-decoration:none"><svg class="ic">
+              <use href="#icon-left"></use>
+            </svg> Kiểm tra khác</a></div>
+        <div id="app" aria-live="polite"></div>
+        <footer class="workspace-footer">Lá Chắn Số · Kết quả chỉ mang tính <strong>tham khảo</strong>, không phải kết
+          luận pháp lý.</footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* Lá Chắn Số - F08 Kết quả và hành động. Không phụ thuộc thư viện.
+       Nhận dữ liệu từ F01: sessionStorage "lcs_check_request" (hoặc ?type=&value=).
+       Gửi sang F02: sessionStorage "lcs_f02_prefill" (F02 đã đọc khóa này khi khởi động). */
+    (() => {
+      "use strict";
+      const PAGES = {
+        F01: "quick-check.html",
+        F02: "report.html",
+        F00: "index.html",
+        F03: "ask-family.html",
+        F04: "learn.html"
+      };
+      const READY = { F00: true, F01: true, F02: true, F03: true, F04: true };
+      // Hình thức lừa đảo -> bài học F04 phù hợp (id bài trong F04)
+      const LESSON_FOR = { fake_authority: "authority", fake_job: "job", fake_gift: "shopping", phishing: "link", investment: "finance" }; // mã bài khớp data/lessons.js (v38+)
+      const KEY_REQUEST = "lcs_check_request";
+      const KEY_F02 = "lcs_f02_prefill";
+      const $ = (s) => document.querySelector(s);
+      const root = $("#app");
+      const icon = (n) => `<svg class="ic" aria-hidden="true"><use href="#icon-${n}"></use></svg>`;
+      const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const TYPE_LABEL = { phone: ["Số điện thoại", "phone"], url: ["Đường dẫn URL", "link"], bank: ["Số tài khoản", "card"], message: ["Tin nhắn", "message"] };
+
+      /* ===== DỮ LIỆU: tra cứu báo cáo đã xác minh trên máy chủ + danh sách tên miền chính thức ===== */
+      let COMMUNITY = null; // kết quả từ /api/lcs/check/indicator cho lần kiểm tra hiện tại
+      const DB = {
+        // Tên miền chính thức (gồm cả tên miền con): cơ quan nhà nước, ngân hàng, ví điện tử, báo lớn
+        verifiedDomains: ["gov.vn", "chinhphu.vn", "vietcombank.com.vn", "techcombank.com", "techcombank.com.vn", "bidv.com.vn", "agribank.com.vn",
+          "vietinbank.vn", "mbbank.com.vn", "tpb.vn", "acb.com.vn", "vpbank.com.vn", "sacombank.com.vn", "momo.vn", "zalopay.vn", "evn.com.vn",
+          "vnexpress.net", "tuoitre.vn", "thanhnien.vn", "dantri.com.vn", "vtv.vn", "nhandan.vn", "baodongnai.com.vn"],
+        // Nền tảng lớn cho người dùng tự đăng nội dung: chỉ tin đúng tên miền chính (không tin mọi tên miền con như sites.google.com)
+        verifiedExact: ["youtube.com", "m.youtube.com", "youtu.be", "google.com", "google.com.vn", "facebook.com", "m.facebook.com", "zalo.me", "chat.zalo.me",
+          "tiktok.com", "shopee.vn", "lazada.vn", "tiki.vn", "wikipedia.org", "vi.wikipedia.org", "microsoft.com", "apple.com", "gmail.com", "mail.google.com"],
+        source: "Dữ liệu cảnh báo Lá Chắn Số",
+      };
+      const BRANDS = ["vietcombank", "techcombank", "bidv", "agribank", "vietinbank", "mbbank", "tpbank", "momo", "zalopay", "shopee", "lazada", "congan", "bocongan", "dichvucong", "vneid", "evn", "thue"];
+      const RISKY_TLDS = ["xyz", "top", "click", "icu", "buzz", "online", "site", "live", "shop", "vip"];
+      const SHORTENERS = ["bit.ly", "tinyurl.com", "t.co", "cutt.ly", "shorturl.at", "rb.gy"];
+
+      const noMark = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+      const digits = (s) => s.replace(/\D/g, "");
+      function normPhone(v) { let d = digits(v); if (v.trim().startsWith("+84")) d = "0" + d.slice(2); else if (d.startsWith("84") && d.length === 11) d = "0" + d.slice(2); return d; }
+
+      function analyzeUrl(raw) {
+        const reasons = []; let score = 0; let scamType = "phishing";
+        let u; try { u = new URL(raw); } catch { return { level: "warn", reasons: [{ tone: "amber", text: "Không đọc được đường dẫn này." }], scamType }; }
+        const host = u.hostname.toLowerCase().replace(/^www\./, "");
+        const add = (tone, text) => { reasons.push({ tone, text }); score += tone === "red" ? 3 : 1; };
+        const rep = COMMUNITY && COMMUNITY.reports ? COMMUNITY : null;
+        if (rep) { add("red", `Tên miền này có trong ${rep.reports} báo cáo đã được cán bộ xác minh, gần nhất ngày ${rep.last_seen}.`); scamType = rep.category; }
+        if (u.protocol === "https:" && !u.username && (DB.verifiedExact.includes(host) || DB.verifiedDomains.some((d) => host === d || host.endsWith("." + d))))
+          return { level: "safe", reasons: [{ tone: "green", text: `Tên miền ${host} nằm trong danh sách trang chính thức đã xác minh.` }, { tone: "blue", text: "Hãy kiểm tra kỹ từng ký tự trên thanh địa chỉ trước khi nhập thông tin." }], scamType: "" };
+        if (u.protocol === "http:") add("amber", "Trang không dùng kết nối bảo mật HTTPS.");
+        if (host.includes("xn--")) add("red", "Tên miền dùng ký tự đặc biệt có thể giả mạo chữ cái (punycode).");
+        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host)) add("red", "Đường dẫn dùng địa chỉ IP thay cho tên miền.");
+        if (u.username || raw.includes("@")) add("red", "Đường dẫn chứa ký tự @ có thể che giấu trang thật.");
+        const brand = BRANDS.find((b) => host.replace(/[-.]/g, "").includes(b));
+        if (brand) add("red", `Tên miền có chữ "${brand}" nhưng không phải trang chính thức đã xác minh. Đây là dấu hiệu giả mạo thường gặp.`);
+        const tld = host.split(".").pop();
+        if (RISKY_TLDS.includes(tld)) add("amber", `Đuôi tên miền .${tld} hay bị dùng cho trang lừa đảo ngắn hạn.`);
+        if (SHORTENERS.includes(host)) add("amber", "Đây là link rút gọn, không biết trước trang đích thật.");
+        if ((host.match(/-/g) || []).length >= 2) add("amber", "Tên miền có nhiều dấu gạch ngang, kiểu đặt tên hay gặp ở trang giả.");
+        if (/dang-?nhap|login|xac-?minh|verify|otp/.test(u.pathname.toLowerCase())) add("amber", "Đường dẫn dẫn tới trang đăng nhập hoặc xác minh.");
+        const noData = !reasons.length;
+        if (noData) reasons.push({ tone: "amber", text: "Chưa có báo cáo nào về tên miền này. Chưa có báo cáo không có nghĩa là an toàn." });
+        return { level: score >= 3 ? "danger" : "warn", reasons, scamType, noData };
+      }
+      function analyzePhone(raw) {
+        const p = normPhone(raw);
+        const rep = COMMUNITY && COMMUNITY.reports ? COMMUNITY : null;
+        if (rep) return {
+          level: "danger", scamType: rep.category, reasons: [
+            { tone: "red", text: `Số này có trong ${rep.reports} báo cáo đã được cán bộ xác minh, gần nhất ngày ${rep.last_seen}.` },
+            { tone: "red", text: `Hình thức được phản ánh: ${rep.category_label}.` }]
+        };
+        const reasons = [{ tone: "amber", text: "Chưa có dữ liệu về số này. Không tìm thấy báo cáo không có nghĩa là an toàn." }];
+        if (raw.trim().startsWith("+") && !raw.trim().startsWith("+84")) reasons.unshift({ tone: "amber", text: "Đây là số quốc tế. Cuộc gọi lạ từ nước ngoài cần đặc biệt cảnh giác." });
+        return { level: "warn", scamType: "", reasons };
+      }
+      function analyzeBank(raw) {
+        const rep = COMMUNITY && COMMUNITY.reports ? COMMUNITY : null;
+        if (rep) return {
+          level: "danger", scamType: rep.category, reasons: [
+            { tone: "red", text: `Số tài khoản này có trong ${rep.reports} báo cáo đã được cán bộ xác minh, gần nhất ngày ${rep.last_seen}.` },
+            { tone: "red", text: `Hình thức được phản ánh: ${rep.category_label}.` }]
+        };
+        return {
+          level: "warn", scamType: "", reasons: [
+            { tone: "amber", text: "Chưa có báo cáo nào về số tài khoản này. Không tìm thấy báo cáo không có nghĩa là an toàn." },
+            { tone: "blue", text: "Hãy xác minh người nhận qua kênh khác (gọi số bạn đã biết, gặp trực tiếp) trước khi chuyển tiền." }]
+        };
+      }
+      // Quy tắc từ khóa; có máy chủ thì kết hợp thêm AI phân tích.
+      const MSG_RULES = [
+        [/\botp\b|ma xac (thuc|nhan)|mat khau/, "red", "Tin nhắn yêu cầu mã OTP hoặc mật khẩu. Cơ quan, ngân hàng thật không bao giờ hỏi thông tin này.", ""],
+        [/cong an|vien kiem sat|toa an|rua tien|vu an/, "amber", "Tin nhắn nhắc tới công an, vụ án hoặc rửa tiền để gây sợ hãi.", "fake_authority"],
+        [/ngan hang|khoa tai khoan|tai khoan (cua ban )?(bi|se)/, "amber", "Tin nhắn nói tài khoản của bạn có vấn đề và cần xử lý.", "fake_authority"],
+        [/chuyen (tien|khoan)|nop (tien|phi)|phi kich hoat|dat coc/, "amber", "Tin nhắn yêu cầu chuyển tiền hoặc nộp phí.", ""],
+        [/gap|ngay lap tuc|trong \d+ ?(h|gio|phut)|het han/, "amber", "Tin nhắn hối thúc, tạo áp lực thời gian.", ""],
+        [/trung thuong|qua tang|nhan qua|tri an/, "amber", "Tin nhắn hứa trao thưởng hoặc quà tặng.", "fake_gift"],
+        [/viec nhe|luong cao|cong tac vien|\bctv\b|lam tai nha/, "amber", "Tin nhắn mời việc nhẹ lương cao.", "fake_job"],
+        [/dau tu|loi nhuan|sinh loi|lai suat cao/, "amber", "Tin nhắn hứa hẹn lợi nhuận đầu tư cao.", "investment"],
+      ];
+      function analyzeMessage(raw) {
+        const t = noMark(raw); const reasons = []; let score = 0; let scamType = "";
+        for (const [re, tone, text, type] of MSG_RULES) if (re.test(t)) { reasons.push({ tone, text }); score += tone === "red" ? 3 : 1; if (type && !scamType) scamType = type; }
+        const link = raw.match(/https?:\/\/[^\s]+|\b[\w-]+\.(?:xyz|top|click|icu|vip|online|site|com|vn|net)\b[^\s]*/i);
+        if (link) {
+          const r = analyzeUrl(/^https?:/i.test(link[0]) ? link[0] : "https://" + link[0]);
+          if (r.level === "danger") { reasons.push({ tone: "red", text: `Tin nhắn chứa đường dẫn đáng ngờ: ${link[0]}` }); score += 3; scamType = scamType || "phishing"; }
+          else if (r.level === "warn") { reasons.push({ tone: "amber", text: `Tin nhắn chứa đường dẫn chưa xác minh: ${link[0]}` }); score += 1; }
+        }
+        const noData = !reasons.length;
+        if (noData) reasons.push({ tone: "amber", text: "Không thấy dấu hiệu rõ ràng, nhưng chưa đủ căn cứ để kết luận an toàn." });
+        return { level: score >= 3 ? "danger" : "warn", reasons, scamType, noData }; // tin nhắn không bao giờ được "an toàn" chỉ nhờ từ khóa
+      }
+      /* ===== AI GEMINI (qua server.js, khóa API chỉ nằm ở máy chủ) =====
+         Chỉ chạy khi trang mở qua http://localhost (start-server.bat). Mở bằng file:// hoặc máy chủ lỗi
+         => dùng quy tắc từ khóa ở trên. AI không bao giờ hạ mức cảnh báo mà quy tắc đã tìm thấy. */
+      const CONNECTED = location.protocol === "http:" || location.protocol === "https:";
+      const AI_TYPES = ["message", "url"]; // SĐT và số tài khoản: AI không có dữ liệu báo cáo nên chỉ dùng danh sách đối chiếu
+      const AI_LEVEL = { an_toan: "safe", nghi_ngo: "warn", nguy_hiem: "danger" };
+      const RANK = { safe: 0, warn: 1, danger: 2 };
+      // Che bớt dữ liệu cá nhân trước khi gửi AI (giữ đường dẫn vì đó là dấu hiệu quan trọng)
+      const redactAI = (t) => String(t).replace(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/gi, "[email]")
+        .replace(/((?:OTP|mã xác thực|mật khẩu|password)\s*[:=]?\s*)\d{4,8}\b/gi, "$1[đã che]")
+        .replace(/\b\d{9,12}\b(?![\w.-]*\.[a-z])/gi, "[dãy số]");
+      async function askAI(req) {
+        if (!CONNECTED || !AI_TYPES.includes(req.type)) return { status: "off" };
+        const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 24000);
+        try {
+          const res = await fetch("/api/analyze", {
+            method: "POST", headers: { "Content-Type": "application/json" }, cache: "no-store", signal: ctrl.signal,
+            body: JSON.stringify({ type: req.type, text: req.type === "message" ? redactAI(req.value) : req.value })
+          });
+          const x = await res.json().catch(() => null);
+          if (res.ok && x && x.ai === true && AI_LEVEL[x.muc] && Array.isArray(x.ly_do)) return { status: "ok", data: x };
+          return { status: res.status === 503 ? "off" : "fallback", note: x && x.message };
+        } catch { return { status: "fallback", note: "Không nhận được phản hồi từ AI." }; }
+        finally { clearTimeout(timer); }
+      }
+      /* Gộp lý do của AI và của quy tắc theo chủ đề (OTP, công an, chuyển tiền, hối thúc, đường dẫn...).
+         Mỗi ý chỉ hiện một lần: giữ câu của AI, lấy màu chấm nặng nhất. Lý do có số liệu đối chiếu (đã bị báo cáo, danh sách xác minh) luôn giữ. */
+      const TOPICS = [["secret", /otp|mat khau|ma xac (thuc|nhan)|ma bi mat|cccd|can cuoc|thong tin (ca nhan|bao mat)|password/], ["authority", /cong an|vien kiem sat|toa an|rua tien|vu an|canh sat|co quan|to chuc|tu xung|gia danh|mao danh/], ["bank", /ngan hang|khoa tai khoan|tai khoan (cua ban )?(bi|se|co van de)/], ["money", /chuyen (tien|khoan)|nop (tien|phi)|dong (tien|phi)|phi (kich hoat|dich vu|nhan)|dat coc|tien truoc/], ["urgency", /gap|ngay lap tuc|hoi thuc|ap luc|trong \d+ ?(h|gio|phut)|het han|khan cap|thoi gian/], ["link", /duong dan|duong link|\blink\b|\burl\b|ten mien|truy cap|trang web|website/], ["prize", /trung thuong|qua tang|nhan qua|tri an|phan thuong/], ["job", /viec nhe|luong cao|cong tac vien|\bctv\b|tuyen dung|lam tai nha|nhiem vu|viec lam/], ["invest", /dau tu|loi nhuan|sinh loi|lai suat/]];
+      const topicsOf = (t) => { const n = noMark(t); return new Set(TOPICS.filter(([, re]) => re.test(n)).map(([k]) => k)); };
+      const TONE_RANK = { green: 0, blue: 0, amber: 1, red: 2 };
+      function dedupeReasons(aiList, localList) {
+        const ai = aiList.map((r) => ({ ...r, topics: topicsOf(r.text) }));
+        const kept = [];
+        for (const r of localList) {
+          const tp = topicsOf(r.text);
+          const factual = /bao cao \d+ lan|co trong \d+ bao cao|duoc can bo xac minh|danh sach|danh ba|da xac minh|punycode|dia chi ip/.test(noMark(r.text));
+          const owners = ai.filter((a) => [...tp].some((k) => a.topics.has(k)));
+          if (!factual && owners.length) {
+            owners.forEach((a) => { if ((TONE_RANK[r.tone] || 0) > (TONE_RANK[a.tone] || 0)) a.tone = r.tone; });
+            continue; // ý này AI đã nói, bỏ câu của quy tắc
+          }
+          kept.push(r);
+        }
+        return [...ai.map(({ topics, ...r }) => r), ...kept];
+      }
+      function mergeAI(local, ai) {
+        if (ai.status !== "ok") return { ...local, ai: null, aiStatus: ai.status, aiNote: ai.note || "" };
+        const x = ai.data; let level = AI_LEVEL[x.muc];
+        // Quy tắc không thấy dấu hiệu nào (chỉ là "chưa có dữ liệu") và AI đánh giá an toàn: cho "An toàn có điều kiện".
+        const aiSafeOnly = local.noData && level === "safe";
+        if (!aiSafeOnly && RANK[local.level] > RANK[level]) level = local.level;  // không hạ mức của quy tắc khi quy tắc có thấy dấu hiệu
+        if (!aiSafeOnly && level === "safe" && local.level !== "safe") level = "warn";
+        if (aiSafeOnly) local = { ...local, reasons: [{ tone: "blue", text: "Chưa có báo cáo nào về nội dung này. Nếu bị yêu cầu chuyển tiền, OTP hay mật khẩu, hãy dừng lại kiểm tra." }], aiSafe: true };
+        const tone = { an_toan: "green", nghi_ngo: "amber", nguy_hiem: "red" }[x.muc];
+        const reasons = dedupeReasons(x.ly_do.map((text) => ({ tone, text, ai: true })), local.reasons);
+        return { ...local, level, reasons, ai: { muc: x.muc, advice: x.loi_khuyen, model: x.model, provider: x.provider || "", cached: !!x.cached }, aiStatus: "ok" };
+      }
+      // Đối chiếu: quy tắc cục bộ + AI (nếu có máy chủ). Mô phỏng lỗi mạng giữ nguyên cho buổi demo.
+      async function checkCommunity(req) {
+        if (!/^https?:$/.test(location.protocol) || !["phone", "bank", "url"].includes(req.type)) return null;
+        try {
+          const r = await fetch("/api/lcs/check/indicator", { method: "POST", credentials: "same-origin", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: req.type, value: req.value }) });
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      }
+      async function lookup(req, failThisTime) {
+        if (failThisTime || !navigator.onLine) { await new Promise((r) => setTimeout(r, 900)); throw new Error("network"); }
+        const fn = { phone: analyzePhone, url: analyzeUrl, bank: analyzeBank, message: analyzeMessage }[req.type];
+        COMMUNITY = await checkCommunity(req);
+        const local = fn(req.value);
+        const [ai] = await Promise.all([askAI(req), new Promise((r) => setTimeout(r, 600))]);
+        return { ...mergeAI(local, ai), checkedAt: new Date() };
+      }
+
+      /* ===== GIAO DIỆN ===== */
+      const LEVEL = {
+        safe: { cls: "safe", icon: "check-circle", label: "An toàn có điều kiện", title: "Có căn cứ tích cực, vẫn cần thận trọng", sub: "Thông tin này khớp với nguồn đã xác minh. Tuy vậy, hãy tiếp tục xác minh nếu bị yêu cầu chuyển tiền hoặc cung cấp mã OTP." },
+        warn: { cls: "warn", icon: "alert", label: "Nghi ngờ", title: "Chưa đủ căn cứ, hãy dừng lại kiểm tra", sub: "Hệ thống thiếu dữ liệu hoặc thấy điểm bất thường. Đừng chuyển tiền cho tới khi xác minh được qua kênh chính thức hoặc người thân." },
+        danger: { cls: "danger", icon: "alert", label: "Nguy hiểm", title: "Có dấu hiệu lừa đảo rõ ràng", sub: "Dừng mọi giao dịch ngay. Không cung cấp OTP, mật khẩu hay chuyển tiền theo yêu cầu này." }
+      };
+      const TODO = {
+        safe: ["Chỉ liên hệ lại qua số hoặc trang bạn tự tìm từ nguồn chính thức.", "Không cung cấp OTP, mật khẩu cho bất kỳ ai, kể cả nhân viên.", "Nếu thấy điều bất thường, hãy kiểm tra lại hoặc hỏi người thân."],
+        warn: ["Chưa chuyển tiền, chưa bấm vào đường dẫn.", "Gọi lại cho người hoặc tổ chức đó qua số bạn đã biết từ trước.", "Hỏi ý kiến người thân trước khi quyết định.", "Nếu chắc chắn có dấu hiệu lừa đảo, hãy báo cáo để cảnh báo cộng đồng."],
+        danger: ["Dừng giao dịch, cúp máy hoặc không trả lời tin nhắn.", "Không cung cấp OTP, mật khẩu, ảnh CCCD.", "Nếu đã chuyển tiền: gọi ngay tổng đài ngân hàng của bạn để yêu cầu hỗ trợ và trình báo cơ quan công an nơi gần nhất.", "Báo cáo để cộng đồng được cảnh báo."]
+      };
+      const state = { req: null, result: null, phase: "loading", failNext: false };
+
+      function stepper() {
+        return `<nav class="stepper" aria-label="Tiến trình kiểm tra"><div class="step done"><span class="step-bubble">${icon("check")}</span><span class="step-label">Chọn loại</span></div><div class="step-line"></div><div class="step done"><span class="step-bubble">${icon("check")}</span><span class="step-label">Nhập thông tin</span></div><div class="step-line"></div><div class="step active" aria-current="step"><span class="step-bubble">3</span><span class="step-label">Kết quả</span></div></nav>`;
+      }
+      function checkedItem() {
+        const [label, g] = TYPE_LABEL[state.req.type] || ["Thông tin", "info"];
+        return `<div class="checked-item">${icon(g)}<div style="min-width:0"><small>${label} bạn kiểm tra</small><code>${esc(state.req.value)}</code></div></div>`;
+      }
+      function tile(page, cls, ic, title, sub, action, query) {
+        return `<button type="button" class="action-tile ${cls}" data-go="${page}" ${query ? `data-q="${esc(query)}"` : ""} ${action ? `data-action="${action}"` : ""}>${icon(ic)}<strong>${title}</strong><small>${sub}</small></button>`;
+      }
+      function actions(level) {
+        const report = (cls) => tile("F02", cls, "flag", "Báo cáo lừa đảo", "Mở trang Báo cáo, thông tin đã được điền sẵn", "report");
+        const ask = (cls) => tile("F03", cls, "users", "Hỏi người thân", "Gửi kết quả cho người bạn tin tưởng");
+        const lesson = LESSON_FOR[state.result.scamType] || (state.req.type === "url" ? "link" : "account");
+        const learn = tile("F04", "", "book", "Bài học liên quan", "Học 1 phút cách nhận biết chiêu này", "", "?lesson=" + lesson);
+        const again = (cls) => tile("F01", cls, "search", "Kiểm tra khác", "Quay lại Kiểm tra nhanh");
+        if (level === "danger") return report("danger") + ask("") + learn;
+        if (level === "warn") return ask("primary") + report("") + learn;
+        return again("primary") + tile("F00", "", "home", "Về trang chủ", "Xem tất cả chức năng") + learn;
+      }
+      function view() {
+        if (state.phase === "empty") return `<div class="form-card"><div class="form-inner"><div class="loading-card">${icon("info")}<h2 class="screen-title" style="margin-top:12px">Chưa có thông tin để kiểm tra</h2><p>Hãy bắt đầu từ trang Kiểm tra nhanh.</p><div class="action-row" style="justify-content:center"><a class="btn btn-primary" style="flex:0 1 auto" href="${PAGES.F01}">${icon("search")} Đến Kiểm tra nhanh</a></div></div></div></div>`;
+        if (state.phase === "loading") return `<div class="form-card"><div class="form-inner">${stepper()}${checkedItem()}<div class="loading-card"><span class="loading-spinner"></span><p>Đang đối chiếu dữ liệu đã xác minh và dấu hiệu rủi ro${CONNECTED && AI_TYPES.includes(state.req.type) ? ", AI đang phân tích (có thể mất vài giây)" : ""}...</p></div></div></div>`;
+        if (state.phase === "error") return `<div class="form-card"><div class="form-inner">${stepper()}${checkedItem()}
+      <div role="alert" class="inline-feedback">${icon("wifi-off")}<span>Mất mạng hoặc dịch vụ đang lỗi. Thông tin của bạn vẫn được giữ nguyên.</span></div>
+      <p class="screen-subtitle">Lỗi kết nối không có nghĩa là thông tin này an toàn. Trong lúc chờ, đừng chuyển tiền hay cung cấp OTP.</p>
+      <div class="action-row"><a class="btn btn-secondary" href="${PAGES.F01}?edit=1">${icon("left")} Sửa thông tin</a><button type="button" class="btn btn-primary" data-action="retry">${icon("refresh")} Thử lại</button></div></div></div>`;
+        const r = state.result; const L = LEVEL[r.level];
+        return `<div class="form-card"><div class="form-inner">${stepper()}
+      ${checkedItem()}
+      <section class="verdict ${L.cls}"><div class="verdict-top"><span class="verdict-icon">${icon(L.icon)}</span><div><p class="verdict-label">${L.label}</p><h2 id="screen-heading" tabindex="-1">${L.title}</h2></div></div><p class="verdict-sub">${r.aiSafe ? "AI không thấy dấu hiệu lừa đảo. Vẫn cần thận trọng nếu bị yêu cầu chuyển tiền hoặc cung cấp mã bí mật." : L.sub}</p></section>
+      <h3 class="section-title"><span class="section-index">01</span> Vì sao có kết quả này?</h3>
+      <ul class="reason-list">${r.reasons.map((x) => `<li><span class="dot ${x.tone}"></span><span>${x.ai ? '<b class="ai-tag">AI</b> ' : ""}${esc(x.text)}</span></li>`).join("")}</ul>
+      ${r.ai ? `<div class="ai-advice">${icon("info")}<div><strong>Lời khuyên từ AI</strong><p>${esc(r.ai.advice)}</p></div></div>` : ""}
+      ${r.aiStatus === "fallback" ? `<div class="ai-advice warn">${icon("alert")}<div><strong>AI đang bận, đã dùng quy tắc từ khóa</strong><p>${esc(r.aiNote || "AI tạm thời không phản hồi.")} Kết quả trên vẫn đầy đủ lý do và việc nên làm. Bạn có thể bấm Kiểm tra lại sau khoảng 20 giây để có thêm nhận xét của AI.</p></div></div>` : ""}
+      <p class="source-line"><span>${icon("info")} Nguồn: ${DB.source}${r.ai ? " · AI " + esc(r.ai.provider || "") + " (" + esc(r.ai.model || "") + ")" + (r.ai.cached ? ", kết quả đã lưu" : "") + " + quy tắc" : AI_TYPES.includes(state.req.type) ? " · quy tắc từ khóa" : ""}</span><span>${icon("clock")} Đối chiếu lúc ${r.checkedAt.toLocaleString("vi-VN")}</span></p>
+      <h3 class="section-title"><span class="section-index">02</span> Việc nên làm ngay</h3>
+      <ol class="todo-list">${TODO[r.level].map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="action-grid">${actions(r.level)}</div>
+      <div class="action-row" style="margin-top:14px"><a class="btn btn-quiet" href="${PAGES.F01}?edit=1">${icon("left")} Sửa thông tin vừa nhập</a></div>
+      <p class="mock-note">${r.ai ? "Phần đánh giá có nhãn AI do mô hình AI đưa ra, có thể sai, chỉ để tham khảo." : "AI chưa tham gia kết quả này."}</p>
+    </div></div>`;
+      }
+      let toastTimer;
+      function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2600); }
+      function render() { root.innerHTML = view(); }
+
+      async function run() {
+        state.phase = "loading"; render();
+        const fail = state.failNext; state.failNext = false;
+        try { state.result = await lookup(state.req, fail); state.phase = "result"; render(); $("#screen-heading")?.focus({ preventScroll: true }); }
+        catch { state.phase = "error"; render(); }
+      }
+
+      // Chuyển sang F02 với dữ liệu điền sẵn (khóa "lcs_f02_prefill" mà F02 đã đọc sẵn)
+      function goReport() {
+        const { type, value } = state.req; const r = state.result;
+        let indicatorType = type;
+        // F02 nhận SĐT 0xxx (10–11 số) hoặc tổng đài 1900/1800; số khác gửi dưới dạng "Thông tin khác"
+        if (type === "phone" && !/^(?:0\d{9,10}|1[89]00\d{4,6})$/.test(String(value).trim().replace(/^\+\s*84/, "0").replace(/\D/g, ""))) indicatorType = "other";
+        const label = { safe: "An toàn có điều kiện", warn: "Nghi ngờ", danger: "Nguy hiểm" }[r.level];
+        const prefill = {
+          source: "F08",
+          indicatorType,
+          indicator: value,
+          scamType: r.scamType || (type === "url" ? "phishing" : ""),
+          description: `[Gợi ý từ kết quả kiểm tra: ${label}] ${r.reasons.map((x) => x.text).join(" ")} Hãy sửa lại phần này theo đúng sự việc bạn gặp.`.slice(0, 1200)
+        };
+        try { sessionStorage.setItem(KEY_F02, JSON.stringify(prefill)); }
+        catch { toast("Trình duyệt chặn lưu tạm. Bạn sẽ cần nhập lại thông tin ở trang báo cáo."); }
+        location.href = PAGES.F02 + "?from=F08";
+      }
+      root.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-action]");
+        if (a && a.dataset.action === "retry") { run(); return; }
+        if (a && a.dataset.action === "report") { goReport(); return; }
+        const g = e.target.closest("[data-go]");
+        if (g) {
+          const page = g.dataset.go;
+          if (!READY[page]) { toast(`Trang ${page} chưa sẵn sàng.`); return; }
+          if (page === "F03" && state.result) {
+            // Gửi nhãn đánh giá (không gửi chỉ báo gốc) sang F03 để người dùng có thể kèm vào lời nhắn
+            const assessment = { safe: "CONDITIONALLY_SAFE", warn: "SUSPICIOUS", danger: "DANGEROUS" }[state.result.level];
+            try { sessionStorage.setItem("lcs_f03_context", JSON.stringify({ assessment, indicator_type: state.req.type, source: "F08" })); } catch { }
+          }
+          location.href = PAGES[page] + (g.dataset.q || "");
+        }
+      });
+
+      function init() {
+        const q = new URLSearchParams(location.search);
+        let req = null;
+        if (q.get("type") && q.get("value")) req = { type: q.get("type"), value: q.get("value"), simulateError: q.get("simulateError") === "1" };
+        else { try { req = JSON.parse(sessionStorage.getItem(KEY_REQUEST) || "null"); } catch { } }
+        if (!req || !TYPE_LABEL[req.type] || !req.value) { state.phase = "empty"; render(); return; }
+        state.req = req;
+        if (req.simulateError) {
+          state.failNext = true;
+          // chỉ mô phỏng lỗi một lần, để khi quay lại từ F02 không bị lỗi tiếp
+          try { sessionStorage.setItem(KEY_REQUEST, JSON.stringify({ ...req, simulateError: false })); } catch { }
+        }
+        run();
+      }
+      init();
+    })();
+  </script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

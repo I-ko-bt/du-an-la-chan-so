@@ -1,0 +1,259 @@
+/* v43 · Màu nhấn phụ để giao diện bớt đơn sắc. Chỉ đổi màu, không đổi bố cục hay hình dạng.
+   Mỗi chức năng một tông riêng, hài hòa với xanh Đoàn/vàng, đủ tương phản trên nền trắng. */
+:root {
+  --acc-blue: #00539c;
+  --acc-blue-bg: #e3eefa;
+  --acc-green: #0f7f47;
+  --acc-green-bg: #e3f5ea;
+  --acc-violet: #6b46c1;
+  --acc-violet-bg: #efe9fb;
+  --acc-amber: #b45309;
+  --acc-amber-bg: #fdf0d5;
+  --acc-teal: #0b7285;
+  --acc-teal-bg: #dff3f6;
+  --acc-rose: #c2255c;
+  --acc-rose-bg: #fce8ef;
+  --acc-slate: #475569;
+  --acc-slate-bg: #eef1f5;
+}
+
+/* Trang chủ máy tính: 3 thẻ "Học để phòng tránh" */
+.feature[href="learn.html"] .f-icon {
+  background: var(--acc-green-bg);
+  color: var(--acc-green)
+}
+
+.feature[href="quiz.html"] .f-icon {
+  background: var(--acc-violet-bg);
+  color: var(--acc-violet)
+}
+
+.feature[href="game.html"] .f-icon {
+  background: var(--acc-amber-bg);
+  color: var(--acc-amber)
+}
+
+.feature[href="learn.html"]:hover {
+  border-color: #9fd6b6
+}
+
+.feature[href="quiz.html"]:hover {
+  border-color: #c9b8ef
+}
+
+.feature[href="game.html"]:hover {
+  border-color: #f0cf8c
+}
+
+/* Trang chủ điện thoại: ô Học 1 phút / Luyện quiz / Minigame */
+#lcs-mobile-home .m-tile[href="learn.html"] .m-tile-icon {
+  background: var(--acc-green-bg);
+  color: var(--acc-green)
+}
+
+#lcs-mobile-home .m-tile[href="quiz.html"] .m-tile-icon {
+  background: var(--acc-violet-bg);
+  color: var(--acc-violet)
+}
+
+#lcs-mobile-home .m-tile[href="game.html"] .m-tile-icon {
+  background: var(--acc-amber-bg);
+  color: var(--acc-amber)
+}
+
+#lcs-mobile-home .m-tile[href="ask-family.html"] .m-tile-icon {
+  background: var(--acc-teal-bg);
+  color: var(--acc-teal)
+}
+
+#lcs-mobile-home .m-tile[href*="tra_cuu"] .m-tile-icon {
+  background: var(--acc-violet-bg);
+  color: var(--acc-violet)
+}
+
+/* Trang Học tập (study.html) */
+.st-card[href="learn.html"] .st-ic {
+  background: var(--acc-green-bg);
+  color: var(--acc-green)
+}
+
+.st-card[href="quiz.html"] .st-ic {
+  background: var(--acc-violet-bg);
+  color: var(--acc-violet)
+}
+
+.st-card[href="game.html"] .st-ic {
+  background: var(--acc-amber-bg);
+  color: var(--acc-amber)
+}
+
+/* Kiểm tra nhanh: 4 loại thông tin */
+.choice[data-type="phone"] .ic {
+  color: var(--acc-green)
+}
+
+.choice[data-type="url"] .ic {
+  color: var(--acc-violet)
+}
+
+.choice[data-type="bank"] .ic {
+  color: var(--acc-amber)
+}
+
+.choice[data-type="message"] .ic {
+  color: var(--acc-teal)
+}
+
+/* Báo cáo: 6 hình thức lừa đảo */
+.choice[data-scam="fake_authority"] .ic {
+  color: var(--acc-blue)
+}
+
+.choice[data-scam="fake_job"] .ic {
+  color: var(--acc-teal)
+}
+
+.choice[data-scam="phishing"] .ic {
+  color: var(--acc-violet)
+}
+
+.choice[data-scam="fake_gift"] .ic {
+  color: var(--acc-rose)
+}
+
+.choice[data-scam="investment"] .ic {
+  color: var(--acc-amber)
+}
+
+.choice[data-scam="other"] .ic {
+  color: var(--acc-slate)
+}
+
+/* Icon trong ô: thêm nền tròn nhạt cùng tông (không đổi kích thước ô) */
+.choice[data-type] .ic,
+.choice[data-scam] .ic {
+  box-sizing: content-box;
+  padding: 6px;
+  border-radius: 10px;
+  margin: -6px 0 -6px -6px
+}
+
+.choice[data-type="phone"] .ic {
+  background: var(--acc-green-bg)
+}
+
+.choice[data-type="url"] .ic {
+  background: var(--acc-violet-bg)
+}
+
+.choice[data-type="bank"] .ic {
+  background: var(--acc-amber-bg)
+}
+
+.choice[data-type="message"] .ic {
+  background: var(--acc-teal-bg)
+}
+
+.choice[data-scam="fake_authority"] .ic {
+  background: var(--acc-blue-bg)
+}
+
+.choice[data-scam="fake_job"] .ic {
+  background: var(--acc-teal-bg)
+}
+
+.choice[data-scam="phishing"] .ic {
+  background: var(--acc-violet-bg)
+}
+
+.choice[data-scam="fake_gift"] .ic {
+  background: var(--acc-rose-bg)
+}
+
+.choice[data-scam="investment"] .ic {
+  background: var(--acc-amber-bg)
+}
+
+.choice[data-scam="other"] .ic {
+  background: var(--acc-slate-bg)
+}
+
+.choice.active .ic {
+  background: #fff
+}
+
+/* Học 1 phút: thanh tiến độ, % và 6 chấm bài */
+.progress span {
+  background: linear-gradient(90deg, var(--acc-blue), var(--acc-green))
+}
+
+.lp-dots li:not(.on) {
+  font-weight: 800
+}
+
+.lp-dots li:nth-child(6n+1):not(.on) {
+  background: var(--acc-blue-bg);
+  border-color: #b9d3ef;
+  color: var(--acc-blue)
+}
+
+.lp-dots li:nth-child(6n+2):not(.on) {
+  background: var(--acc-teal-bg);
+  border-color: #a9dbe3;
+  color: var(--acc-teal)
+}
+
+.lp-dots li:nth-child(6n+3):not(.on) {
+  background: var(--acc-violet-bg);
+  border-color: #d3c6f1;
+  color: var(--acc-violet)
+}
+
+.lp-dots li:nth-child(6n+4):not(.on) {
+  background: var(--acc-amber-bg);
+  border-color: #f0cf8c;
+  color: var(--acc-amber)
+}
+
+.lp-dots li:nth-child(6n+5):not(.on) {
+  background: var(--acc-rose-bg);
+  border-color: #f2bccf;
+  color: var(--acc-rose)
+}
+
+.lp-dots li:nth-child(6n+6):not(.on) {
+  background: var(--acc-green-bg);
+  border-color: #a9dcbd;
+  color: var(--acc-green)
+}
+
+/* Học 1 phút: icon 6 bài học, mỗi bài một tông (bài đã hoàn thành giữ màu xanh lá sẵn có) */
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+1) .tileicon {
+  background: var(--acc-blue-bg);
+  color: var(--acc-blue)
+}
+
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+2) .tileicon {
+  background: var(--acc-teal-bg);
+  color: var(--acc-teal)
+}
+
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+3) .tileicon {
+  background: var(--acc-violet-bg);
+  color: var(--acc-violet)
+}
+
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+4) .tileicon {
+  background: var(--acc-amber-bg);
+  color: var(--acc-amber)
+}
+
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+5) .tileicon {
+  background: var(--acc-rose-bg);
+  color: var(--acc-rose)
+}
+
+.grid>.tile[data-action="lesson"]:not(.lp-done):nth-child(6n+6) .tileicon {
+  background: var(--acc-green-bg);
+  color: var(--acc-green)
+}

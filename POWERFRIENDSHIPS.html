@@ -1,0 +1,2291 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="Một điểm truy cập cho bốn hạng mục báo cáo, tài nguyên và hồ sơ quản lý nhóm." name="description" />
+  <title>Cổng điều hành đồ án</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --primary: #2563eb;
+      --text: #0f172a;
+      --secondary-text: #475569;
+      --muted: #64748b;
+      --surface: #fff;
+      --bg: #f4f7fb;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px #0f294a0b;
+      --space: 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      letter-spacing: -.018em;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: var(--secondary-text);
+    }
+
+    .skip {
+      position: absolute;
+      left: 10px;
+      top: -100px;
+      background: white;
+      padding: 12px;
+      z-index: 10;
+    }
+
+    .skip:focus {
+      top: 10px;
+    }
+
+    .site-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    .header-inner {
+      max-width: 1440px;
+      margin: auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--navy);
+      font-weight: 850;
+      line-height: 1.2;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .1em;
+      margin-top: 3px;
+    }
+
+    .menu-toggle {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    .site-header nav {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 4px;
+    }
+
+    .js .site-header nav:not(.open) {
+      display: none;
+    }
+
+    .site-header nav a {
+      padding: 8px 11px;
+      border-radius: 8px;
+      color: var(--secondary-text);
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .site-header nav a:hover,
+    .site-header nav a.active {
+      background: #eaf2ff;
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(100% - 32px, 1180px);
+      margin: 0 auto;
+      padding: 34px 0 56px;
+      flex: 1;
+    }
+
+    .page-heading {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .page-heading p {
+      max-width: 850px;
+      font-size: 1.06rem;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-heading {
+      margin-bottom: 15px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .report-card {
+      color: var(--text);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+
+    .report-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px #2563eb18;
+      text-decoration: none;
+    }
+
+    .report-number {
+      display: inline-grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      background: #eaf2ff;
+      border-radius: 11px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .more {
+      margin-top: auto;
+      font-weight: 700;
+      color: #1d4ed8;
+      font-size: .85rem;
+    }
+
+    .legacy {
+      margin-top: 22px;
+    }
+
+    .legacy h2 {
+      color: inherit;
+    }
+
+    .legacy .wrap {
+      max-width: none !important;
+    }
+
+    .legacy .hub-grid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+
+    @media (min-width: 620px) {
+      .legacy .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .legacy .hub-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      }
+    }
+
+    .legacy .hub-card {
+      min-width: 0;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      min-width: 100px;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: #eaf1fa;
+      color: var(--navy);
+      font-weight: 750;
+    }
+
+    td {
+      color: var(--secondary-text);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f5f9ff;
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      background: white;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-block;
+      align-self: flex-start;
+      border: 1px solid var(--primary);
+      border-radius: 9px;
+      background: var(--primary);
+      color: white;
+      padding: 10px 16px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (min-width:620px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+
+    }
+
+    @media (min-width:1050px) {
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .site-header nav,
+      .js .site-header nav:not(.open) {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .grid.four {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .grid.years {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .container {
+        padding-top: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    @media print {
+
+      .site-header,
+      .btn {
+        display: none !important;
+      }
+
+      body {
+        background: white;
+      }
+
+      .container {
+        width: 100%;
+        padding: 0;
+      }
+
+      .card,
+      .table-wrap {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+
+      .table-wrap {
+        overflow: visible;
+      }
+
+      table {
+        min-width: 0 !important;
+        font-size: 9px;
+      }
+
+      th,
+      td {
+        min-width: 0 !important;
+        padding: 5px;
+      }
+
+      .section {
+        break-inside: auto;
+      }
+    }
+
+    .legacy-0 .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .legacy-0 .hero {
+      background: linear-gradient(135deg, #0B1F3A 0%, var(--navy) 55%, #1D4ED8 100%);
+      color: var(--surface);
+      border-radius: 16px;
+      padding: 28px 26px;
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .legacy-0 .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .legacy-0 .hero-eyebrow {
+      display: inline-block;
+      background: rgba(147, 197, 253, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #DBEAFE;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .legacy-0 .hero h1 {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .legacy-0 .hero-sub {
+      font-size: 14px;
+      color: var(--border);
+      line-height: 1.6;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .legacy-0 .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .legacy-0 .pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      color: var(--soft);
+    }
+
+    .legacy-0 .pill strong {
+      color: #93C5FD;
+      font-weight: 700;
+    }
+
+    .legacy-0 .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .legacy-0 .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .legacy-0 .section-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .legacy-0 .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .legacy-0 .hub-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .legacy-0 .hub-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12);
+    }
+
+    .legacy-0 .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .legacy-0 .ic-notion {
+      background: #F1F5F9;
+      color: var(--text);
+    }
+
+    .legacy-0 .ic-github {
+      background: var(--border);
+      color: var(--navy);
+    }
+
+    .legacy-0 .ic-drive {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .legacy-0 .ic-discord {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .legacy-0 .ic-zalo {
+      background: #DBEAFE;
+      color: #1D4ED8;
+    }
+
+    .legacy-0 .hub-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .legacy-0 .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .legacy-0 .hub-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .legacy-0 .hub-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .legacy-0 .hub-role {
+      font-size: 12.5px;
+      color: var(--secondary-text);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .legacy-0 .hub-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .legacy .hero {
+      background: linear-gradient(135deg, #0b1f3a, var(--navy) 55%, #1d4ed8);
+      color: white;
+    }
+
+    .legacy .hero h2 {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .legacy .hero-sub {
+      color: #e2e8f0;
+    }
+
+    .legacy .hub-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .legacy .hub-card:hover {
+      text-decoration: none;
+    }
+
+    .legacy .hub-role {
+      font-size: .87rem;
+    }
+
+    .legacy .hero {
+      padding: 24px;
+    }
+
+    .legacy .section-head {
+      margin: 4px 0;
+    }
+
+    .nv1-group {
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .nv1-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #dbeafe;
+    }
+
+    .nv1-group-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .nv1-group-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nv1-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .nv1-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nv1-grid--single {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .nv1-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .nv1-card:hover {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      box-shadow: 0 8px 22px rgba(15, 41, 74, 0.08);
+    }
+
+    .nv1-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .nv1-badge {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: #1d4ed8;
+      background: #eaf2ff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .nv1-topic {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 4px 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+      font-size: .75rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nv1-card h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .nv1-points {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: .9rem;
+      color: var(--secondary-text);
+    }
+
+    .nv1-points strong {
+      color: var(--navy);
+    }
+
+    .nv2-member-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .nv2-member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .nv2-member-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nv2-member-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .nv2-member-role {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+
+    .nv2-matrix-title {
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .nv2-table {
+      min-width: 720px;
+    }
+
+    .nv2-table ul {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .nv2-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 6px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .nv2-member-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .nv2-member-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nv2-member-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nv2-summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .nv2-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .nv2-summary-item {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+    }
+
+    .nv2-summary-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .nv2-year-pill {
+      display: inline-block;
+      background: #eaf2ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* ===== NV3: ỨNG DỤNG GENAI — LÁ CHẮN SỐ ===== */
+    .nv3-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-top: 18px;
+    }
+
+    .nv3-toolbar-info {
+      display: grid;
+      gap: 3px;
+    }
+
+    .nv3-toolbar-info strong {
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .nv3-toolbar-info span {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .nv3-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nv3-grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .nv3-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .nv3-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+    }
+
+    .nv3-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+      color: var(--secondary-text);
+      font-size: 0.92rem;
+    }
+
+    .nv3-list strong {
+      color: var(--navy);
+    }
+
+    .nv3-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    @media (min-width: 760px) {
+      .nv3-flow {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .nv3-step {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.88rem;
+    }
+
+    .nv3-step span {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .nv3-step strong {
+      display: block;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: #1d4ed8;
+      text-transform: uppercase;
+    }
+
+    .member-id {
+      font-size: .78rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .role {
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 750;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    dd {
+      margin: 3px 0 0;
+      color: var(--secondary-text);
+      overflow-wrap: anywhere;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .member-name-row .member-id {
+      flex-shrink: 0;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body><a class="skip" href="#main">Chuyển đến nội dung</a>
+  <header class="site-header">
+    <div class="header-inner"><a class="brand" href="#index"><svg aria-hidden="true" height="38" viewbox="0 0 40 44"
+          width="34">
+          <path d="M20 2 37 9v12c0 10-7 16-17 21C10 37 3 31 3 21V9Z" fill="#2563eb"></path>
+          <path d="m11 21 6 6 12-13" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"
+            stroke-width="3.5"></path>
+        </svg><span>HỒ SƠ ĐỒ ÁN | NHẬP MÔN NGÀNH<small>PROJECT HUB · 2026</small></span></a><button
+        aria-controls="site-nav" aria-expanded="false" class="menu-toggle" type="button"><span
+          aria-hidden="true">☰</span> Menu</button>
+      <nav aria-label="Điều hướng chính" id="site-nav"><a aria-current="page" class="active" href="#index">Tổng
+          quan</a><a href="#nhap-mon">NV1 · Tổng hợp kiến thức</a><a href="#lo-trinh">NV2 · Lộ trình 4 năm</a><a
+          href="#du-an">NV3 · Lá Chắn Số</a><a href="#tien-do">NV4 · Quản lí nhóm</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container" id="main" tabindex="-1">
+    <div data-page="index" data-title="Cổng điều hành đồ án">
+      <div class="legacy legacy-0">
+        <div class="wrap">
+          <section class="hero">
+            <div class="hero-eyebrow">Cổng Điều hành &amp; Báo cáo Đồ án Cuối kỳ</div>
+            <h2>Dự án "Lá Chắn Số" — Học phần Nhập môn ngành</h2>
+            <p class="hero-sub">
+              Trung tâm theo dõi trực tiếp 4 hạng mục báo cáo học phần (Tổng hợp Nhập môn ngành, Lộ trình học tập 4 năm,
+              Ứng dụng GenAI giả lập nền tảng phòng tránh lừa đảo trực tuyến "Lá Chắn Số", Hồ sơ phân công &amp; tiến độ
+              nhóm 5 thành viên).
+            </p>
+            <div class="meta-pills">
+              <div class="pill"><strong>GVHD:</strong> <span id="meta-gvhd"></span></div>
+              <div class="pill"><strong>Lớp:</strong> <span id="meta-lop"></span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <section class="section">
+        <div class="section-heading">
+          <h2>Bốn hạng mục nộp báo cáo</h2>
+        </div>
+        <div class="grid four"><a class="card report-card" href="#nhap-mon"><span class="report-number">01</span>
+            <h3>Tổng hợp Nhập môn ngành</h3>
+            <p>Kiến thức, vị trí nghề nghiệp và đạo đức</p><span class="more">Xem nội dung →</span>
+          </a><a class="card report-card" href="#lo-trinh"><span class="report-number">02</span>
+            <h3>Lộ trình học tập 4 năm</h3>
+            <p>Mục tiêu từng năm, chứng chỉ và sân chơi</p><span class="more">Xem nội dung →</span>
+          </a><a class="card report-card" href="#du-an"><span class="report-number">03</span>
+            <h3>Ứng dụng GenAI</h3>
+            <p>Kiến trúc, chức năng, demo minh họa</p><span class="more">Xem nội dung →</span>
+          </a><a class="card report-card" href="#tien-do"><span class="report-number">04</span>
+            <h3>Quản lý nhóm</h3>
+            <p>WBS, task, tiến độ và nghiệm thu</p><span class="more">Xem nội dung →</span>
+          </a>
+        </div>
+      </section>
+    </div>
+    <div data-page="nhap-mon" data-title="Tổng hợp nội dung Nhập môn ngành" hidden="">
+      <div class="page-heading">
+        <h1>Tổng hợp nội dung Nhập môn ngành</h1>
+      </div>
+
+      <section class="nv1-group">
+        <div class="nv1-group-head">
+          <h2 class="nv1-group-title">Phần A · Nền tảng ngành, chuẩn ABET &amp; định hướng nghề nghiệp</h2>
+          <span class="nv1-group-sub">Chương 1 – Chương 4</span>
+        </div>
+
+        <div class="nv1-grid">
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 01</span>
+                <h3>Khoa Công nghệ Thông tin và bức tranh ngành</h3>
+              </div>
+              <span class="nv1-topic">Nền tảng ngành</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Môi trường tại LHU:</strong> Đại học Lạc Hồng (thành lập 1997) triển khai Build-IT, Oracle
+                Academy và Cisco Networking Academy.</li>
+              <li><strong>Bức tranh CNTT:</strong> Thu thập, xử lý, lưu trữ và trao đổi thông tin số qua phần mềm, KHMT,
+                HTTT, mạng và an toàn thông tin.</li>
+              <li><strong>Chủ động sinh viên:</strong> Thành thạo email trường, LMS, cổng sinh viên, làm việc với cố vấn
+                học tập, CLB/dự án và liêm chính học thuật.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 02</span>
+                <h3>Chương trình đào tạo chuẩn ABET và năng lực kỹ sư</h3>
+              </div>
+              <span class="nv1-topic">Chuẩn đầu ra</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Hệ thống mục tiêu &amp; chuẩn:</strong> ABET kiểm định theo từng chương trình; PEO, PLO, PI và
+                CLO liên kết mục tiêu dài hạn với chuẩn đầu ra môn học.</li>
+              <li><strong>5 chuẩn PLO trọng tâm:</strong> PLO1 (giải quyết vấn đề), PLO2 (thiết kế hệ thống/quy trình),
+                PLO3 (giao tiếp &amp; tài liệu kỹ thuật), PLO4 (kiểm thử &amp; phân tích), PLO5 (làm việc &amp; lãnh đạo
+                nhóm).</li>
+              <li><strong>Cấu trúc 4 năm:</strong> Đại cương → cơ sở ngành → chuyên ngành → thực tập → đồ án, cần bám
+                sát môn tiên quyết.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 03</span>
+                <h3>Bản đồ nghề nghiệp Công nghệ Thông tin</h3>
+              </div>
+              <span class="nv1-topic">Nghề nghiệp &amp; Scrum</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Đa dạng hướng đi:</strong> Web, di động, QA/QC, mạng, an toàn thông tin, dữ liệu, AI, DevOps
+                và đa phương tiện.</li>
+              <li><strong>Quy trình &amp; thăng tiến:</strong> Vận hành theo Scrum (sprint, họp hằng ngày, review &amp;
+                cải tiến); lộ trình Intern → Fresher → Junior → Middle → Senior → Tech Lead/Architect.</li>
+              <li><strong>Chuẩn bị từ năm nhất:</strong> Tạo GitHub, viết README rõ ràng, làm dự án nhỏ, đọc JD và rèn
+                ngoại ngữ.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 04</span>
+                <h3>Kỹ năng học đại học và tư duy lập trình viên chuyên nghiệp</h3>
+              </div>
+              <span class="nv1-topic">Tư duy &amp; Kỹ năng</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Quản trị học tập:</strong> Tự chủ thời gian tự học, đọc tài liệu kỹ thuật, ghi chép Cornell,
+                sắp xếp ưu tiên và tập trung theo Pomodoro/time-blocking.</li>
+              <li><strong>Giao tiếp &amp; hợp tác:</strong> Trao đổi rõ ràng, lịch sự (đặc biệt qua email học thuật) và
+                phối hợp nhóm đồng bộ.</li>
+              <li><strong>Tư duy mã nguồn &amp; pháp lý:</strong> Đặt tên rõ nghĩa, tránh lặp mã, tách hàm theo SRP, bảo
+                vệ dữ liệu và tôn trọng bản quyền/giấy phép phần mềm.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="nv1-group">
+        <div class="nv1-group-head">
+          <h2 class="nv1-group-title">Phần B · Kỹ năng học tập, kiểm chứng thông tin &amp; GenAI có trách nhiệm</h2>
+          <span class="nv1-group-sub">Chương 5 – Chương 8</span>
+        </div>
+
+        <div class="nv1-grid">
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 05</span>
+                <h3>Trí tuệ nhân tạo tạo sinh và kỹ thuật viết prompt</h3>
+              </div>
+              <span class="nv1-topic">GenAI &amp; Prompt</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Khả năng &amp; giới hạn:</strong> Hỗ trợ viết nội dung, tạo ảnh, sinh mã theo ngữ cảnh nhưng
+                vẫn có thể sai lệch thông tin (ChatGPT, Gemini, Claude, Copilot, NotebookLM, Perplexity).</li>
+              <li><strong>Cấu trúc prompt:</strong> Xác định rõ vai trò, bối cảnh, nhiệm vụ, ràng buộc và định dạng đầu
+                ra; ưu tiên giải thích, đặt câu hỏi ôn tập và phản biện kế hoạch.</li>
+              <li><strong>An toàn tài khoản:</strong> Bật 2FA, không nhập mật khẩu hay dữ liệu nhạy cảm và luôn kiểm
+                chứng kết quả.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 06</span>
+                <h3>Đọc, tóm tắt và ghi nhớ tài liệu với AI</h3>
+              </div>
+              <span class="nv1-topic">Học tập cùng AI</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Tóm tắt &amp; hệ thống hóa:</strong> Tóm tắt nhiều mức độ, lập đề cương, giải thích thuật ngữ;
+                luôn đính kèm tài liệu gốc để hạn chế suy diễn.</li>
+              <li><strong>Ghi nhớ dài hạn:</strong> Kết hợp flashcard, trắc nghiệm, tự kiểm tra, ôn tập ngắt quãng và
+                đối chiếu lại ý cốt lõi với bản gốc.</li>
+              <li><strong>Tổ chức làm việc:</strong> Tách luồng hội thoại theo từng môn, lưu tài liệu giá trị và xây
+                dựng kho prompt cá nhân.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 07</span>
+                <h3>Dịch thuật chuyên ngành, viết báo cáo và kiểm chứng thông tin</h3>
+              </div>
+              <span class="nv1-topic">Báo cáo &amp; Kiểm chứng</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Dịch thuật &amp; biên tập:</strong> Giữ đúng ngữ cảnh và thuật ngữ chuyên ngành, đối chiếu bản
+                gốc khi sửa ngữ pháp và trình bày.</li>
+              <li><strong>Cấu trúc báo cáo kỹ thuật:</strong> Vấn đề → cơ sở kiến thức → thiết kế giải pháp → triển khai
+                → thực nghiệm → đánh giá, đúng biểu mẫu và trích dẫn chuẩn.</li>
+              <li><strong>Chống ảo giác AI:</strong> AI có thể bịa nguồn, số liệu hoặc mã; sinh viên phải kiểm chứng,
+                ghi nhận phần dùng AI và chịu trách nhiệm với bài nộp.</li>
+            </ul>
+          </article>
+
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Chương 08</span>
+                <h3>Prompt nâng cao và AI hỗ trợ lập trình</h3>
+              </div>
+              <span class="nv1-topic">Lập trình với AI</span>
+            </div>
+            <ul class="nv1-points">
+              <li><strong>Kỹ thuật nâng cao:</strong> Gán vai trò chuyên gia, dùng ví dụ mẫu (few-shot), yêu cầu lập
+                luận từng bước và tinh chỉnh theo kết quả thực tế.</li>
+              <li><strong>Hỗ trợ phát triển mã:</strong> Giải thích code, tìm lỗi, tối ưu cấu trúc và gợi ý test case
+                (GitHub Copilot, Google Antigravity); bắt buộc hiểu mã và kiểm thử kỹ.</li>
+              <li><strong>Quản trị rủi ro:</strong> Gắn nhãn/nguồn cho hình ảnh, sơ đồ do AI tạo, lưu nhật ký prompt và
+                tuyệt đối không đưa API key hay dữ liệu mật vào AI.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="nv1-group">
+        <div class="nv1-group-head">
+          <h2 class="nv1-group-title">Phần C · Tổng kết học phần</h2>
+          <span class="nv1-group-sub">Kết luận</span>
+        </div>
+
+        <div class="nv1-grid nv1-grid--single">
+          <article class="nv1-card">
+            <div class="nv1-card-top">
+              <div>
+                <span class="nv1-badge">Tổng kết</span>
+                <h3>Kết luận học phần Nhập môn ngành</h3>
+              </div>
+              <span class="nv1-topic">Tổng kết</span>
+            </div>
+            <p>Học phần trang bị cho sinh viên góc nhìn toàn diện về ngành CNTT, định hướng nghề nghiệp rõ ràng, kỹ năng
+              tự học và làm việc nhóm hiệu quả, cùng thái độ sử dụng AI an toàn, minh bạch và có trách nhiệm cho đồ án
+              cũng như sự nghiệp sau này.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div data-page="lo-trinh" data-title="Lộ trình học tập 4 năm" hidden="">
+      <div class="page-heading">
+        <h1>Lộ trình học tập 4 năm</h1>
+      </div>
+      <div class="nv2-selector-bar" role="tablist" aria-label="Chọn thành viên xem lộ trình">
+        <button type="button" class="nv2-member-btn active" role="tab" aria-selected="true" data-target-member="bao">1.
+          Lưu Quốc Bảo</button>
+        <button type="button" class="nv2-member-btn" role="tab" aria-selected="false" data-target-member="minh">2.
+          Vũ Bình Minh</button>
+        <button type="button" class="nv2-member-btn" role="tab" aria-selected="false" data-target-member="tin">3. Lê
+          Trung Tín</button>
+        <button type="button" class="nv2-member-btn" role="tab" aria-selected="false" data-target-member="manh">4. Phạm
+          Duy Mạnh</button>
+      </div>
+      <div class="nv2-member-list">
+
+        <!-- 1. LƯU QUỐC BẢO -->
+        <article class="nv2-member-card" data-member="bao">
+          <div class="nv2-member-header">
+            <h2 class="nv2-member-name">Lưu Quốc Bảo</h2>
+            <span class="nv2-member-role">Phát triển phần mềm (Front-End / Back-End / Hệ thống)</span>
+          </div>
+          <div class="nv2-summary-grid">
+            <div class="nv2-summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Nền tảng Toán CC1, Nhập môn/Kỹ thuật lập trình, UI/UX; Tiếng Anh từ mức ~4.0; hòa nhập CLB SmartThings và
+              rút kinh nghiệm từ Hackathon 11/2026.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Học thuật</strong>
+              GPA &gt;= 3.60 (săn Học bổng; mục tiêu tốt nghiệp Giỏi/Xuất sắc GPA &gt;= 3.6).
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Ngoại ngữ</strong>
+              Tiếng Anh 5.0+ (Năm 1) → IELTS 6.0 (Năm 2) → IELTS 6.5–7.0 (Năm 3) → IELTS 7.0 &amp; HSK 1–2 (hè Năm 2) →
+              HSK 3 (đầu HK7 Năm 4).
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Cuộc thi &amp; CLB</strong>
+              Hackathon 2027 (Chung kết / Top 5), Hackathon 2028 (đạt giải); phát triển từ thành viên lên Core (Năm 2),
+              Senior CLB SmartThings (Năm 3) và bàn giao (Năm 4).
+            </div>
+          </div>
+          <h3 class="nv2-matrix-title">Lộ trình 4 năm</h3>
+          <div class="table-wrap">
+            <table class="nv2-table">
+              <thead>
+                <tr>
+                  <th>Năm học</th>
+                  <th>Chuyên môn &amp; Kỹ năng cốt lõi</th>
+                  <th>Chứng chỉ &amp; Hoạt động</th>
+                  <th>Sản phẩm / Mốc kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 1</span></td>
+                  <td>
+                    <ul>
+                      <li>Nắm vững Toán CC1, Nhập môn LT, Kỹ thuật LT, Thiết kế UI/UX.</li>
+                      <li>Học sớm OOP và tự làm 2 sản phẩm Web riêng.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Kéo Tiếng Anh 4.0 → 5.0+.</li>
+                      <li>Hòa nhập CLB SmartThings, mổ xẻ bài học từ Hackathon 11/2026.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>GPA &gt;= 3.60 (săn Học bổng).</li>
+                      <li>Hoàn thành 50 bài thuật toán &amp; 2 sản phẩm Web riêng.</li>
+                      <li>Tiếng Anh 5.0+.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 2</span></td>
+                  <td>
+                    <ul>
+                      <li>Chinh phục CTDL&amp;GT, CSDL, Mạng MT, OOP, Front-End.</li>
+                      <li>Học vượt Back-End &amp; tự bù kiến thức Hệ điều hành.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>IELTS chạm 6.0 → bắt đầu học HSK 1–2 dịp hè.</li>
+                      <li>Thi Hackathon 2027 &amp; lên Core CLB SmartThings.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Chung kết / Top 5 Hackathon 2027.</li>
+                      <li>Hoàn thành đợt Kiến tập doanh nghiệp.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 3</span></td>
+                  <td>
+                    <ul>
+                      <li>Đi sâu Back-End, PTTK Hệ thống, cụm môn Python, Mobile/Web.</li>
+                      <li>Rèn tư duy hệ thống chịu tải &amp; học Rust.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Thi lấy chứng chỉ IELTS 7.0 vào Hè 2029.</li>
+                      <li>Thi Hackathon 2028 &amp; lên Senior CLB SmartThings.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Có bằng IELTS 6.5–7.0.</li>
+                      <li>Đạt giải Hackathon 2028.</li>
+                      <li>Giữ vai trò Senior CLB SmartThings.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 4</span></td>
+                  <td>
+                    <ul>
+                      <li>Hoàn tất cụm môn Kỹ nghệ phần mềm (HK7).</li>
+                      <li>Thực tập doanh nghiệp (6hs) &amp; Khóa luận tốt nghiệp (8hs).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Thi lấy bằng HSK 3 đầu HK7.</li>
+                      <li>Rèn tác phong làm việc chuyên nghiệp &amp; bàn giao CLB.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Tốt nghiệp Giỏi/Xuất sắc (GPA &gt;= 3.6).</li>
+                      <li>Đủ IELTS 7.0 + HSK 3 + Offer việc làm.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 2. VŨ BÌNH MINH -->
+        <article class="nv2-member-card" data-member="minh" hidden="">
+          <div class="nv2-member-header">
+            <h2 class="nv2-member-name">Vũ Bình Minh</h2>
+            <span class="nv2-member-role">AI Application Developer (Python → ML, Deep Learning/PyTorch, RAG &amp; AI
+              Agents)</span>
+          </div>
+          <div class="nv2-summary-grid">
+            <div class="nv2-summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Mới nắm Python cơ bản; ưu tiên xây nền lập trình, tư duy giải quyết vấn đề, dữ liệu và tiếng Anh kỹ thuật
+              trước khi đi sâu ML/DL/AI Agents.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Năng lực đầu ra (2030)</strong>
+              Tự viết/đọc/sửa/bảo trì Python, Git, SQL, API, DB; xử lý dữ liệu &amp; mô hình ML/DL phù hợp; tích hợp
+              LLM, RAG, AI Agents vào ứng dụng hoàn chỉnh; ứng tuyển Junior Python Developer / AI Application Developer
+              / phần mềm tích hợp AI.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Hồ sơ ứng tuyển</strong>
+              3–4 dự án tốt trên GitHub, 1 sản phẩm AI hoàn chỉnh và đồ án tốt nghiệp có thể demo.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Ngân sách chứng chỉ AI dự kiến</strong>
+              Phương án cốt lõi 5,86–7,15 triệu đồng (dự phòng 10%: ~6,5–7,9 triệu đồng); Có thêm AI-103: 10,20–11,48
+              triệu đồng (dự phòng 10%: ~11,2–12,7 triệu đồng) theo tỷ giá tham khảo 26.280 VND/USD ngày 06/12/2026.
+            </div>
+          </div>
+          <h3 class="nv2-matrix-title">Lộ trình 4 năm</h3>
+          <div class="table-wrap">
+            <table class="nv2-table">
+              <thead>
+                <tr>
+                  <th>Năm học</th>
+                  <th>Chuyên môn &amp; Kỹ năng cốt lõi</th>
+                  <th>Chứng chỉ &amp; Hoạt động</th>
+                  <th>Sản phẩm / Mốc kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 1</span></td>
+                  <td>
+                    <ul>
+                      <li>Python nền tảng (kiểu dữ liệu, điều kiện, vòng lặp, hàm, cấu trúc dữ liệu cơ bản, file,
+                        try/except, module, OOP nhập môn).</li>
+                      <li>Git/GitHub, terminal, môi trường ảo, pip; SQL &amp; SQLite (SELECT, WHERE, JOIN, GROUP BY);
+                        đại số/hàm số/vector-ma trận/xác suất-thống kê; NumPy/Pandas nhập môn.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Mỗi tuần đọc tài liệu tiếng Anh ngắn, ghi từ vựng kỹ thuật.</li>
+                      <li>Chứng nhận đề xuất (0đ): Kaggle Learn – Python, Pandas, Intro to SQL (completion certificate).
+                      </li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Dự án 1: Ứng dụng quản lý cá nhân (SQLite, CLI/Tkinter).</li>
+                      <li>Dự án 2: Phân tích dữ liệu công khai (Pandas, 3–5 biểu đồ &amp; nhận xét).</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 2</span></td>
+                  <td>
+                    <ul>
+                      <li>Củng cố OOP, chia lớp/module, logging, xử lý lỗi, CTDL&amp;GT cơ bản.</li>
+                      <li>NumPy/Pandas (làm sạch dữ liệu, EDA, trực quan hóa); toán cho AI; ML (regression,
+                        classification, clustering, scikit-learn, train/test, MAE/RMSE, accuracy/precision/recall/F1,
+                        confusion matrix, data leakage).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Duy trì đọc tài liệu kỹ thuật tiếng Anh.</li>
+                      <li>Khóa học/chứng chỉ: Machine Learning Specialization (DeepLearning.AI/Stanford trên Coursera) —
+                        2–3 tháng (~98–147 USD ≈ 2,58–3,86 triệu đồng).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Dự án ML đầu-cuối (dự đoán giá nhà / dự báo nhu cầu / phân loại phản hồi) có đánh giá &gt;= 2
+                        mô hình và API/giao diện demo tái lập được.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 3</span></td>
+                  <td>
+                    <ul>
+                      <li>PyTorch (tensor, forward, loss, optimizer, backprop, overfitting, dataloader, train/eval,
+                        checkpoint).</li>
+                      <li>Chọn 1 nhánh chuyên sâu (CV hoặc NLP/LLM); FastAPI, JSON, validation, Docker, env, logging,
+                        test, secrets; RAG (chunking, embeddings, vector search, dẫn nguồn &amp; chống bịa thông tin).
+                      </li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Chứng chỉ năm 3: Không bắt buộc chứng chỉ trả phí (0đ thi); ưu tiên sản phẩm &amp; thực hành
+                        PyTorch.</li>
+                      <li>Cuối năm 3 bắt đầu ôn NCA-GENL để thi ở Năm 4.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Dự án Trợ lý AI hỏi đáp trên tài liệu PDF (30–50 câu hỏi kiểm thử, đo độ trễ/chi phí, có
+                        README, sơ đồ kiến trúc &amp; video demo).</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 4</span></td>
+                  <td>
+                    <ul>
+                      <li>Triển khai hệ thống (auth/RBAC, xử lý lỗi, Docker, Linux, chọn Azure hoặc AWS); AI Agents
+                        (tool/function calling, giới hạn quyền, xác nhận thao tác, log).</li>
+                      <li>Unit/API/integration test, bảo mật (không lộ API key, đánh giá hallucination &amp; prompt
+                        injection); thực tập/làm nhóm, CV 1 trang, ghim 3 dự án GitHub, luyện phỏng vấn.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Chứng chỉ ưu tiên: NVIDIA NCA-GENL (125 USD ≈ 3,29 triệu đồng, hiệu lực 2 năm).</li>
+                      <li>Tùy chọn: Microsoft AI-103 (165 USD ≈ 4,34 triệu đồng) nếu dự án/thực tập dùng Azure.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Dự án tốt nghiệp / hồ sơ: Nền tảng Trợ lý AI có RAG &amp; Agent (&gt;= 50 câu hỏi đánh giá,
+                        bảng chất lượng/độ trễ/chi phí, triển khai trực tuyến &amp; video demo).</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 4. LÊ TRUNG TÍN -->
+        <article class="nv2-member-card" data-member="tin" hidden="">
+          <div class="nv2-member-header">
+            <h2 class="nv2-member-name">Lê Trung Tín</h2>
+            <span class="nv2-member-role">Công nghệ thông tin — Phát triển phần mềm, Ứng dụng AI &amp; Sản phẩm thực
+              tế</span>
+          </div>
+          <div class="nv2-summary-grid">
+            <div class="nv2-summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Sinh viên năm nhất, đang học Python cơ bản và IELTS 3.5; từng tiếp cận Arduino, website và dự án Hackathon
+              Lá Chắn Số – Endeavor.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Ngoại ngữ &amp; Quốc tế</strong>
+              IELTS 4.5 (Năm 1) → 5.5–6.0 (Năm 2) → đạt IELTS 6.5 trước/khi bắt đầu Năm 3; trao đổi sinh viên tại Trung
+              Quốc (Năm 3) &amp; tiếng Trung giao tiếp khi phù hợp.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Cuộc thi &amp; Sản phẩm</strong>
+              Tham gia và phấn đấu đạt giải Hackathon (Năm 3); phát triển dự án trọng tâm Endeavor 2.0 và các sản phẩm
+              thực tế.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Học thuật &amp; Nghề nghiệp</strong>
+              Phấn đấu GPA từ 3.2/4.0 (Năm 1); hoàn thành thực tập, đồ án tốt nghiệp, CV/GitHub/portfolio và ứng tuyển
+              vị trí phù hợp (Năm 4).
+            </div>
+          </div>
+          <h3 class="nv2-matrix-title">Lộ trình 4 năm</h3>
+          <div class="table-wrap">
+            <table class="nv2-table">
+              <thead>
+                <tr>
+                  <th>Năm học</th>
+                  <th>Chuyên môn &amp; Kỹ năng cốt lõi</th>
+                  <th>Chứng chỉ &amp; Hoạt động</th>
+                  <th>Sản phẩm / Mốc kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 1</span></td>
+                  <td>
+                    <ul>
+                      <li>HK1: Python cơ bản, thuật toán/lưu đồ/chia nhỏ bài toán, Giải tích/logic/toán rời rạc, VS
+                        Code, Git/GitHub.</li>
+                      <li>HK2: OOP, module, xử lý tệp; HTML/CSS/JS cơ bản, SQL/MySQL; TCP/IP/DNS/HTTP, CCNA, API, nguyên
+                        lý AI; làm việc nhóm GitHub.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Củng cố ngữ pháp, từ vựng, phát âm và 4 kỹ năng tiếng Anh; hướng tới IELTS ~4.5.</li>
+                      <li>Tham gia Hackathon để học hỏi.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>3 dự án nhỏ: quản lý sinh viên (Python), website cá nhân, quản lý chi tiêu (tùy chọn cải tiến
+                        Arduino / chức năng Endeavor).</li>
+                      <li>IELTS ~4.5, GPA phấn đấu &gt;= 3.2/4.0.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 2</span></td>
+                  <td>
+                    <ul>
+                      <li>HK1: CTDL&amp;GT, OOP, JS/React cơ bản, UI/UX; Python với FastAPI/Django, REST API, JSON,
+                        SQL/PostgreSQL; xác thực, phân quyền, bảo mật.</li>
+                      <li>HK2: ML cơ bản, tích hợp AI qua API; Linux, Docker, hosting, kiểm thử, CI/CD cơ bản; phân tích
+                        người dùng &amp; tài liệu.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Đạt IELTS 5.5–6.0, hướng tới 6.5 trước đầu Năm 3; học tiếng Trung cơ bản nếu phù hợp.</li>
+                      <li>Tìm hiểu chương trình trao đổi Trung Quốc; xây dựng đội thi Hackathon.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Dự án trọng tâm Endeavor 2.0 (phòng chống lừa đảo: web → API backend → DB → AI).</li>
+                      <li>2 dự án demo được (&gt;= 1 triển khai); chuẩn bị CV, bảng điểm, hồ sơ trao đổi.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 3</span></td>
+                  <td>
+                    <ul>
+                      <li>Chọn hướng chính (Backend hoặc AI ứng dụng); tìm hiểu LLM, RAG, AI Agent, cloud, CI/CD, thiết
+                        kế hệ thống &amp; bảo mật ứng dụng.</li>
+                      <li>Tìm cơ hội thực tập sớm nếu lịch học và trao đổi cho phép.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Đạt chứng chỉ IELTS 6.5; luyện phỏng vấn, giấy tờ, tín chỉ &amp; tiếng Trung giao tiếp cho kỳ
+                        trao đổi Trung Quốc.</li>
+                      <li>Thi Hackathon mục tiêu đạt giải (mô hình đội 5 người tham khảo).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Đạt IELTS 6.5 &amp; ứng tuyển/hoàn thành trao đổi tại Trung Quốc.</li>
+                      <li>1 sản phẩm nổi bật có README, demo &amp; minh chứng đóng góp cá nhân.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 4</span></td>
+                  <td>
+                    <ul>
+                      <li>HK1: Chọn vị trí Backend / Full-stack / AI Application Developer; luyện phỏng vấn kỹ thuật,
+                        thuật toán, SQL, API, trình bày dự án; xác định đề tài đồ án.</li>
+                      <li>HK2: Hoàn thành thực tập &amp; đồ án (kiểm thử, tài liệu, demo, bảo vệ); ứng tuyển
+                        fresher/junior.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Duy trì tiếng Anh chuyên ngành, cập nhật kỹ thuật có chọn lọc và chuẩn bị kế hoạch sau tốt
+                        nghiệp.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Hoàn thành yêu cầu tốt nghiệp &amp; trải nghiệm thực tập/dự án thực tế.</li>
+                      <li>CV tiếng Việt/Anh, GitHub, portfolio với 2–3 dự án tiêu biểu.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 5. PHẠM DUY MẠNH -->
+        <article class="nv2-member-card" data-member="manh" hidden="">
+          <div class="nv2-member-header">
+            <h2 class="nv2-member-name">Phạm Duy Mạnh</h2>
+            <span class="nv2-member-role">Backend Developer (Backend + IoT, Microservices, AI Agent / RAG)</span>
+          </div>
+          <div class="nv2-summary-grid">
+            <div class="nv2-summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Xây dựng nền tảng lập trình Backend, thuật toán, cơ sở dữ liệu quan hệ và kết nối dữ liệu cảm biến/IoT từ
+              Năm 1.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>GPA mục tiêu</strong>
+              Tối thiểu 8.5 / 10.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Ngoại ngữ</strong>
+              Chứng chỉ IELTS ít nhất 6.0.
+            </div>
+            <div class="nv2-summary-item">
+              <strong>Chứng chỉ kỹ thuật</strong>
+              AWS Solutions Architect – Associate, PCAP (Certified Associate in Python Programming).
+            </div>
+          </div>
+          <h3 class="nv2-matrix-title">Lộ trình 4 năm</h3>
+          <div class="table-wrap">
+            <table class="nv2-table">
+              <thead>
+                <tr>
+                  <th>Năm học</th>
+                  <th>Chuyên môn &amp; Kỹ năng cốt lõi</th>
+                  <th>Chứng chỉ &amp; Hoạt động</th>
+                  <th>Sản phẩm / Mốc kiểm tra</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 1</span></td>
+                  <td>
+                    <ul>
+                      <li>Chọn Python, Node.js làm ngôn ngữ Backend chủ lực.</li>
+                      <li>Giải &gt; 80 bài thuật toán (LeetCode / Codeforces).</li>
+                      <li>Thiết kế &gt;= 1 Database chuẩn 3NF (8–10 bảng) &amp; thành thạo SQL.</li>
+                      <li>Xây dựng 1 API Backend đầu tiên nhận dữ liệu cảm biến.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Gia nhập chính thức CLB SmartThings.</li>
+                      <li>Tham dự thi Hackathon Đoàn TP. Đồng Nai.</li>
+                      <li>Thi vòng loại ICP cấp trường.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Database 3NF (8–10 bảng) &amp; API Backend nhận dữ liệu cảm biến đầu tiên.</li>
+                      <li>&gt; 80 bài thuật toán hoàn thành.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 2</span></td>
+                  <td>
+                    <ul>
+                      <li>Nắm vững Indexing, Transaction, ACID trong SQL.</li>
+                      <li>Xây dựng 1 hệ thống RESTful API (15–20 endpoints) có phân quyền JWT / RBAC.</li>
+                      <li>Áp dụng SOLID, Design Patterns.</li>
+                      <li>Tích hợp Redis (Caching), RabbitMQ/Kafka và Docker (tối ưu API phản hồi &lt; 50ms).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Thi đạt chứng chỉ IELTS &gt;= 6.0.</li>
+                      <li>Thi ICP Quốc gia / Khu vực.</li>
+                      <li>Tham gia AI Discovery Hackathon &amp; Sáng tạo Kỹ thuật Đồng Nai.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Hệ thống RESTful API hoàn chỉnh (15–20 endpoints, độ trễ &lt; 50ms).</li>
+                      <li>Dùng sản phẩm Backend + IoT để báo cáo Kiến tập.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 3</span></td>
+                  <td>
+                    <ul>
+                      <li>Thiết kế kiến trúc Microservices (3–4 services, gRPC, API Gateway, Rate Limiting).</li>
+                      <li>Thiết lập quy trình CI/CD tự động (GitHub Actions).</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Thi chứng chỉ ngôn ngữ PCAP (Python).</li>
+                      <li>Thi đỗ chứng chỉ cloud AWS Solutions Architect – Associate.</li>
+                      <li>Tham gia NCKH Euréka.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Hoàn thiện 3–4 dự án Backend có link deploy thực tế trên CV.</li>
+                      <li>Sẵn sàng ứng tuyển vị trí Intern Backend.</li>
+                    </ul>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="nv2-year-pill">Năm 4</span></td>
+                  <td>
+                    <ul>
+                      <li>Tự cấu hình &amp; vận hành 1 server trên VPS/Cloud (Nginx, SSL, Docker, Firewall, Monitoring).
+                      </li>
+                      <li>Tích hợp AI Agent / RAG vào hệ thống Backend.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Tích lũy 6–12 tháng kinh nghiệm làm việc thực tế tại doanh nghiệp.</li>
+                    </ul>
+                  </td>
+                  <td>
+                    <ul>
+                      <li>Hệ thống vận hành thực tế trên VPS/Cloud có AI Agent / RAG.</li>
+                      <li>6–12 tháng kinh nghiệm doanh nghiệp thực tế.</li>
+                    </ul>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div data-page="du-an" data-title="Ứng dụng GenAI — Lá Chắn Số" hidden="">
+      <div class="page-heading">
+        <h1>Ứng dụng GenAI — Lá Chắn Số</h1>
+      </div><!-- Thanh điều khiển & link thật của bản web đã deploy -->
+      <div class="nv3-toolbar">
+        <div class="nv3-toolbar-info">
+          <strong>Bản demo trực tuyến — Lá Chắn Số</strong>
+          <span>URL triển khai: <code>https://La-Chan-So-Endeavor.pd-manh.id.vn</code></span>
+        </div>
+        <div class="nv3-actions">
+          <a class="btn" id="nv3-open-tab" href="https://La-Chan-So-Endeavor.pd-manh.id.vn" rel="noopener"
+            target="_blank"> Mở web ở tab mới ↗
+          </a>
+        </div>
+      </div><!-- 1. ĐẶT VẤN ĐỀ & 2. GIẢI PHÁP -->
+      <div class="nv3-grid-2">
+        <article class="nv3-card">
+          <span class="nv1-badge">01 · Đặt vấn đề</span>
+          <h2>Rủi ro khi đối mặt cuộc gọi, tin nhắn và liên kết lạ</h2>
+          <ul class="nv3-list">
+            <li><strong>Tâm lý hoang mang, vội vàng:</strong> Người dùng dễ bị thúc ép chuyển tiền, lộ mã OTP, mật khẩu
+              hoặc bấm vào đường dẫn giả mạo khi nhận tin nhắn trúng thưởng, việc nhẹ lương cao hay cuộc gọi xưng cơ
+              quan chức năng, ngân hàng.</li>
+            <li><strong>Thiếu công cụ tra cứu nhanh &amp; cùng xác minh:</strong> Người dùng (đặc biệt người lớn tuổi
+              hoặc chưa quen thao tác kỹ thuật) thường xử lý một mình, khó nhận diện dấu hiệu lừa đảo và lúng túng khi
+              đã lỡ chuyển tiền hoặc lộ OTP.</li>
+            <li><strong>Cần quy trình kiểm chứng có trách nhiệm:</strong> Mọi đánh giá rủi ro hay phản ánh lừa đảo đều
+              cần minh bạch, không kết luận pháp lý thay cơ quan chức năng và bảo vệ dữ liệu nhạy cảm của người
+              dùng.</li>
+          </ul>
+        </article>
+
+        <article class="nv3-card">
+          <span class="nv1-badge">02 · Giải pháp</span>
+          <h2>Nền tảng "Lá Chắn Số" hỗ trợ kiểm tra, học tập và kết nối</h2>
+          <ul class="nv3-list">
+            <li><strong>Kiểm tra trước khi hành động:</strong> Cho phép đối chiếu nhanh số điện thoại, đường dẫn URL, số
+              tài khoản hoặc nội dung tin nhắn đáng ngờ, đồng thời che/lọc dữ liệu nhạy cảm trước khi phân tích.</li>
+            <li><strong>Hỏi người thân &amp; hướng dẫn khẩn cấp:</strong> Kết nối người dùng với danh sách người thân
+              tin cậy để cùng xác minh, kèm lộ trình 4 bước xử lý khẩn cấp khi lỡ chuyển tiền hoặc lộ OTP.
+            </li>
+            <li><strong>Kiểm duyệt &amp; thống kê phục vụ tuyên truyền:</strong> Tiếp nhận báo cáo người dân gửi, để cán
+              bộ kiểm duyệt xác minh có căn cứ và tổng hợp số liệu đủ ngưỡng phục vụ đội tình nguyện tuyên truyền.</li>
+          </ul>
+        </article>
+
+        <!-- 3. CÁC CHỨC NĂNG CHÍNH -->
+        <article class="nv3-card">
+          <span class="nv1-badge">03 · Chức năng</span>
+          <h2>Các nhóm chức năng cốt lõi của hệ thống</h2>
+          <p>Luồng tương tác từ lúc phát hiện dấu hiệu nghi ngờ đến kiểm tra, hỏi ý kiến, báo cáo và hỗ trợ cộng
+            đồng:</p>
+
+          <div class="nv3-flow">
+            <div class="nv3-step">
+              <span>BƯỚC 01</span>
+              <strong>Kiểm tra nhanh</strong>
+              Kiểm tra SĐT, URL, số tài khoản, tin nhắn; xem kết quả tham khảo và hướng dẫn xử lý.
+            </div>
+            <div class="nv3-step">
+              <span>BƯỚC 02</span>
+              <strong>Hỏi người thân</strong>
+              Chọn người thân tin cậy, soạn lời nhắn có thể kèm nhãn đánh giá và mở SMS/cuộc gọi/sao chép.
+            </div>
+            <div class="nv3-step">
+              <span>BƯỚC 03</span>
+              <strong>Báo cáo &amp; Tra cứu</strong>
+              Gửi báo cáo theo hình thức lừa đảo, đính kèm ảnh bằng chứng, nhận mã theo dõi và tra cứu tiến trình.
+            </div>
+            <div class="nv3-step">
+              <span>BƯỚC 04</span>
+              <strong>Học tập &amp; Điều phối</strong>
+              Học 1 phút, luyện quiz, chơi minigame; cán bộ kiểm duyệt và đội tình nguyện xem thống kê tuyên
+              truyền.
+            </div>
+          </div>
+
+          <ul class="nv3-list" style="margin-top: 8px;">
+            <li><strong>Học cách phòng tránh:</strong> Gồm các bài <em>Học 1 phút</em> theo tình huống, <em>Luyện
+                quiz</em> trắc nghiệm ngẫu nhiên và <em>Minigame</em> mô phỏng tình huống thực tế.</li>
+            <li><strong>Quản lý tài khoản &amp; người thân tin cậy:</strong> Người dùng có thể đăng nhập/tạo tài khoản
+              để quản lý danh sách người thân tin cậy (tối đa 10 liên hệ) và theo dõi báo cáo của mình.</li>
+            <li><strong>Nghiệp vụ cán bộ &amp; đội tình nguyện:</strong> Tiếp nhận, kiểm duyệt hồ sơ báo cáo kèm nhật ký
+              lý do xử lý, đồng thời xem thống kê đã xác minh theo khu vực và hình thức để ưu tiên nội dung tuyên
+              truyền.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+    <div data-page="tien-do" data-title="Phân công &amp; quản lý tiến độ" hidden="">
+      <div class="page-heading">
+        <h1>Phân công &amp; quản lý tiến độ</h1>
+      </div>
+      <section class="section" id="nv4-thanh-vien">
+        <div class="section-heading">
+          <h2>Các thành viên</h2>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 01</span>
+            <div class="member-name-row">
+              <h3>Lưu Quốc Bảo</h3><span class="member-id">MSSV 126002790</span>
+            </div>
+            <p class="role">Nhóm trưởng (CAP / Project Manager), Business Analyst, Dev chính, Backend</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>CAP, NV3, NV4</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 02</span>
+            <div class="member-name-row">
+              <h3>Vũ Bình Minh</h3><span class="member-id">MSSV 126001881</span>
+            </div>
+            <p class="role">Founder, UI/UX Designer, Frontend Developer, Graphic Designer</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2, NV3</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 03</span>
+            <div class="member-name-row">
+              <h3>Lê Trung Tín</h3><span class="member-id">MSSV 126002479</span>
+            </div>
+            <p class="role">UI/UX Designer, Frontend Developer, Graphic Designer</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2, NV3</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 04</span>
+            <div class="member-name-row">
+              <h3>Nguyễn Thiên An</h3><span class="member-id">MSSV 126000468</span>
+            </div>
+            <p class="role">Nghiên cứu học thuật, Tổng hợp nội dung &amp; Biên tập báo cáo</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 05</span>
+            <div class="member-name-row">
+              <h3>Phạm Duy Mạnh</h3><span class="member-id">MSSV 1261831</span>
+            </div>
+            <p class="role">Lead Developer, Dev chính, Backend Developer, Tester (QA)</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV3</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <div class="legacy legacy-0">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-title">Các công cụ quản lí Nhóm</div>
+            <div class="section-hint">Nhấn vào từng thẻ để mở trực tiếp tài nguyên tương ứng</div>
+          </div>
+          <div class="hub-grid">
+            <a class="hub-card" href="https://www.notion.so/" id="link-notion" rel="noopener" target="_blank">
+              <div class="icon-box ic-notion">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M4 4h16v16H4z"></path>
+                  <path d="M8 16V8l8 8V8"></path>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Notion</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Quản lý WBS, đặc tả nghiệp vụ BA, wiki dự án và biên bản họp định kỳ.</div>
+                <span class="hub-tag">Task &amp; Tài liệu</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://github.com/" id="link-github" rel="noopener" target="_blank">
+              <div class="icon-box ic-github">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">GitHub</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Kho mã nguồn Lá Chắn Số (81 tệp), nhánh release sạch, lịch sử commit &amp; PR.
+                </div>
+                <span class="hub-tag">Source Code</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://drive.google.com/" id="link-drive" rel="noopener" target="_blank">
+              <div class="icon-box ic-drive">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Google Drive</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Lưu trữ 4 hạng mục nộp báo cáo, minh chứng kiểm thử T01–T06 &amp; video demo.
+                </div>
+                <span class="hub-tag">Báo cáo &amp; Minh chứng</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://discord.com/" id="link-discord" rel="noopener" target="_blank">
+              <div class="icon-box ic-discord">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" x2="12" y1="19" y2="23"></line>
+                  <line x1="8" x2="16" y1="23" y2="23"></line>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Discord</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Họp định kỳ hàng tuần, chia sẻ màn hình review code/UI &amp; chạy thử thuyết
+                  trình.</div>
+                <span class="hub-tag">Họp &amp; Review</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://chat.zalo.me/" id="link-zalo" rel="noopener" target="_blank">
+              <div class="icon-box ic-zalo">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path
+                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                  </path>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Zalo</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Trao đổi nhanh, xử lý vướng mắc khẩn cấp và nhắc mốc hạn Deadline trước 24h.</div>
+                <span class="hub-tag">Liên lạc nhanh</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+  <script>'use strict';
+    const CONFIG = {
+      gvhd: 'Văn Đình Vỹ Phương',
+      lop: '26CT113',
+      links: {
+        notion: 'https://www.notion.so/',
+        github: 'https://github.com/',
+        drive: 'https://drive.google.com/',
+        discord: 'https://discord.com/',
+        zalo: 'https://chat.zalo.me/'
+      }
+    };
+    const $ = (s, root = document) => root.querySelector(s);
+    const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+    document.documentElement.classList.add('js');
+
+    const menu = $('.menu-toggle'), nav = $('#site-nav');
+    function closeMenu() {
+      if (menu && nav) {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded', 'false');
+      }
+    }
+    if (menu && nav) {
+      menu.addEventListener('click', () => {
+        const open = nav.classList.toggle('open');
+        menu.setAttribute('aria-expanded', String(open));
+      });
+      nav.addEventListener('click', e => {
+        if (e.target.closest('a')) closeMenu();
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && nav.classList.contains('open')) {
+          closeMenu();
+          menu.focus();
+        }
+      });
+    }
+
+    if ($('#meta-gvhd')) $('#meta-gvhd').textContent = CONFIG.gvhd;
+    if ($('#meta-lop')) $('#meta-lop').textContent = CONFIG.lop;
+    Object.entries(CONFIG.links).forEach(([key, url]) => {
+      const a = $('#link-' + key);
+      if (a) {
+        try {
+          const u = new URL(url);
+          if (u.protocol === 'https:' || u.protocol === 'http:') a.href = u.href;
+        } catch { /* retain safe fallback */ }
+      }
+    });
+
+    const pageMap = new Map($$('[data-page]').map(p => [p.dataset.page, p]));
+    let activePage = 'index';
+    function showPage(scroll = true) {
+      const key = location.hash.slice(1);
+      if (key === 'main') return;
+      const page = pageMap.has(key) ? key : 'index';
+      pageMap.forEach((node, name) => { node.hidden = name !== page; });
+      $$('#site-nav a').forEach(a => {
+        const active = a.getAttribute('href') === '#' + page;
+        a.classList.toggle('active', active);
+        if (active) a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      document.title = pageMap.get(page).dataset.title;
+      if (scroll && activePage !== page) window.scrollTo({ top: 0, behavior: 'instant' });
+      activePage = page;
+      closeMenu();
+    }
+    window.addEventListener('hashchange', () => showPage());
+    showPage(false);
+  </script>
+  <script>'use strict';
+    (function () {
+      const MEMBER_ORDER = ['bao', 'minh', 'tin', 'manh'];
+      const buttons = Array.from(document.querySelectorAll('.nv2-member-btn'));
+      const cards = Array.from(document.querySelectorAll('.nv2-member-card[data-member]'));
+      if (!buttons.length || !cards.length) return;
+
+      const listContainer = cards[0].parentElement;
+      if (listContainer) {
+        MEMBER_ORDER.forEach((key) => {
+          const matchedCard = cards.find((card) => card.dataset.member === key);
+          if (matchedCard) listContainer.appendChild(matchedCard);
+        });
+      }
+
+      function selectMember(memberKey) {
+        const validKey = MEMBER_ORDER.includes(memberKey) ? memberKey : MEMBER_ORDER[0];
+        buttons.forEach((btn) => {
+          const isSelected = btn.dataset.targetMember === validKey;
+          btn.classList.toggle('active', isSelected);
+          btn.setAttribute('aria-selected', String(isSelected));
+        });
+
+        cards.forEach((card) => {
+          card.hidden = card.dataset.member !== validKey;
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectMember(btn.dataset.targetMember);
+        });
+      });
+
+      selectMember(MEMBER_ORDER[0]);
+    })();
+  </script>
+</body>
+
+</html>

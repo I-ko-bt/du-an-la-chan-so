@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>NV4 · Quản lý nhóm</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --primary: #2563eb;
+      --text: #0f172a;
+      --secondary-text: #475569;
+      --muted: #64748b;
+      --surface: #fff;
+      --bg: #f4f7fb;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px #0f294a0b;
+      --space: 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      letter-spacing: -.018em;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: var(--secondary-text);
+    }
+
+    .container {
+      width: min(100% - 32px, 1180px);
+      margin: 0 auto;
+      padding: 34px 0 56px;
+      flex: 1;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-heading {
+      margin-bottom: 15px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Thành viên 01 - Xanh dương */
+    .grid .card:nth-child(1) {
+      border-top: 4px solid var(--primary);
+    }
+
+    .grid .card:nth-child(1) .eyebrow {
+      color: var(--primary);
+    }
+
+    .grid .card:nth-child(1) dd {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* Thành viên 02 - Tím */
+    .grid .card:nth-child(2) {
+      border-top: 4px solid var(--violet);
+    }
+
+    .grid .card:nth-child(2) .eyebrow {
+      color: var(--violet);
+    }
+
+    .grid .card:nth-child(2) dd {
+      background: var(--violet-soft);
+      color: #5b21b6;
+    }
+
+    /* Thành viên 03 - Hồng (Rose) */
+    .grid .card:nth-child(3) {
+      border-top: 4px solid var(--rose);
+    }
+
+    .grid .card:nth-child(3) .eyebrow {
+      color: var(--rose);
+    }
+
+    .grid .card:nth-child(3) dd {
+      background: var(--rose-soft);
+      color: #be123c;
+    }
+
+    /* Thành viên 04 - Cam/Hổ phách */
+    .grid .card:nth-child(4) {
+      border-top: 4px solid var(--amber);
+    }
+
+    .grid .card:nth-child(4) .eyebrow {
+      color: #b45309;
+    }
+
+    .grid .card:nth-child(4) dd {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    /* Thành viên 05 - Xanh lá (Emerald) */
+    .grid .card:nth-child(5) {
+      border-top: 4px solid var(--emerald);
+    }
+
+    .grid .card:nth-child(5) .eyebrow {
+      color: var(--emerald);
+    }
+
+    .grid .card:nth-child(5) dd {
+      background: var(--emerald-soft);
+      color: #047857;
+    }
+
+    .legacy {
+      margin-top: 30px;
+    }
+
+    .legacy h2 {
+      color: inherit;
+    }
+
+    .legacy .wrap {
+      max-width: none !important;
+    }
+
+    .legacy .hub-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 14px;
+    }
+
+    @media (min-width: 620px) {
+      .legacy .hub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    .legacy .hub-card {
+      min-width: 0;
+      height: 100%;
+    }
+
+    @media (min-width: 620px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1050px) {
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+
+      .menu-toggle {
+        display: none;
+      }
+
+      .site-header nav,
+      .js .site-header nav:not(.open) {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .container {
+        padding-top: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    .legacy-0 .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 15px;
+    }
+
+    .legacy-0 .section-title {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      letter-spacing: -.018em;
+    }
+
+    .legacy-0 .hub-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 3px 10px rgba(15, 41, 74, 0.05);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .legacy-0 .hub-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.12);
+    }
+
+    .legacy-0 .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .legacy-0 .ic-notion {
+      background: #F1F5F9;
+      color: var(--text);
+    }
+
+    .legacy-0 .ic-github {
+      background: var(--border);
+      color: var(--navy);
+    }
+
+    .legacy-0 .ic-drive {
+      background: #DCFCE7;
+      color: #15803D;
+    }
+
+    .legacy-0 .ic-discord {
+      background: #E0E7FF;
+      color: #3730A3;
+    }
+
+    .legacy-0 .hub-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .legacy-0 .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .legacy-0 .hub-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .legacy-0 .hub-arrow {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .legacy-0 .hub-role {
+      font-size: 12.5px;
+      color: var(--secondary-text);
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+
+    .legacy-0 .hub-tag {
+      display: inline-block;
+      align-self: flex-start;
+      margin-top: auto;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: #334155;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .legacy-0 #link-notion .hub-tag {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #1e293b;
+    }
+
+    .legacy-0 #link-notion:hover {
+      border-color: #475569;
+    }
+
+    .legacy-0 #link-github .hub-tag {
+      background: var(--violet-soft);
+      border-color: #ddd6fe;
+      color: #5b21b6;
+    }
+
+    .legacy-0 #link-github:hover {
+      border-color: var(--violet);
+    }
+
+    .legacy-0 #link-drive .hub-tag {
+      background: var(--emerald-soft);
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .legacy-0 #link-drive:hover {
+      border-color: var(--emerald);
+    }
+
+    .legacy-0 #link-discord .hub-tag {
+      background: #e0e7ff;
+      border-color: #c7d2fe;
+      color: #3730a3;
+    }
+
+    .legacy-0 #link-discord:hover {
+      border-color: #4f46e5;
+    }
+
+    .legacy .hero {
+      background: linear-gradient(135deg, #0b1f3a, var(--navy) 55%, #1d4ed8);
+      color: white;
+    }
+
+    .legacy .hero h2 {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    .legacy .hero-sub {
+      color: #e2e8f0;
+    }
+
+    .legacy .hub-card {
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .legacy .hub-card:hover {
+      text-decoration: none;
+    }
+
+    .legacy .hub-role {
+      font-size: .87rem;
+    }
+
+    .legacy .hero {
+      padding: 24px;
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: .72rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      color: #1d4ed8;
+      text-transform: uppercase;
+    }
+
+    .member-id {
+      font-size: .78rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .role {
+      color: var(--navy);
+      font-weight: 650;
+    }
+
+    dl {
+      margin: 0;
+    }
+
+    dt {
+      font-size: .78rem;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      font-weight: 750;
+      color: var(--navy);
+      margin-top: 12px;
+    }
+
+    dd {
+      margin: 3px 0 0;
+      color: var(--secondary-text);
+      overflow-wrap: anywhere;
+    }
+
+    .card dl {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .card dt {
+      margin-top: 0;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 750;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+
+    .card dd {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+      margin: 0;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .member-name-row .member-id {
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    /* Tối ưu khi nhúng vào Google Sites (dùng thanh điều hướng riêng của Google Sites) */
+    body {
+      background: transparent;
+      min-height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      padding: 12px 4px 28px;
+    }
+
+    #thanh-vien .section-heading h2,
+    .legacy-0 .section-title {
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    .legacy-0 .section-title {
+      width: 100%;
+    }
+
+    .page-header-nv {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--amber);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .page-eyebrow-nv {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #b45309;
+      background: var(--amber-soft);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .page-header-nv h1 {
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      color: var(--navy);
+      margin: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container" id="main">
+    <div data-page="tien-do" data-title="Phân công &amp; quản lý tiến độ">
+      <header class="page-header-nv">
+        <span class="page-eyebrow-nv">Nhiệm vụ 04</span>
+        <h1>Phân công &amp; quản lý tiến độ</h1>
+      </header>
+      <section class="section" id="thanh-vien">
+        <div class="section-heading">
+          <h2>Các thành viên</h2>
+        </div>
+        <div class="grid">
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 01</span>
+            <div class="member-name-row">
+              <h3>Lưu Quốc Bảo</h3><span class="member-id">MSSV 126002790</span>
+            </div>
+            <p class="role">Nhóm trưởng (CAP / Project Manager), Business Analyst, Dev chính, Backend</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>CAP, NV3, NV4</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 02</span>
+            <div class="member-name-row">
+              <h3>Vũ Bình Minh</h3><span class="member-id">MSSV 126001881</span>
+            </div>
+            <p class="role">Founder, UI/UX Designer, Frontend Developer, Graphic Designer</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2, NV3</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 03</span>
+            <div class="member-name-row">
+              <h3>Lê Trung Tín</h3><span class="member-id">MSSV 126002479</span>
+            </div>
+            <p class="role">UI/UX Designer, Frontend Developer, Graphic Designer</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2, NV3</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 04</span>
+            <div class="member-name-row">
+              <h3>Nguyễn Thiên An</h3><span class="member-id">MSSV 126000468</span>
+            </div>
+            <p class="role">Nghiên cứu học thuật, Tổng hợp nội dung &amp; Biên tập báo cáo</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV1, NV2</dd>
+            </dl>
+          </article>
+          <article class="card"><span class="eyebrow">THÀNH VIÊN 05</span>
+            <div class="member-name-row">
+              <h3>Phạm Duy Mạnh</h3><span class="member-id">MSSV 126001831</span>
+            </div>
+            <p class="role">Lead Developer, Dev chính, Backend Developer, Tester (QA)</p>
+            <dl>
+              <dt>Nhiệm vụ</dt>
+              <dd>NV3</dd>
+            </dl>
+          </article>
+        </div>
+      </section>
+      <div class="legacy legacy-0">
+        <div class="wrap">
+          <div class="section-head">
+            <div class="section-title">Các công cụ quản lí Nhóm</div>
+          </div>
+          <div class="hub-grid">
+            <a class="hub-card" href="https://www.notion.so/" id="link-notion" rel="noopener" target="_blank">
+              <div class="icon-box ic-notion">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M4 4h16v16H4z"></path>
+                  <path d="M8 16V8l8 8V8"></path>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Notion</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Quản lý WBS, đặc tả nghiệp vụ BA, wiki dự án và biên bản họp định kỳ.</div>
+                <span class="hub-tag">Task &amp; Tài liệu</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://github.com/" id="link-github" rel="noopener" target="_blank">
+              <div class="icon-box ic-github">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">GitHub</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Kho mã nguồn Lá Chắn Số (81 tệp), nhánh release sạch, lịch sử commit &amp; PR.
+                </div>
+                <span class="hub-tag">Source Code</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://drive.google.com/" id="link-drive" rel="noopener" target="_blank">
+              <div class="icon-box ic-drive">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Google Drive</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Lưu trữ 4 hạng mục nộp báo cáo, minh chứng kiểm thử &amp; video demo.
+                </div>
+                <span class="hub-tag">Báo cáo &amp; Minh chứng</span>
+              </div>
+            </a>
+            <a class="hub-card" href="https://discord.com/" id="link-discord" rel="noopener" target="_blank">
+              <div class="icon-box ic-discord">
+                <svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="2" viewbox="0 0 24 24" width="22">
+                  <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                  <line x1="12" x2="12" y1="19" y2="23"></line>
+                  <line x1="8" x2="16" y1="23" y2="23"></line>
+                </svg>
+              </div>
+              <div class="hub-body">
+                <div class="hub-top"><span class="hub-name">Discord</span><span class="hub-arrow">Mở ↗</span>
+                </div>
+                <div class="hub-role">Họp định kỳ hàng tuần, chia sẻ màn hình review code/UI &amp; chạy thử thuyết
+                  trình.</div>
+                <span class="hub-tag">Họp &amp; Review</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <script>
+    'use strict';
+    const CONFIG = {
+      gvhd: 'Văn Đình Vỹ Phương',
+      lop: '26CT113',
+      links: {
+        notion: 'https://www.notion.so/',
+        github: 'https://github.com/',
+        drive: 'https://drive.google.com/',
+        discord: 'https://discord.com/'
+      }
+    };
+    const gvhdEl = document.getElementById('meta-gvhd');
+    const lopEl = document.getElementById('meta-lop');
+    if (gvhdEl) gvhdEl.textContent = CONFIG.gvhd;
+    if (lopEl) lopEl.textContent = CONFIG.lop;
+    Object.entries(CONFIG.links).forEach(([key, url]) => {
+      const a = document.getElementById('link-' + key);
+      if (a) {
+        try {
+          const u = new URL(url);
+          if (u.protocol === 'https:' || u.protocol === 'http:') a.href = u.href;
+        } catch { }
+      }
+    });
+  </script>
+</body>
+
+</html>

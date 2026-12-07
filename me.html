@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#00539c">
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <title>Tôi · Lá Chắn Số</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="js/lcs-font.js"></script>
+    <script src="js/lcs-auth.js"></script>
+    <script src="js/lcs-remember.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <link rel="stylesheet" href="css/font-size.css">
+    <link rel="stylesheet" href="css/elder.css">
+    <link rel="stylesheet" href="css/accents.css">
+    <style>
+        .me-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 20px 16px 96px;
+        }
+
+        .me-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .me-account-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+            padding: 12px 14px;
+            background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 70%);
+            border: 1px solid var(--lcs-line, #e2e8f0);
+            border-radius: 18px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .me-account-card:hover {
+            border-color: #93c5fd;
+            transform: translateY(-1px);
+        }
+
+        .me-account-card:active {
+            transform: scale(0.99);
+        }
+
+        .me-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--lcs-blue, #00539c), #0284c7);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            font-size: 19px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 83, 156, 0.2);
+        }
+
+        .me-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .me-name {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--lcs-ink, #0f172a);
+            margin: 0 0 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .me-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .me-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            background: #e0f2fe;
+            color: var(--lcs-blue, #00539c);
+        }
+
+        .me-badge.guest {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .me-settings-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--lcs-white, #fff);
+            border: 1px solid var(--lcs-line, #e2e8f0);
+            color: var(--lcs-ink, #0f172a);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+        }
+
+        .me-settings-btn:hover {
+            border-color: #93c5fd;
+            background: #f0f9ff;
+            color: var(--lcs-blue, #00539c);
+        }
+
+        .me-settings-btn:active {
+            transform: scale(0.96);
+        }
+
+        .me-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: var(--lcs-blue, #00539c);
+            color: #fff;
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .me-cta:hover {
+            opacity: 0.94;
+            transform: translateY(-1px);
+        }
+
+        .me-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .me-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 16px;
+            background: var(--lcs-white, #fff);
+            border: 1.5px solid var(--lcs-line, #e2e8f0);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--lcs-ink, #0f172a);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+            transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .me-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+        }
+
+        .me-item:active {
+            transform: scale(0.99);
+        }
+
+        .me-item-left {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .me-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        /* Màu nổi bật riêng cho từng chức năng */
+        .me-item--contacts {
+            border-color: #bfdbfe;
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%);
+        }
+
+        .me-item--contacts .me-icon-box {
+            background: #2563eb;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .me-item--moderation {
+            border-color: #fde68a;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 55%);
+        }
+
+        .me-item--moderation .me-icon-box {
+            background: #d97706;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+        }
+
+        .me-item--stats {
+            border-color: #fbcfe8;
+            background: linear-gradient(135deg, #fdf2f8 0%, #ffffff 55%);
+        }
+
+        .me-item--stats .me-icon-box {
+            background: #db2777;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(219, 39, 119, 0.25);
+        }
+
+        .me-item-title {
+            display: block;
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.3;
+        }
+
+        .me-item small {
+            display: block;
+            font-weight: 500;
+            font-size: 12.5px;
+            color: var(--lcs-muted, #64748b);
+            margin-top: 2px;
+        }
+
+        .me-chev {
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        /* Làm nổi bật tab đang hiển thị ("Tôi") trên thanh điều hướng dưới */
+        body.has-tabbar .lcs-tabbar .is-active,
+        body.has-tabbar nav[class*="tab"] a[aria-current="page"],
+        body.has-tabbar nav[class*="nav"] .active {
+            color: var(--lcs-blue, #00539c) !important;
+            font-weight: 800 !important;
+        }
+
+        body.has-tabbar .lcs-tabbar .is-active>*,
+        body.has-tabbar nav[class*="tab"] a[aria-current="page"]>* {
+            background: #dbeafe !important;
+            box-shadow: 0 3px 10px rgba(0, 83, 156, 0.18);
+        }
+    </style>
+</head>
+
+<body class="has-tabbar">
+    <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-person" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+        </symbol>
+        <symbol id="icon-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="8" r="3.5" />
+            <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.2.7 3.5 2.8 3.5 6" />
+        </symbol>
+        <symbol id="icon-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+        </symbol>
+        <symbol id="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+            <circle cx="12" cy="12" r="2.5" />
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+        </symbol>
+        <symbol id="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m9 18 6-6-6-6" />
+        </symbol>
+    </svg>
+
+    <div data-lcs-header-slot></div>
+
+    <main class="me-wrap">
+        <header class="me-topbar">
+            <a class="me-account-card" href="account.html" aria-label="Quản lý tài khoản">
+                <div class="me-avatar" id="meAvatar">?</div>
+                <div class="me-info">
+                    <h1 class="me-name" id="meName">Chưa đăng nhập</h1>
+                    <div class="me-meta">
+                        <span class="me-badge guest" id="meBadge">Khách</span>
+                    </div>
+                </div>
+                <svg class="me-chev" width="20" height="20" aria-hidden="true">
+                    <use href="#icon-chevron"></use>
+                </svg>
+            </a>
+
+            <a class="me-settings-btn" href="settings.html" aria-label="Cài đặt" title="Cài đặt">
+                <svg width="22" height="22" aria-hidden="true">
+                    <use href="#icon-settings"></use>
+                </svg>
+            </a>
+        </header>
+
+        <nav class="me-list" id="meMainList" aria-label="Danh sách chức năng">
+            <a class="me-item me-item--contacts" href="trusted-contacts.html">
+                <span class="me-item-left">
+                    <span class="me-icon-box"><svg width="20" height="20" aria-hidden="true">
+                            <use href="#icon-users"></use>
+                        </svg></span>
+                    <span>
+                        <span class="me-item-title">Người thân tin cậy</span>
+                        <small>Lưu tối đa 10 liên hệ để hỏi nhanh khi gặp tình huống lạ</small>
+                    </span>
+                </span>
+                <svg class="me-chev" width="20" height="20" aria-hidden="true">
+                    <use href="#icon-chevron"></use>
+                </svg>
+            </a>
+        </nav>
+    </main>
+
+    <script src="js/lcs-nav.js"></script>
+    <script>
+        (function () {
+            function renderMe() {
+                var raw = sessionStorage.getItem("lcs_nav_auth_v1") || sessionStorage.getItem("lcs_srv_user");
+                var user = null;
+                try {
+                    var parsed = raw ? JSON.parse(raw) : null;
+                    user = parsed && parsed.user ? parsed.user : parsed;
+                } catch (e) { }
+
+                var nameEl = document.getElementById("meName");
+                var subEl = document.getElementById("meSub");
+                var badgeEl = document.getElementById("meBadge");
+                var avatarEl = document.getElementById("meAvatar");
+                var ctaEl = document.getElementById("meCta");
+                if (user && user.name) {
+                    nameEl.textContent = user.name;
+                    badgeEl.textContent = user.role === "reviewer" ? "Kiểm duyệt viên" : (user.role === "volunteer" ? "Tình nguyện viên" : "Đã đăng nhập");
+                    badgeEl.classList.remove("guest");
+                    avatarEl.textContent = user.name.trim().charAt(0).toUpperCase();
+                } else {
+                    nameEl.textContent = "Chưa đăng nhập";
+                    badgeEl.textContent = "Khách";
+                    badgeEl.classList.add("guest");
+                    avatarEl.textContent = "?";
+                }
+
+                var listEl = document.getElementById("meMainList");
+                listEl.querySelectorAll(".me-item--dynamic").forEach(function (el) {
+                    el.remove();
+                });
+
+                if (user && user.role === "reviewer") { 
+                    listEl.insertAdjacentHTML(
+                        "beforeend",
+                        '<a class="me-item me-item--moderation me-item--dynamic" href="moderation.html"><span class="me-item-left"><span class="me-icon-box"><svg width="20" height="20" aria-hidden="true"><use href="#icon-eye"></use></svg></span><span><span class="me-item-title">Kiểm duyệt</span><small>Duyệt báo cáo lừa đảo</small></span></span><svg class="me-chev" width="20" height="20" aria-hidden="true"><use href="#icon-chevron"></use></svg></a>'
+                    );
+                }
+                if (user && (user.role === "reviewer" || user.role === "volunteer")) {
+                    listEl.insertAdjacentHTML(
+                        "beforeend",
+                        '<a class="me-item me-item--stats me-item--dynamic" href="volunteer-dashboard.html"><span class="me-item-left"><span class="me-icon-box"><svg width="20" height="20" aria-hidden="true"><use href="#icon-heart"></use></svg></span><span><span class="me-item-title">Thống kê</span><small>Số liệu cộng tác viên</small></span></span><svg class="me-chev" width="20" height="20" aria-hidden="true"><use href="#icon-chevron"></use></svg></a>'
+                    );
+                }
+            }
+
+            renderMe();
+            window.addEventListener("lcs:auth", renderMe);
+        })();
+    </script>
+</body>
+
+</html>

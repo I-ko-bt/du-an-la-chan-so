@@ -1,0 +1,19 @@
+
+Lá Chắn Số đang chạy: http://localhost:8686/index.html
+• Lưu dữ liệu: Supabase Postgres (aws-0-ap-northeast-1.pooler.supabase.com)
+• Khóa mã hóa: a4720333 (data/.secret-key)
+• Bản sao khóa: C:\Users\Uheee\AppData\Roaming\LaChanSo\secret-key (có, khớp khóa chính)
+• Tài khoản cán bộ: canbo.kiemduyet, tinhnguyen.doan · mật khẩu: LCS_STAFF_PASSWORD trong .env
+• AI Gemini: TẮT (chưa có GEMINI_API_KEY trong .env).
+• Đang đánh thức AI Local (qwen2.5:3b)...
+• AI dự phòng OpenRouter: TẮT (OPENROUTER_ENABLED=false).
+• AI Local (Ollama): BẬT (qwen2.5:3b) tại http://127.0.0.1:11434/v1
+• Gửi mã qua email: THẬT (smtp, từ pdmanh1805@gmail.com)
+• Gửi mã qua SMS:   mô phỏng (chưa đặt SMS_PROVIDER)
+• Địa chỉ công khai: La-Chan-So-Endeavor.pd-manh.id.vn
+• Kênh nào gửi mô phỏng thì mã in ra cửa sổ này (hộp thư mô phỏng).
+• Bộ nhớ đệm AI: 6 kết quả (lưu data/ai-cache.lcsdb)
+Nhấn Ctrl+C để dừng.
+
+✓ AI Local (qwen2.5:3b) đã sẵn sàng sau 0.2 giây.
+^C

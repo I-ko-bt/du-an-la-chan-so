@@ -1,0 +1,145 @@
+/* Lá Chắn Số · Thanh tab dưới cùng cho điện thoại (≤ 850px), giống nhau ở mọi trang công khai.
+   5 tab cố định: Trang chủ · Kiểm tra · Người thân · Báo cáo · Học tập. Màu lấy từ css/theme.css */
+.lcs-tabbar {
+  display: none
+}
+
+@media (max-width:850px) {
+  body.has-tabbar {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px))
+  }
+
+  .lcs-tabbar {
+    display: grid;
+    position: fixed;
+    z-index: 60;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    padding: 5px 4px calc(7px + env(safe-area-inset-bottom, 0px));
+    background: var(--lcs-white);
+    border-top: 1px solid var(--lcs-line);
+    box-shadow: 0 -4px 16px color-mix(in srgb, var(--lcs-ink) 6%, transparent);
+    font-family: "Be Vietnam Pro", system-ui, sans-serif
+  }
+
+  .lcs-tabbar a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 4px 0;
+    border-radius: 10px;
+    color: var(--lcs-muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none
+  }
+
+  .lcs-tabbar .t-ic {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    max-width: 100%;
+    height: 29px;
+    border-radius: 9px
+  }
+
+  .lcs-tabbar svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round
+  }
+
+  .lcs-tabbar a[aria-current=page] {
+    color: var(--lcs-blue);
+    font-weight: 800
+  }
+
+  .lcs-tabbar a[aria-current=page] .t-ic {
+    background: var(--lcs-blue-soft)
+  }
+
+  .lcs-tabbar a:active .t-ic {
+    background: var(--lcs-blue-soft)
+  }
+
+  .lcs-tabbar a:focus-visible {
+    outline: 3px solid var(--lcs-focus);
+    outline-offset: -2px
+  }
+
+  .lcs-hdr .lcs-home {
+    display: none !important
+  }
+
+  .toast {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important
+  }
+}
+
+@media (max-width:350px) {
+  .lcs-tabbar a {
+    font-size: 10px
+  }
+}
+
+@media print {
+  .lcs-tabbar {
+    display: none !important
+  }
+}
+
+.lcs-nav .lcs-role-link {
+  color: #fad550;
+  border: 1px dashed #fad55099
+}
+
+@media (max-width:850px) {
+  .lcs-tabbar.has-role {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .lcs-tabbar.has-role>a {
+    min-width: 0;
+    font-size: 11px;
+    padding-left: 0;
+    padding-right: 0
+  }
+
+  .lcs-tabbar.has-role .t-ic {
+    width: 44px
+  }
+}
+
+@media (max-width: 850px) {
+  .lcs-hdr {
+    display: none !important;
+  }
+
+  .lcs-tabbar {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  .lcs-tabbar>a {
+    min-width: 0;
+    font-size: 11px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}

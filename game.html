@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#00539c">
+  <title>Học viện Áo Xanh Số 3D · Câu chuyện và hệ quả | Lá Chắn Số</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+  <link rel="stylesheet" href="css/pages/game.css">
+  <link rel="stylesheet" href="css/pages/game-touch.css">
+</head>
+
+<body>
+  <div class="lcs-rotate" id="lcsRotate" role="dialog" aria-modal="true" aria-labelledby="lcsRotT"><svg
+      viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+      aria-hidden="true">
+      <rect x="7" y="2" width="10" height="20" rx="2" />
+      <path d="M11 18h2" />
+    </svg>
+    <h2 id="lcsRotT">Hãy xoay ngang điện thoại</h2>
+    <p>Trò chơi hiển thị rõ và dễ điều khiển hơn khi điện thoại nằm ngang. </p>
+    <button type="button" class="r3" onclick="location.href='study.html'">← Về Học tập</button>
+  </div>
+  <div data-lcs-header-slot></div>
+  <div id="offline" class="offline" hidden>Mất kết nối · Vẫn chơi được offline.</div>
+  <main id="app" class="container" tabindex="-1">
+    <p>Đang nạp học viện…</p>
+  </main>
+  <nav id="nav" class="nav" aria-label="Điều hướng học viện"></nav>
+  <div id="live" role="status" aria-live="polite"
+    style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+  <div id="toast" class="toast" hidden></div><noscript>Trò chơi cần bật JavaScript. Không cần AI hay
+    Internet.</noscript>
+  <script src="data/game-data.js"></script>
+  <script src="data/game-costumes.js"></script>
+  <script src="data/game-stories.js"></script>
+  <script src="data/game-consequences.js"></script>
+  <script src="data/game-meta.js"></script>
+  <script src="js/game-engine.js"></script>
+  <script src="js/game-cinematics.js"></script>
+  <script src="js/game-world3d.js"></script>
+  <script src="js/game-app.js"></script>
+  <script src="js/game-shell.js"></script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

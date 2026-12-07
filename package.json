@@ -1,0 +1,20 @@
+{
+  "name": "la-chan-so",
+  "version": "2.7.0",
+  "private": true,
+  "description": "Lá Chắn Số - ứng dụng phòng chống lừa đảo trực tuyến (Hackathon Đồng Nai 2026)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
+    "nodemailer": "~10.4.1",
+    "pg": "^8.23.1"
+  }
+}

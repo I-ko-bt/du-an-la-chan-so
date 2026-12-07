@@ -1,0 +1,13 @@
+(function (root) {
+    'use strict';
+    const labels = { safe: 'An toàn rồi!', money: 'Ví tiền!', privacy: 'Thông tin riêng tư!', lock: 'Tài khoản gặp rủi ro!', share: 'Tin nhắn lan truyền!', mismatch: 'Khoan, cần xác minh!', qr: 'QR chưa xác minh!', isolate: 'Cùng tìm hỗ trợ', pause: 'Dừng một chút' };
+    function scene(data, mission, cut) {
+        if (!cut || !mission) return null; let c = data[mission.id]; if (!c) return null; let o; if (cut.kind === 'choice' || cut.kind === 'quiz') o = c[cut.kind]?.[cut.option]; else if (cut.kind === 'practice') {
+            let selected = Array.isArray(cut.selected) ? cut.selected : []; let wrong = selected.some(id => !mission.activity.correct.includes(id)); let base = c.choice['1']; let effect = wrong ? base.effect : 'pause'; if (mission.id === 'S06' && wrong) effect = 'isolate'; o = { effect, title: wrong ? 'Hành động này còn rủi ro!' : mission.type === 'order' ? 'Các bước đang bị đảo thứ tự!' : 'Còn thiếu một bước quan trọng!', outcome: wrong ? base.outcome : 'Nhân vật dừng lại, xem lại những bước cần thiết trước khi hành động. Không cần làm lại bài vừa rồi.', reaction: 'Mình cùng thực hiện từng bước an toàn, có người hướng dẫn nhé.' };
+        } else return null; if (!o) return null; let good = cut.kind === 'choice' ? cut.option === mission.correct : cut.kind === 'quiz' ? cut.option === mission.quiz.correct : false; let guidance = cut.kind === 'quiz' ? mission.quiz.explanation : cut.kind === 'practice' ? 'Cùng thực hành từng bước đúng để hoàn thành nhiệm vụ.' : mission.actions[0]; let n = Math.min(2, Math.max(0, Number.isInteger(cut.beat) ? cut.beat : 0)); let chosen = cut.kind === 'choice' ? mission.choices.find(x => x.id === cut.option)?.text : cut.kind === 'quiz' ? mission.quiz.options.find(x => x.id === cut.option)?.text : 'Bài thực hành'; return { ...o, good, beat: n, chosen, tag: labels[o.effect] || labels.pause, beats: [{ title: o.title, text: o.outcome }, { title: 'Nhân vật lên tiếng', text: o.reaction }, { title: good ? 'Giữ vững kỹ năng' : 'Cách xử lý an toàn', text: guidance }] };
+    }
+    function make(kind, option, selected = []) { return { kind, option, selected: selected.slice(), beat: 0 }; }
+    function advance(cut) { if (!cut || cut.beat >= 2) return false; cut.beat++; return true; }
+    function validRepair(m, cut) { return !!m && !!cut && cut.kind === 'quiz' && cut.option !== m.quiz.correct && m.quiz.options.some(x => x.id === cut.option); }
+    const api = { scene, make, advance, validRepair }; if (typeof module !== 'undefined') module.exports = api; else root.Cinematics = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -1,0 +1,669 @@
+/* Lá Chắn Số · Giao diện điện thoại cho người lớn tuổi (≤ 850px), dùng chung mọi trang.
+   Nguyên tắc: chữ nội dung từ 17px, nút cao từ 54px, mỗi màn hình ít chi tiết, màu chữ đậm hơn.
+   File này nạp SAU CÙNG nên thắng CSS riêng của từng trang. Màu lấy từ css/theme.css.
+   Cỡ chữ vẫn chỉnh thêm được bằng nút A− / A+. */
+/* Phần tự sinh: nâng chữ nhỏ (< 15.5px) lên cỡ dễ đọc trên điện thoại. Sinh bởi công cụ, đừng sửa tay. */
+@media (max-width:850px) {
+
+  :root #lcs-mobile-home .m-account,
+  :root #lcs-mobile-home .m-brand small,
+  :root #lcs-mobile-home .m-footer,
+  :root .action-tile small,
+  :root .ai-tag,
+  :root .brand-text small,
+  :root .checked-item small,
+  :root .contact-row .pref,
+  :root .feature .f-code,
+  :root .file-drop small,
+  :root .heading .label,
+  :root .illustration-card,
+  :root .intro-topline .pill,
+  :root .mock-note,
+  :root .pill,
+  :root .rail-number,
+  :root .reference-box p,
+  :root .verdict-label,
+  :root .workspace-footer {
+    font-size: 14px !important;
+    line-height: 1.5
+  }
+
+  :root #account button,
+  :root #account span,
+  :root #lcs-mobile-home .m-chips a,
+  :root #lcs-mobile-home .m-headtools>span:first-child,
+  :root #lcs-mobile-home .m-hero-kicker,
+  :root #lcs-mobile-home .m-note,
+  :root #lcs-mobile-home .m-progress,
+  :root #lcs-mobile-home .m-row-copy small,
+  :root #lcs-mobile-home .m-safety ul,
+  :root #lcs-mobile-home .m-section-title a,
+  :root #lcs-mobile-home .m-tile small,
+  :root .acct-eyebrow,
+  :root .acct-form .err,
+  :root .acct-form .hint,
+  :root .action-tile strong,
+  :root .ai-advice,
+  :root .bottomnav button,
+  :root .brand small,
+  :root .chartfoot,
+  :root .checkline,
+  :root .chip,
+  :root .choice,
+  :root .contact-row .who small,
+  :root .data-table th,
+  :root .demo-box code,
+  :root .demo-fill button,
+  :root .demo-tools summary,
+  :root .desc,
+  :root .duplicate,
+  :root .error-msg,
+  :root .eyebrow,
+  :root .field small,
+  :root .field-help,
+  :root .file-drop strong,
+  :root .file-status,
+  :root .filters label,
+  :root .footer,
+  :root .guest-lookup .gl-q,
+  :root .header-tag,
+  :root .inline-feedback,
+  :root .intro-footnote,
+  :root .kpihead,
+  :root .label,
+  :root .mini-help,
+  :root .mini-steps li,
+  :root .mr-item small,
+  :root .mr-pill,
+  :root .nav-link,
+  :root .notice-local,
+  :root .option,
+  :root .otp-demo small,
+  :root .otp-demo span,
+  :root .otp-where,
+  :root .privacy-notice,
+  :root .privacy-notice strong,
+  :root .progress-note,
+  :root .quick-btn small,
+  :root .rail-title,
+  :root .reason-list li,
+  :root .reference-box .ref-label,
+  :root .reject-reason strong,
+  :root .report small,
+  :root .review-disclaimer,
+  :root .review-heading p,
+  :root .role,
+  :root .role-pill,
+  :root .row-acts a,
+  :root .row-acts button,
+  :root .runtime-badge,
+  :root .screen-id,
+  :root .section-title .section-index,
+  :root .sectionhead p,
+  :root .situations>span,
+  :root .small,
+  :root .soon-pill,
+  :root .source-line,
+  :root .src-f02,
+  :root .status,
+  :root .status-pill,
+  :root .step-bubble,
+  :root .step-label,
+  :root .step-n,
+  :root .subnote,
+  :root .success-caution,
+  :root .summary-row dt,
+  :root .tag,
+  :root .text-link,
+  :root .toast,
+  :root .todo-list li,
+  :root .topbar .btn,
+  :root .track-outcome p,
+  :root .track-steps li,
+  :root .who,
+  :root footer {
+    font-size: 15.5px !important;
+    line-height: 1.5
+  }
+
+  :root #lcs-mobile-home .m-hero p,
+  :root #lcs-mobile-home .m-row-copy strong,
+  :root #lcs-mobile-home .m-sos ol,
+  :root #lcs-mobile-home .m-sos-act a,
+  :root #lcs-mobile-home .m-staff summary,
+  :root .acct-form label,
+  :root .acct-note,
+  :root .badgebox,
+  :root .banner,
+  :root .banner strong,
+  :root .barlabel,
+  :root .btn,
+  :root .btn-sm,
+  :root .checked-item code,
+  :root .data-table,
+  :root .demo-box,
+  :root .error-box,
+  :root .feature .go,
+  :root .feature small,
+  :root .field label,
+  :root .form-alert,
+  :root .form-ok,
+  :root .gate-note,
+  :root .guest-lookup a,
+  :root .home-foot,
+  :root .home-section-head p,
+  :root .loading-card p,
+  :root .loginbox label,
+  :root .lookup-link,
+  :root .metric span,
+  :root .mr-acts .btn,
+  :root .mr-reason,
+  :root .owner-note,
+  :root .process-rail>div,
+  :root .reject-reason p,
+  :root .role-card p,
+  :root .screen-subtitle,
+  :root .sec-copy small,
+  :root .sec-lead,
+  :root .sec-warn,
+  :root .show-pw,
+  :root .situations a,
+  :root .sos>div>p,
+  :root .summary-row dd,
+  :root .topbar .brand,
+  :root .topic p,
+  :root .track-link,
+  :root .verdict p.verdict-sub,
+  :root label.label {
+    font-size: 16.5px !important;
+    line-height: 1.5
+  }
+
+  :root #lcs-mobile-home .m-safety strong,
+  :root #lcs-mobile-home .m-sos summary,
+  :root #lcs-mobile-home .m-tile strong,
+  :root .brand strong,
+  :root .brand-text,
+  :root .empty p,
+  :root .heading p,
+  :root .hero-card h2,
+  :root .input,
+  :root .intro-desc,
+  :root .quick-btn strong,
+  :root .sec-copy strong,
+  :root .section-title,
+  :root .select,
+  :root .sos li,
+  :root .stub p,
+  :root .stub ul,
+  :root .textarea,
+  :root .three-no li {
+    font-size: 17px !important;
+    line-height: 1.5
+  }
+}
+
+@media (max-width:850px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%
+  }
+
+  body {
+    font-size: 17px;
+    line-height: 1.6
+  }
+
+  /* Chữ xám nhạt khó đọc với người lớn tuổi: làm đậm hơn */
+  :root {
+    --lcs-muted: #2f3a52;
+    --lcs-subtle: #3d475e;
+    --lcs-faint: #5b647a;
+    --lcs-text-2: #26314a
+  }
+
+  /* Bớt chi tiết phụ: nhãn trang trí, huy hiệu "bản demo", công cụ cho ban giám khảo, chữ chạy tiến trình */
+  :root .runtime-badge,
+  :root .demo-tools,
+  :root .demo-box,
+  :root .eyebrow,
+  :root .intro-topline .pill,
+  :root .home-hero .pill.muted,
+  :root .step-label,
+  :root .step-line,
+  :root .workspace-footer .proto,
+  :root .feature .f-code,
+  :root .mock-note,
+  :root .ai-tag {
+    display: none !important
+  }
+
+  :root .stepper {
+    display: none !important
+  }
+
+  :root .option-grid {
+    grid-template-columns: 1fr !important
+  }
+
+  :root .option {
+    gap: 12px
+  }
+
+  /* Ô nhập và nút: to, dễ bấm */
+  :root input:not([type=checkbox]):not([type=radio]):not([type=range]),
+  :root select,
+  :root textarea,
+  :root .input,
+  :root .select,
+  :root .textarea {
+    font-size: 18px !important;
+    min-height: 56px;
+    padding: 14px 16px
+  }
+
+  :root textarea,
+  :root .textarea {
+    min-height: 130px;
+    line-height: 1.6
+  }
+
+  :root input[type=checkbox],
+  :root input[type=radio] {
+    width: 24px;
+    height: 24px;
+    min-width: 24px
+  }
+
+  :root .btn,
+  :root button.btn,
+  :root a.btn {
+    min-height: 56px;
+    font-size: 18px !important;
+    padding: 14px 18px;
+    border-radius: 14px;
+    white-space: normal;
+    text-align: center
+  }
+
+  :root .btn .ic {
+    width: 22px;
+    height: 22px
+  }
+
+  :root .btn-sm {
+    min-height: 50px;
+    font-size: 17px !important
+  }
+
+  :root .link-btn {
+    font-size: 17px !important;
+    min-height: 48px
+  }
+
+  :root .choice {
+    min-height: 84px;
+    font-size: 17px !important;
+    gap: 8px
+  }
+
+  :root .choice .ic {
+    width: 24px;
+    height: 24px
+  }
+
+  :root .option {
+    min-height: 58px;
+    font-size: 17px !important
+  }
+
+  :root label,
+  :root .label,
+  :root legend {
+    font-size: 17px !important
+  }
+
+  :root .hint,
+  :root .err,
+  :root .help {
+    font-size: 16px !important;
+    line-height: 1.5
+  }
+
+  :root .form-alert,
+  :root .form-ok {
+    font-size: 17px !important;
+    line-height: 1.55
+  }
+
+  :root .tabs button {
+    min-height: 54px;
+    font-size: 17px !important
+  }
+
+  :root summary {
+    min-height: 52px;
+    font-size: 17px
+  }
+
+  /* Tiêu đề và đoạn văn */
+  :root h1 {
+    font-size: 28px !important;
+    line-height: 1.25
+  }
+
+  :root h2 {
+    font-size: 22px !important;
+    line-height: 1.3
+  }
+
+  :root h3 {
+    font-size: 19px !important;
+    line-height: 1.35
+  }
+
+  :root main p,
+  :root main li {
+    font-size: 17px;
+    line-height: 1.6
+  }
+
+  /* Thẻ chức năng: chữ rõ, chạm cả thẻ */
+  :root .feature {
+    padding: 18px
+  }
+
+  :root .feature strong {
+    font-size: 19px !important
+  }
+
+  :root .feature small {
+    font-size: 17px !important
+  }
+
+  :root .feature .go {
+    font-size: 17px !important
+  }
+
+  /* Trang chủ bản điện thoại */
+  :root #lcs-mobile-home {
+    font-size: 17px
+  }
+
+  :root #lcs-mobile-home .m-hero h1 {
+    font-size: 28px !important
+  }
+
+  :root #lcs-mobile-home .m-hero p {
+    font-size: 17px !important
+  }
+
+  :root #lcs-mobile-home .m-hero-action {
+    min-height: 62px;
+    font-size: 20px !important
+  }
+
+  :root #lcs-mobile-home .m-chips {
+    flex-wrap: wrap;
+    overflow: visible;
+    margin: 12px 0 0;
+    padding: 0
+  }
+
+  :root #lcs-mobile-home .m-chips a {
+    min-height: 48px;
+    font-size: 16px !important;
+    padding: 10px 14px;
+    white-space: normal
+  }
+
+  :root #lcs-mobile-home .m-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+
+  :root #lcs-mobile-home .m-tile {
+    min-height: 132px;
+    padding: 14px
+  }
+
+  :root #lcs-mobile-home .m-tile strong {
+    font-size: 18px !important
+  }
+
+  :root #lcs-mobile-home .m-tile small {
+    font-size: 15.5px !important
+  }
+
+  :root #lcs-mobile-home .m-tile-icon {
+    width: 46px;
+    height: 46px
+  }
+
+  :root #lcs-mobile-home .m-tile-icon .m-icon {
+    width: 26px;
+    height: 26px
+  }
+
+  :root #lcs-mobile-home .m-tile-top>.m-icon {
+    display: none
+  }
+
+  :root #lcs-mobile-home .m-section-title h2 {
+    font-size: 22px !important
+  }
+
+  :root #lcs-mobile-home .m-safety strong,
+  :root #lcs-mobile-home .m-sos summary {
+    font-size: 18px !important
+  }
+
+  :root #lcs-mobile-home .m-safety ul,
+  :root #lcs-mobile-home .m-sos ol {
+    font-size: 17px !important
+  }
+
+  :root #lcs-mobile-home .m-sos-act a {
+    min-height: 56px;
+    font-size: 17px !important
+  }
+
+  :root #lcs-mobile-home .m-row {
+    min-height: 68px
+  }
+
+  :root #lcs-mobile-home .m-row-copy strong {
+    font-size: 17px !important
+  }
+
+  :root #lcs-mobile-home .m-row-copy small {
+    font-size: 15.5px !important
+  }
+
+  :root #lcs-mobile-home .m-staff summary {
+    font-size: 16px !important
+  }
+
+  :root #lcs-mobile-home .m-note {
+    font-size: 16px !important
+  }
+
+  :root #lcs-mobile-home .m-brand strong {
+    font-size: 19px !important
+  }
+
+  :root #lcs-mobile-home .m-headtools>span:first-child {
+    font-size: 16px !important
+  }
+
+  :root #lcs-mobile-home .lcs-fs button {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 18px !important
+  }
+
+  /* Thanh tab dưới: chữ to hơn */
+  :root .lcs-tabbar a {
+    font-size: 13px;
+    min-height: 62px
+  }
+
+  :root .lcs-tabbar svg {
+    width: 26px;
+    height: 26px
+  }
+
+  body.has-tabbar {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px))
+  }
+
+  /* Thanh đầu trang: nút cỡ chữ to, dễ thấy */
+  :root .lcs-hdr .lcs-fs button {
+    min-width: 46px;
+    min-height: 46px;
+    font-size: 17px
+  }
+}
+
+@media (max-width:360px) {
+  :root #lcs-mobile-home .m-grid {
+    grid-template-columns: 1fr
+  }
+
+  :root .lcs-tabbar a {
+    font-size: 11.5px
+  }
+}
+
+
+/* =====================================================================
+   Lần 9 · GIẢN LƯỢC TRÊN ĐIỆN THOẠI cho người lớn tuổi
+   Mỗi trang chỉ giữ việc chính: tiêu đề ngắn + nút làm ngay. Phần giới thiệu dài,
+   tình huống mẫu, ghi chú kỹ thuật và chân trang được ẩn (máy tính vẫn hiện đủ).
+   ===================================================================== */
+@media (max-width:850px) {
+
+  /* Trang chủ: hero chỉ còn câu hỏi + nút "Kiểm tra ngay" */
+  :root #lcs-mobile-home .m-hero-kicker,
+  :root #lcs-mobile-home .m-hero p,
+  :root #lcs-mobile-home .m-chips {
+    display: none !important
+  }
+
+  :root #lcs-mobile-home .m-hero {
+    padding: 22px 18px 20px
+  }
+
+  :root #lcs-mobile-home .m-hero-action {
+    margin-top: 18px;
+    min-height: 66px;
+    font-size: 21px !important
+  }
+
+  /* "Bạn cần làm gì?": 3 việc chính, mỗi việc 1 dòng to (bỏ Tra cứu báo cáo, vẫn có trong trang Báo cáo) */
+  :root #lcs-mobile-home .m-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px
+  }
+
+  :root #lcs-mobile-home .m-tile[href*="tra_cuu"] {
+    display: none !important
+  }
+
+  :root #lcs-mobile-home .m-tile {
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    min-height: 74px !important;
+    padding: 12px 16px
+  }
+
+  :root #lcs-mobile-home .m-tile-top {
+    margin: 0
+  }
+
+  :root #lcs-mobile-home .m-tile small {
+    display: none !important
+  }
+
+  :root #lcs-mobile-home .m-tile strong {
+    font-size: 19px !important
+  }
+
+  :root #lcs-mobile-home .m-section {
+    margin-top: 22px
+  }
+
+  /* Bỏ các mục ít dùng: tài khoản/người thân (đã có ở thanh dưới và nút Tài khoản), khu cán bộ, chân trang */
+  :root #lcs-mobile-home section[aria-labelledby="m-personal-title"],
+  :root #lcs-mobile-home .m-staff,
+  :root #lcs-mobile-home .m-footer,
+  :root #lcs-mobile-home .m-note-more,
+  :root #lcs-mobile-home .m-progress {
+    display: none !important
+  }
+
+  :root #lcs-mobile-home .m-note {
+    font-size: 17px !important;
+    margin-top: 18px
+  }
+
+  :root #lcs-mobile-home .m-sos {
+    margin-top: 16px
+  }
+
+  /* Kiểm tra nhanh, Kết quả, Báo cáo: bỏ khung giới thiệu xanh, vào thẳng biểu mẫu */
+  :root .intro-panel {
+    display: none !important
+  }
+
+  :root .workspace-footer,
+  :root .footer {
+    display: none !important
+  }
+
+  /* Tin nhắn, Học, Quiz: tiêu đề giữ lại, bỏ đoạn giới thiệu và hình minh họa */
+  :root .hero .copy p,
+  :root .hero .art {
+    display: none !important
+  }
+
+  :root .hero {
+    padding: 18px !important;
+    min-height: 0 !important
+  }
+
+  :root .samples,
+  :root .check .small,
+  :root .layout>aside.stack>section.card+section.card {
+    display: none !important
+  }
+
+  :root .section .between .small,
+  :root .stack>p.small,
+  :root .layout>aside.card {
+    display: none !important
+  }
+
+  /* Hỏi người thân: bỏ ghi chú dữ liệu, giữ danh sách, nút liên hệ và số khẩn cấp */
+  :root .workspace-meta,
+  :root .helper {
+    display: none !important
+  }
+
+  /* Tài khoản, Người thân tin cậy: bỏ ghi chú kỹ thuật về nơi lưu dữ liệu */
+  :root .notice-local,
+  :root .acct-card>.acct-eyebrow,
+  :root .acct-eyebrow {
+    display: none !important
+  }
+
+  :root #acct-root>p.lead:has(+ .tabs) {
+    display: none !important
+  }
+
+  /* Hỏi người thân: khung nhắc đăng nhập phía trên trùng với khung bên dưới */
+  :root #acctNote {
+    display: none !important
+  }
+}

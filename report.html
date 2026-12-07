@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description"
+    content="Lá Chắn Số. Báo cáo dấu hiệu lừa đảo trực tuyến an toàn, dễ hiểu, không yêu cầu đăng nhập." />
+  <title>Lá Chắn Số | Báo cáo lừa đảo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+  <link rel="stylesheet" href="css/charcount.css">
+  <link rel="stylesheet" href="css/pages/report.css">
+  <link rel="stylesheet" href="css/pages/report-extra.css">
+
+  <style id="lcs-track-fb">
+    .mod-feedback {
+      background: #fff;
+      border: 1px solid #b9d0ec;
+      border-left: 5px solid #00539c;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0
+    }
+
+    .mod-feedback strong {
+      display: block;
+      color: #003d82;
+      font-size: 14px
+    }
+
+    .mod-feedback p {
+      font-size: 15px !important;
+      color: #14213d !important;
+      margin: 4px 0 0 !important;
+      line-height: 1.5
+    }
+
+    .mod-feedback.rej {
+      border-color: #f3b8b8;
+      border-left-color: #c62828
+    }
+
+    .mod-feedback.rej strong {
+      color: #a61b1b
+    }
+
+    .mod-feedback.none {
+      border-left-color: #c7d2e0
+    }
+
+    .mod-feedback.none strong {
+      color: #526175
+    }
+
+    .mod-feedback.none p {
+      color: #526175 !important;
+      font-size: 14px !important
+    }
+
+    .tl-h {
+      margin: 14px 0 0 !important;
+      font-weight: 800;
+      font-size: 13px !important;
+      color: #14213d !important
+    }
+
+    .track-steps.tl li {
+      display: block
+    }
+
+    .track-steps.tl .tl-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px
+    }
+
+    .sent-dl {
+      margin: 6px 0 12px;
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 6px 14px;
+      background: #ffffffb3;
+      border-radius: 10px;
+      padding: 10px 12px
+    }
+
+    .sent-dl dt {
+      font-weight: 700;
+      font-size: 13px;
+      color: #526175
+    }
+
+    .sent-dl dd {
+      margin: 0;
+      font-size: 14px;
+      color: #14213d;
+      word-break: break-word;
+      white-space: pre-wrap
+    }
+
+    @media (max-width:560px) {
+      .sent-dl {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .track-steps.tl .tl-note {
+      margin: 4px 0 2px !important;
+      font-size: 13.5px !important;
+      color: #14213d !important;
+      background: #ffffffb3;
+      border-radius: 8px;
+      padding: 6px 9px;
+      line-height: 1.5
+    }
+  </style>
+</head>
+
+<body class="has-tabbar">
+  <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m5 12 14 0m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m19 12-14 0m6-6-6 6 6 6" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v.2" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.4 2.2 18.7a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+      <path d="M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M21 16v3a2 2 0 0 1-2 2C9.6 21 3 14.4 3 5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 1.8L8 11a15 15 0 0 0 5 5l1.9-1.9a2 2 0 0 1 1.8-.6l2.6.5A2 2 0 0 1 21 16Z" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7 .3l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7-.3l-2 2a5 5 0 0 0 7 7L13 18" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20m-15 5h4" />
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1L3 20l1.8-5.1a7.5 7.5 0 1 1 15.2-3.4Z" />
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-9.6 9.6a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L8.6 18.3a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-7h6v7" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.8L3 9m0-6v6h6M4 13a8 8 0 0 0 14.4 4.8L21 15m0 6v-6h-6" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+    </symbol>
+  </svg>
+  <div class="site-shell">
+    <div data-lcs-header-slot></div>
+
+    <main class="main-layout">
+      <aside class="intro-panel" aria-label="Giới thiệu chức năng">
+        <div class="intro-topline"><span class="pill muted"><svg class="ic">
+              <use href="#icon-flag"></use>
+            </svg> BÁO CÁO LỪA ĐẢO</span></div>
+        <h1>Khi thấy <em>đáng ngờ</em>,<br />hãy lên tiếng.</h1>
+        <p class="intro-desc">Báo cáo dấu hiệu lừa đảo chỉ trong vài bước. Mỗi thông tin được tiếp nhận đúng cách có thể
+          giúp cộng đồng cảnh giác hơn.</p>
+        <div class="intro-illustration" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="illustration-card illustration-card-left"><svg class="ic">
+              <use href="#icon-message"></use>
+            </svg><span>Tin nhắn lạ</span></div>
+          <div class="illustration-shield"><svg class="ic">
+              <use href="#icon-shield"></use>
+            </svg></div>
+          <div class="illustration-card illustration-card-right"><svg class="ic">
+              <use href="#icon-check-circle"></use>
+            </svg><span>Đã tiếp nhận</span></div>
+        </div>
+        <div class="process-rail"><span class="rail-title">Quy trình minh bạch</span>
+          <div><span class="rail-number">01</span><span>Cung cấp thông tin</span></div>
+          <div><span class="rail-number">02</span><span>Kiểm tra và xác nhận</span></div>
+          <div><span class="rail-number">03</span><span>Tiếp nhận, chờ xác minh</span></div>
+        </div>
+        <p class="intro-footnote"><svg class="ic">
+            <use href="#icon-lock"></use>
+          </svg> Không cần tạo tài khoản · Không yêu cầu OTP</p>
+      </aside>
+      <section class="workspace" aria-label="Biểu mẫu và tiến trình báo cáo">
+        <div class="workspace-header">
+          <span style="display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto">
+            <a id="back-link" class="text-link" style="text-decoration:none" href="quick-check.html">
+              <svg class="ic">
+                <use href="#icon-search"></use>
+              </svg> Kiểm tra nhanh
+            </a>
+            <button id="reset-flow" type="button" class="text-link">
+              <svg class="ic">
+                <use href="#icon-refresh"></use>
+              </svg> Làm mới biểu mẫu
+            </button>
+          </span>
+        </div>
+        <div id="app" aria-live="off"></div>
+        <footer class="workspace-footer">Lá Chắn Số · Thông tin gửi báo cáo <strong>chưa được xác minh tự động</strong>.
+        </footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    /* Lá Chắn Số - F02. No dependencies. Static demo and local API mode. */
+    (() => {
+      "use strict";
+      const $ = (selector) => document.querySelector(selector);
+      const root = $("#app");
+      const icon = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#icon-${name}"></use></svg>`;
+      const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+      const categories = [
+        ["fake_authority", "Giả danh công an / ngân hàng", "shield"],
+        ["fake_job", "Việc nhẹ, lương cao", "message"],
+        ["phishing", "Đường dẫn giả mạo", "link"],
+        ["fake_gift", "Nhận quà / trúng thưởng", "heart"],
+        ["investment", "Đầu tư / sinh lời", "card"],
+        ["other", "Hình thức khác", "flag"]
+      ];
+      const typeOptions = [
+        ["phone", "Số điện thoại", "phone"],
+        ["url", "Đường dẫn URL", "link"],
+        ["bank", "Số tài khoản", "card"],
+        ["message", "Tin nhắn", "message"],
+        ["other", "Thông tin khác", "info"],
+        ["none", "Không rõ", "alert"]
+      ];
+      const defaults = () => ({
+        scamType: "", indicatorType: "phone", indicator: "", ward: "", description: "", consent: false, evidence: null
+      });
+      const state = {
+        step: "form", mode: "checking", data: defaults(), errors: {}, submitError: "", busy: false,
+        lastReport: null, trackReference: "", trackToken: "", trackResult: null, trackError: ""
+      };
+      let toastTimer;
+
+      function labelFrom(items, value) { return (items.find((p) => p[0] === value) || [null, "Chưa chọn"])[1]; }
+      function showToast(message) {
+        const t = $("#toast"); t.textContent = message; t.classList.add("show");
+        clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+      }
+      function stepper() {
+        const active = state.step === "form" ? 0 : state.step === "review" ? 1 : 2;
+        const items = ["Thông tin", "Xác nhận", "Tiếp nhận"];
+        return `<nav class="stepper" aria-label="Tiến trình báo cáo">${items.map((x, i) => `${i > 0 ? `<div class="step-line"></div>` : ""}<div class="step ${i < active ? "done" : i === active ? "active" : ""}" ${i === active ? 'aria-current="step"' : ""}><span class="step-bubble">${i < active ? icon("check") : i + 1}</span><span class="step-label">${x}</span></div>`).join("")}</nav>`;
+      }
+      function error(name) { return state.errors[name] ? `<p class="error-msg" id="${name}-error">${esc(state.errors[name])}</p>` : ""; }
+      function attrErr(name) { return state.errors[name] ? `aria-invalid="true" aria-describedby="${name}-error" class="invalid"` : ""; }
+      function inputAttrs(name) { return state.errors[name] ? ` aria-invalid="true" aria-describedby="${name}-error"` : ""; }
+      function placeholder() {
+        const data = {
+          phone: ["Số điện thoại", "Ví dụ: 0912345678", "Chỉ nhập chữ số. Số tổng đài 1900/1800 từ 8 số. Dán số dạng +84 hay có dấu cách sẽ được tự chuyển"],
+          url: ["Đường dẫn đáng ngờ", "https://ten-trang-web...", "Không cần mở đường dẫn. Bạn chỉ cần sao chép và dán vào đây"],
+          bank: ["Số tài khoản nhận tiền", "Ví dụ: 0123456789", "Chỉ nhập chữ số. Không nhập mật khẩu hay mã OTP"],
+          message: ["Nội dung tin nhắn đáng ngờ", "Dán nội dung tin nhắn, không dán mã OTP...", "Xóa mật khẩu, OTP, số CCCD trước khi dán"],
+          other: ["Thông tin nhận diện", "Tài khoản mạng xã hội, tên trang giả mạo...", "Chỉ nhập thông tin liên quan, tránh thông tin cá nhân không cần thiết"],
+          none: ["", "", "Bạn có thể báo cáo chỉ với mô tả sự việc"]
+        };
+        return data[state.data.indicatorType];
+      }
+      // Lối tắt luôn ở đầu trang: tra cứu bằng mã + báo cáo của tôi
+      function quickBar() {
+        const me = window.LCS && LCS.session();
+        return `<nav class="quick-bar" aria-label="Lối tắt báo cáo">
+      <button type="button" class="quick-btn" data-action="track"><span class="q-ic">${icon("search")}</span><span><strong>Tra cứu bằng mã</strong><small>Đã gửi báo cáo? Nhập mã LCS-… để xem tiến trình</small></span></button>
+      ${me ? `<a class="quick-btn" href="my-reports.html"><span class="q-ic">${icon("clock")}</span><span><strong>Báo cáo của tôi</strong><small>Lịch sử báo cáo của ${esc(me.name)}, không cần mã</small></span></a>`
+            : `<a class="quick-btn" href="account.html?next=F02"><span class="q-ic">${icon("lock")}</span><span><strong>Báo cáo của tôi</strong><small>Đăng nhập để lưu và xem lịch sử báo cáo</small></span></a>`}
+    </nav>`;
+      }
+      function formView() {
+        const d = state.data; const p = placeholder();
+        return `${quickBar()}<div class="form-card"><div class="form-inner">
+      ${stepper()}
+      <p class="eyebrow">Gửi cảnh báo cho cộng đồng</p>
+      <h2 id="screen-heading" tabindex="-1" class="screen-title">Báo cáo dấu hiệu lừa đảo</h2>
+      <p class="screen-subtitle">Điền thông tin bạn biết. Không cần đăng nhập hoặc cung cấp danh tính cá nhân.</p>
+      ${state.submitError ? `<div role="alert" class="inline-feedback">${icon("alert")} ${esc(state.submitError)}</div>` : ""}
+      <h3 class="section-title"><span class="section-index">01</span> Bạn gặp hình thức lừa đảo nào? <span class="req">*</span></h3>
+      <div class="choice-grid" role="group" aria-label="Hình thức lừa đảo">${categories.map(([v, label, glyph]) => `<button type="button" class="choice ${d.scamType === v ? "active" : ""}" data-scam="${v}" aria-pressed="${d.scamType === v}">${icon(glyph)}<span>${label}</span></button>`).join("")}</div>
+      ${error("scamType")}
+      <h3 class="section-title"><span class="section-index">02</span> Thông tin liên quan</h3>
+      <div class="field"><label class="label">Bạn có thông tin nào?</label><div class="option-grid">${typeOptions.map(([v, label]) => `<label class="option"><input type="radio" name="indicatorType" value="${v}" ${d.indicatorType === v ? "checked" : ""}/>${label}</label>`).join("")}</div></div>
+      ${d.indicatorType !== "none" ? `<div class="field"><label for="indicator">${p[0]} <span class="req">*</span></label>${d.indicatorType === "message" ? `<textarea id="indicator" class="textarea ${state.errors.indicator ? "invalid" : ""}" placeholder="${p[1]}" maxlength="600"${inputAttrs("indicator")}>${esc(d.indicator)}</textarea>` : `<input id="indicator" class="input ${state.errors.indicator ? "invalid" : ""}" value="${esc(d.indicator)}" placeholder="${p[1]}" ${({ phone: 'type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="11" data-digits="phone" data-cc-min="8" data-cc-note="di động 10 số, máy bàn 11 số"', bank: 'inputmode="numeric" pattern="[0-9]*" maxlength="19" data-digits="number" data-cc-min="6" data-cc-note=""', url: 'maxlength="240" data-cc-min="4"' })[d.indicatorType] || 'maxlength="240" data-cc-min="3"'} autocomplete="off"${inputAttrs("indicator")}/>`}${error("indicator")}<span class="field-help">${p[2]}</span></div>` : `<p class="field-help">Bạn có thể tiếp tục dù chưa có số điện thoại, link hoặc số tài khoản.</p>`}
+      <h3 class="section-title"><span class="section-index">03</span> Mô tả và khu vực</h3>
+      <div class="field"><label for="description">Chuyện gì đã xảy ra? <span class="req">*</span></label><textarea id="description" class="textarea ${state.errors.description ? "invalid" : ""}" maxlength="1200" placeholder="Ví dụ: Có người nhắn tin yêu cầu tôi chuyển một khoản tiền để nhận việc..."${inputAttrs("description")}>${esc(d.description)}</textarea>${error("description")}</div>
+      <div class="field"><label for="ward">Xã/phường xảy ra sự việc <span style="font-weight:500;color:#5d667c">(không bắt buộc)</span></label><input id="ward" class="input ${state.errors.ward ? "invalid" : ""}" maxlength="90" value="${esc(d.ward)}" placeholder="Ví dụ: phường/xã tại Đồng Nai hoặc để trống" autocomplete="off"${inputAttrs("ward")}/>${error("ward")}<span class="field-help">Nếu không rõ địa bàn, bạn có thể bỏ qua.</span></div>
+      <h3 class="section-title"><span class="section-index">04</span> Bằng chứng (không bắt buộc)</h3>
+      <label class="file-drop" for="evidence-file">${icon("paperclip")}<span><strong>Thêm ảnh bằng chứng</strong><small>Chụp ảnh, chọn từ thư viện hoặc tệp · ảnh lớn được tự thu nhỏ · chỉ 1 ảnh</small></span><input type="file" id="evidence-file" accept="image/*" /></label>
+      ${d.evidence ? `<div class="file-status">${icon("check-circle")} <span>${esc(d.evidence.name)} · ${(d.evidence.size / 1024).toFixed(0)} KB${d.evidence.origSize && d.evidence.origSize > d.evidence.size * 1.5 && d.evidence.origSize > 1048576 ? ` (đã nén từ ${(d.evidence.origSize / 1048576).toFixed(1)} MB)` : ""}</span><button aria-label="Xóa ảnh đính kèm" data-action="remove-evidence" type="button">${icon("close")}</button></div>` : ""}
+      ${error("evidence")}
+      <div class="privacy-notice">${icon("alert")}<div><strong>Để bảo vệ thông tin của bạn</strong>Đừng cung cấp mật khẩu, OTP, CCCD hoặc ảnh có thông tin nhạy cảm chưa được che. Báo cáo sẽ được tiếp nhận để xác minh, không tự động công khai.</div></div>
+      <label class="checkline"><input type="checkbox" id="consent" ${d.consent ? "checked" : ""} aria-describedby="consent-help"/> <span id="consent-help">Tôi xác nhận nội dung báo cáo trung thực theo hiểu biết của mình và đồng ý gửi thông tin để tiếp nhận, xác minh. <span class="req">*</span></span></label>
+      ${error("consent")}
+      <div class="action-row"><button type="button" class="btn btn-primary" data-action="next">Tiếp tục ${icon("arrow")}</button></div>
+      
+    </div></div>`;
+      }
+      function reviewView() {
+        const d = state.data;
+        return `<div class="form-card"><div class="form-inner">
+      ${stepper()}
+      <p class="eyebrow">Bước cuối trước khi gửi</p>
+      <h2 id="screen-heading" tabindex="-1" class="screen-title">Kiểm tra thông tin</h2>
+      <p class="screen-subtitle">Đảm bảo nội dung chính xác, không chứa OTP, mật khẩu hoặc giấy tờ tùy thân của bạn.</p>
+      ${state.submitError ? `<div class="inline-feedback" role="alert">${icon("alert")}<span>${esc(state.submitError)}</span></div>` : ""}
+      <div class="review-heading"><span class="review-icon">${icon("flag")}</span><div><strong>Báo cáo đang chờ gửi</strong><p>Bạn có thể chỉnh sửa trước khi xác nhận.</p></div></div>
+      <dl class="summary-panel"><div class="summary-row"><dt>Hình thức nghi ngờ</dt><dd>${esc(labelFrom(categories, d.scamType))}</dd></div>
+      <div class="summary-row"><dt>Loại thông tin</dt><dd>${esc(labelFrom(typeOptions, d.indicatorType))}</dd></div>
+      ${d.indicatorType !== "none" ? `<div class="summary-row full"><dt>Thông tin đáng ngờ</dt><dd>${esc(d.indicator)}</dd></div>` : ""}
+      <div class="summary-row full"><dt>Nội dung sự việc</dt><dd>${esc(d.description)}</dd></div>
+      <div class="summary-row"><dt>Khu vực</dt><dd>${esc(d.ward || "Chưa xác định · Đồng Nai")}</dd></div>
+      <div class="summary-row"><dt>Ảnh đính kèm</dt><dd>${d.evidence ? esc(d.evidence.name) : "Không có"}</dd></div></dl>
+      <div class="review-disclaimer">${icon("lock")}<span>Dữ liệu tiếp nhận mang tính phản ánh ban đầu. Hệ thống không xem đây là kết luận một cá nhân hoặc tổ chức đã lừa đảo.</span></div>
+      <div class="action-row"><button type="button" class="btn btn-secondary" data-action="back">${icon("left")} Chỉnh sửa</button><button type="button" class="btn btn-primary" data-action="submit" ${state.busy ? "disabled" : ""}>${state.busy ? `<span class="loading-spinner"></span> Đang gửi...` : `${icon("check")} Xác nhận gửi`}</button></div>
+    </div></div>`;
+      }
+      function successView() {
+        const r = state.lastReport, me = window.LCS && LCS.session(), srv = window.LCS && LCS.mode() === "server";
+        return `<div class="form-card"><div class="form-inner">
+      ${stepper()}
+      <div class="success-view">
+        <div class="success-art">${icon("check-circle")}</div>
+        <p class="eyebrow">Bước 03 · Tiếp nhận báo cáo</p>
+        <h2 id="screen-heading" tabindex="-1" class="screen-title">Đã tiếp nhận báo cáo</h2>
+        <p class="screen-subtitle">Cảm ơn bạn đã lên tiếng! Cán bộ Đoàn sẽ xem xét báo cáo. ${srv ? "Báo cáo đã được lưu an toàn trên hệ thống Lá Chắn Số." : "Báo cáo tạm lưu trong trình duyệt này."}</p>
+        <span class="status-pill">${icon("clock")} CHỜ XÁC MINH</span>
+        <div class="reference-box code-box"><span class="ref-label">Mã báo cáo của bạn</span><div class="ref-row"><code class="lookup-code">${esc(r.token)}</code><button type="button" class="copy-button" data-action="copy-credentials" aria-label="Sao chép mã báo cáo">${icon("copy")}</button></div>
+        <p>Ghi lại hoặc chụp màn hình mã này. Đây cũng là mã hồ sơ mà cán bộ Đoàn nhìn thấy, nên khi cần hỏi về báo cáo bạn chỉ cần đọc mã này. Ai có mã đều xem được tiến trình xử lý, vì vậy đừng chia sẻ mã cho người lạ.</p></div>
+        ${r.owned && me ? `<div class="owner-note">${icon("check")} Báo cáo đã gắn với tài khoản <strong>${esc(me.name)}</strong>. Bạn xem lại trạng thái trong <a href="my-reports.html">Báo cáo của tôi</a> mà không cần nhập mã.</div>` : `<div class="owner-note muted-note">${icon("info")} Bạn đang gửi không cần tài khoản. <a href="account.html?next=F02">Đăng nhập</a> trước khi báo cáo lần sau để lưu lịch sử báo cáo.</div>`}
+        ${r.potentialDuplicate ? `<div class="privacy-notice">${icon("info")} Báo cáo có thể liên quan đến thông tin đã được phản ánh. Hệ thống vẫn tiếp nhận để đối chiếu.</div>` : ""}
+        <div class="success-caution"><strong>Việc cần làm ngay</strong>Nếu có dấu hiệu lừa đảo, bạn không nên chuyển tiền hay cung cấp OTP. Khi đã chuyển tiền, hãy liên hệ ngay ngân hàng và cơ quan có thẩm quyền qua kênh chính thức để được hướng dẫn.</div>
+        <div class="action-row"><button type="button" class="btn btn-secondary" data-action="download-ticket">${icon("copy")} Lưu phiếu</button><button type="button" class="btn btn-primary" data-action="track">${icon("eye")} Xem tiến trình</button></div>
+        <button type="button" class="btn btn-quiet" data-action="new-report">Báo cáo trường hợp khác ${icon("arrow")}</button>
+      </div>
+    </div></div>`;
+      }
+      function trackView() {
+        const me = window.LCS && LCS.session(), t = state.trackResult;
+        const ST = window.LCS ? LCS.reports.STATUS : {}, CT = window.LCS ? LCS.reports.CATS : {};
+        const when = v => { const d = new Date(v); return isNaN(+d) ? "" : d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }); };
+        const steps = t ? [{ status: "PENDING_VERIFICATION", at: t.created_at }, ...t.steps] : [];
+        return `<div class="form-card"><div class="form-inner track-view">
+      ${stepper()}
+      <p class="eyebrow">Không cần tài khoản</p>
+      <h2 id="screen-heading" tabindex="-1" class="screen-title">Tra cứu tiến trình báo cáo</h2>
+      <p class="screen-subtitle">Nhập mã tra cứu nhận được sau khi gửi báo cáo. Không cần họ tên, số điện thoại hay đăng nhập.</p>
+      ${me ? `<div class="owner-note">${icon("info")} Bạn đang đăng nhập: xem mọi báo cáo đã gửi bằng tài khoản ở <a href="account.html#bao-cao">Báo cáo của tôi</a>.</div>` : ""}
+      <div class="field"><label for="track-code">Mã tra cứu</label><input class="input lookup-input" id="track-code" value="${esc(state.trackToken)}" placeholder="LCS-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"/><p class="hint" style="margin:6px 0 0;font-size:13px;color:#5d667c">Không phân biệt chữ hoa, chữ thường; có thể bỏ dấu gạch.</p></div>
+      ${state.trackError ? `<div role="alert" class="inline-feedback">${icon("alert")} ${esc(state.trackError)}</div>` : ""}
+      ${t ? `<section class="track-outcome st-${esc(t.status)}" aria-live="polite"><span class="status-pill">${icon(t.status === "REJECTED" ? "alert" : t.status === "VERIFIED" ? "check" : "clock")} ${esc((ST[t.status] || t.status).toUpperCase())}</span><h3>Báo cáo ${esc(t.reference)}</h3><p>${esc(CT[t.category] || "")} · Gửi lúc ${when(t.created_at)} · Cập nhật ${when(t.updated_at)}</p>
+        ${(() => { const fb = [...steps].reverse().find(x => x.note) || (t.reason ? { note: t.reason, status: t.status } : null); return fb ? `<div class="mod-feedback${t.status === "REJECTED" ? " rej" : ""}"><strong>${t.status === "REJECTED" ? "Lý do từ chối của cán bộ kiểm duyệt" : "Phản hồi mới nhất từ cán bộ kiểm duyệt"}</strong><p>${esc(fb.note)}</p></div>` : `<div class="mod-feedback none"><strong>Phản hồi từ cán bộ kiểm duyệt</strong><p>Chưa có phản hồi. Báo cáo đang chờ cán bộ xem xét.</p></div>`; })()}
+        <p class="tl-h">Dòng thời gian xử lý</p>
+        <ol class="track-steps tl">${steps.map(x => `<li><div class="tl-row"><strong>${esc(ST[x.status] || x.status)}</strong><span>${when(x.at)}</span></div>${x.note ? `<p class="tl-note"><b>Phản hồi kiểm duyệt:</b> ${esc(x.note)}</p>` : ""}</li>`).join("")}</ol>
+        ${t.indicator || t.description ? `<p class="tl-h">Nội dung đã gửi</p><dl class="sent-dl">${t.indicator ? `<dt>${esc(({ phone: "Số điện thoại", url: "Đường dẫn (URL)", bank: "Số tài khoản ngân hàng", message: "Tin nhắn", other: "Thông tin nghi ngờ" })[t.indicator_type] || "Thông tin nghi ngờ")}</dt><dd>${esc(t.indicator)}</dd>` : ""}${t.description ? `<dt>Mô tả</dt><dd>${esc(t.description)}</dd>` : ""}${t.ward ? `<dt>Địa bàn</dt><dd>${esc(t.ward)}</dd>` : ""}${t.has_evidence ? `<dt>Ảnh đính kèm</dt><dd>Đã lưu 1 ảnh (chỉ cán bộ kiểm duyệt xem được)</dd>` : ""}</dl>` : ""}
+        <p>Kết quả phản ánh trạng thái xử lý, không tự động xác định hành vi phạm tội.</p></section>` : ""}
+      <div class="action-row"><button type="button" class="btn btn-secondary" data-action="back-success">${icon("left")} Quay lại</button><button type="button" class="btn btn-primary" data-action="track-check" ${state.busy ? "disabled" : ""}>${state.busy ? `<span class="loading-spinner"></span> Đang tra cứu...` : `${icon("eye")} Tra cứu`}</button></div>
+    </div></div>`;
+      }
+      function render(focus = false) {
+        root.innerHTML = ({ form: formView, review: reviewView, success: successView, track: trackView })[state.step]();
+        if (focus) { $("#screen-heading")?.focus({ preventScroll: true }); window.scrollTo({ top: 0, behavior: "smooth" }); }
+      }
+      function updateField(e) {
+        const el = e.target;
+        const d = state.data;
+        if (el.id === "indicator") d.indicator = el.value;
+        if (el.id === "ward") d.ward = el.value;
+        if (el.id === "description") { d.description = el.value; }
+        if (el.id === "consent") d.consent = el.checked;
+        if (el.id === "track-reference") state.trackReference = el.value;
+        if (el.id === "track-token" || el.id === "track-code") state.trackToken = el.value;
+        if (el.id === "indicator" || el.id === "ward" || el.id === "description" || el.id === "consent") {
+          const fieldName = el.id; if (state.errors[fieldName]) { delete state.errors[fieldName]; $("#" + fieldName + "-error")?.remove(); el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }
+        }
+      }
+      function validate() {
+        const d = state.data, errors = {};
+        if (!d.scamType) errors.scamType = "Hãy chọn hình thức lừa đảo bạn gặp.";
+        if (d.indicatorType !== "none") {
+          const val = d.indicator.trim();
+          if (!val) errors.indicator = "Hãy nhập thông tin đáng ngờ hoặc chọn 'Không rõ'.";
+          else if (d.indicatorType === "url") {
+            try { const u = new URL(val); if (!(["http:", "https:"].includes(u.protocol) && u.hostname.includes("."))) errors.indicator = "Vui lòng nhập đường dẫn bắt đầu bằng http:// hoặc https://."; }
+            catch { errors.indicator = "Đường dẫn chưa hợp lệ. Ví dụ: https://ten-mien.invalid"; }
+          }
+          else if (d.indicatorType === "phone" && !/^(?:0\d{9,10}|1[89]00\d{4,6})$/.test(val)) errors.indicator = "Số điện thoại gồm 10 chữ số (di động) hoặc 11 chữ số (máy bàn), bắt đầu bằng 0; số tổng đài 1900/1800 từ 8 chữ số.";
+          else if (d.indicatorType === "bank" && !/^\d{6,19}$/.test(val)) errors.indicator = "Số tài khoản phải gồm 6–19 chữ số.";
+          else if (val.length > 600) errors.indicator = "Thông tin vượt quá giới hạn ký tự.";
+        }
+        if (d.description.trim().length < 20) errors.description = "Hãy mô tả rõ hơn sự việc (tối thiểu 20 ký tự).";
+        if (d.description.length > 1200) errors.description = "Mô tả quá dài (tối đa 1.200 ký tự).";
+        if (d.ward.length > 90) errors.ward = "Tên địa bàn không vượt quá 90 ký tự.";
+        if (!d.consent) errors.consent = "Bạn cần xác nhận thông tin trước khi gửi.";
+        state.errors = errors;
+        return Object.keys(errors).length === 0;
+      }
+      function next() {
+        if (!validate()) {
+          render(); const field = ["scamType", "indicator", "description", "ward", "consent"].find(k => state.errors[k]);
+          const target = field === "scamType" ? $(".choice") : field === "consent" ? $("#consent") : $("#" + field); target?.focus(); return;
+        }
+        state.submitError = ""; state.step = "review"; render(true);
+      }
+      async function submit() {
+        if (state.busy) return;
+        state.busy = true; state.submitError = ""; render();
+        const payload = {
+          category: state.data.scamType, indicator_type: state.data.indicatorType, indicator: state.data.indicator.trim(),
+          description: state.data.description.trim(), ward: state.data.ward.trim(), consent: state.data.consent,
+          evidence: state.data.evidence ? { name: state.data.evidence.name, mime: state.data.evidence.type, base64: state.data.evidence.base64 } : null,
+          source: "F02"
+        };
+        try {
+          if (window.LCS) {
+            // Lưu báo cáo: máy chủ Lá Chắn Số (file mã hóa) nếu đang chạy, nếu không thì trong trình duyệt này
+            const res = await LCS.reports.submit(payload);
+            if (res.evidence_failed) showToast("Báo cáo đã gửi nhưng máy chủ chưa lưu được ảnh. Bạn có thể gửi lại ảnh qua báo cáo mới.");
+            state.lastReport = { reference: res.reference, token: res.code, status: res.status, isDemo: LCS.mode() !== "server", saved: true, owned: !!res.owner, potentialDuplicate: !!res.possible_duplicate };
+          } else throw new Error("Trang chưa nạp được mô-đun báo cáo. Hãy tải lại trang.");
+          state.trackReference = state.lastReport.reference;
+          state.trackToken = state.lastReport.token;
+          if (state.errors && Object.keys(state.errors).length) state.errors = {};
+          state.trackResult = null; state.step = "success";
+        } catch (err) {
+          if (err.fields) { state.errors = err.fields; state.step = "form"; }
+          state.submitError = err instanceof TypeError ? "Không thể kết nối máy chủ. Nội dung vẫn được giữ lại. Vui lòng kiểm tra mạng và thử gửi lại." : String(err.message);
+        } finally { state.busy = false; render(true); }
+      }
+      async function track() {
+        if (state.busy) return;
+        if (!state.trackToken.trim()) { state.trackError = "Nhập mã tra cứu để xem tiến trình."; render(); $("#track-code")?.focus(); return; }
+        state.busy = true; state.trackError = ""; state.trackResult = null; render();
+        try {
+          if (!window.LCS) throw new Error("Trang chưa nạp được mô-đun tra cứu.");
+          state.trackResult = await LCS.reports.lookup(state.trackToken);
+        } catch (err) { state.trackError = String(err.message || err); }
+        finally { state.busy = false; render(); $("#track-code")?.focus(); }
+      }
+      async function copyText(text) {
+        try { await navigator.clipboard.writeText(text); showToast("Đã sao chép vào bộ nhớ tạm."); }
+        catch { const area = document.createElement("textarea"); area.value = text; document.body.append(area); area.select(); const ok = document.execCommand("copy"); area.remove(); showToast(ok ? "Đã sao chép." : "Trình duyệt không hỗ trợ sao chép tự động."); }
+      }
+      function downloadTicket() {
+        const r = state.lastReport;
+        const body = `LÁ CHẮN SỐ - PHIẾU TIẾP NHẬN BÁO CÁO\n\nMã báo cáo: ${r.token}\nTrạng thái lúc gửi: CHỜ XÁC MINH\n\nTra cứu tiến trình: mở trang Báo cáo > "Tra cứu bằng mã" > nhập mã này.\nKhông đăng mã tra cứu công khai. Báo cáo chưa được xác minh và không phải kết luận pháp lý.\n`;
+        const blob = new Blob([body], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `phieu-bao-cao-${r.reference}.txt`; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      }
+      function reset() {
+        if ((state.data.description || state.data.indicator) && !window.confirm("Làm mới sẽ xóa thông tin đang nhập. Bạn muốn tiếp tục?")) return;
+        state.data = defaults(); state.step = "form"; state.errors = {}; state.submitError = ""; state.lastReport = null; state.trackResult = null; state.trackReference = ""; state.trackToken = ""; state.trackError = ""; render(true);
+      }
+      // Tự nén ảnh trên máy người dùng: tối đa 2048 px, JPEG, mục tiêu ≤ 1 MB (thường 300 KB–1 MB).
+      // Vẽ lại ảnh qua canvas cũng xóa thông tin ẩn trong ảnh (vị trí GPS, tên máy).
+      const EVIDENCE_TARGET = 1024 * 1024, EVIDENCE_MAX_INPUT = 40 * 1024 * 1024;
+      async function decodeImage(file) {
+        if (window.createImageBitmap) { try { return await createImageBitmap(file, { imageOrientation: "from-image" }); } catch { } }
+        const url = URL.createObjectURL(file);
+        try { const img = new Image(); img.decoding = "async"; img.src = url; await img.decode(); return img; }
+        finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+      }
+      async function compressImage(file) {
+        const src = await decodeImage(file);
+        const w0 = src.width || src.naturalWidth, h0 = src.height || src.naturalHeight;
+        if (!w0 || !h0) throw new Error("decode");
+        let maxSide = 2048, quality = 0.86, blob = null;
+        for (let attempt = 0; attempt < 8; attempt++) {
+          const k = Math.min(1, maxSide / Math.max(w0, h0)), w = Math.max(1, Math.round(w0 * k)), h = Math.max(1, Math.round(h0 * k));
+          const c = document.createElement("canvas"); c.width = w; c.height = h;
+          const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(src, 0, 0, w, h);
+          blob = await new Promise(r => c.toBlob(r, "image/jpeg", quality));
+          if (!blob) throw new Error("encode");
+          if (blob.size <= EVIDENCE_TARGET) break;
+          if (quality > 0.62) quality -= 0.1; else maxSide = Math.round(maxSide * 0.8);
+        }
+        if (src.close) src.close();
+        if (blob.size > EVIDENCE_TARGET * 1.9) throw new Error("too-big");
+        return blob;
+      }
+      async function fileChange(file) {
+        delete state.errors.evidence;
+        if (!file) return;
+        if (!/^image\//.test(file.type || "image/") || file.size > EVIDENCE_MAX_INPUT) {
+          state.errors.evidence = "Hãy chọn một ảnh (ảnh chụp màn hình hoặc ảnh chụp từ máy)."; state.data.evidence = null; render(); return;
+        }
+        showToast("Đang xử lý ảnh…");
+        try {
+          const blob = await compressImage(file);
+          const base64 = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(String(reader.result).split(",")[1]); reader.onerror = reject; reader.readAsDataURL(blob); });
+          const name = (file.name || "anh").replace(/\.[^.]+$/, "").slice(0, 90) + ".jpg";
+          state.data.evidence = { name, type: "image/jpeg", size: blob.size, origSize: file.size, base64 }; render(); showToast("Đã đính kèm ảnh. Hãy che thông tin nhạy cảm trong ảnh nếu có.");
+        } catch { state.errors.evidence = "Không đọc được ảnh này (có thể là định dạng máy không hỗ trợ). Hãy chụp màn hình rồi chọn lại."; state.data.evidence = null; render(); }
+      }
+
+      root.addEventListener("input", updateField);
+      root.addEventListener("change", async (e) => {
+        if (e.target.name === "indicatorType") { state.data.indicatorType = e.target.value; state.data.indicator = ""; delete state.errors.indicator; render(); }
+        if (e.target.id === "evidence-file") await fileChange(e.target.files?.[0]);
+        if (e.target.id === "consent") updateField(e);
+      });
+      root.addEventListener("click", async (e) => {
+        const cat = e.target.closest("[data-scam]");
+        if (cat) { state.data.scamType = cat.dataset.scam; delete state.errors.scamType; render(); return; }
+        const btn = e.target.closest("[data-action]"); if (!btn) return;
+        const action = btn.dataset.action;
+        if (action === "next") next();
+        else if (action === "back") { state.step = "form"; state.submitError = ""; render(true); }
+        else if (action === "submit") await submit();
+        else if (action === "new-report") { state.data = defaults(); state.step = "form"; state.errors = {}; state.lastReport = null; render(true); }
+        else if (action === "remove-evidence") { state.data.evidence = null; render(); }
+        else if (action === "copy-reference") copyText(state.lastReport.reference);
+        else if (action === "copy-credentials") copyText(state.lastReport.token);
+        else if (action === "download-ticket") downloadTicket();
+        else if (action === "track") { state.step = "track"; state.trackError = ""; render(true); }
+        else if (action === "back-success") { state.step = state.lastReport ? "success" : "form"; state.trackError = ""; render(true); }
+        else if (action === "track-check") await track();
+      });
+      $("#reset-flow").addEventListener("click", reset);
+      async function init() {
+        // Liên kết từ F08/F07: sessionStorage 'lcs_f02_prefill' = {source,indicatorType,indicator,scamType,description}
+        try {
+          const pre = JSON.parse(sessionStorage.getItem("lcs_f02_prefill") || "null");
+          if (pre && typeof pre === "object") {
+            if (typeOptions.some(x => x[0] === pre.indicatorType)) state.data.indicatorType = pre.indicatorType; if (typeof pre.indicator === "string") state.data.indicator = pre.indicator.slice(0, state.data.indicatorType === "message" ? 600 : 240); if (categories.some(x => x[0] === pre.scamType)) state.data.scamType = pre.scamType; if (typeof pre.description === "string") state.data.description = pre.description.slice(0, 1200); if (state.data.indicatorType === "phone") state.data.indicator = state.data.indicator.trim().replace(/^\+\s*84/, "0").replace(/\D/g, ""); if (state.data.indicatorType === "bank") state.data.indicator = state.data.indicator.replace(/\D/g, ""); sessionStorage.removeItem("lcs_f02_prefill");
+            // Đến từ F08: hiện nút quay lại kết quả và báo cho người dùng biết dữ liệu đã được điền sẵn
+            if (pre.source === "F08" || pre.source === "F07") { const back = $("#back-link"); back.href = "check-result.html"; back.innerHTML = icon("left") + " Quay lại kết quả"; setTimeout(() => showToast("Đã điền sẵn thông tin từ kết quả kiểm tra. Hãy xem lại phần mô tả."), 300); }
+          }
+        }
+        catch { /* file/local mode might disallow storage; not required */ }
+        // v44: chế độ lưu lấy từ mô-đun tài khoản (máy chủ Lá Chắn Số hay trình duyệt), không gọi /api/health cũ nữa
+        state.mode = "demo"; render();
+      }
+      window.addEventListener("lcs:auth", () => { if (state.step !== "form") render(); else { const b = $("#mine-link"); if (b) b.hidden = !(window.LCS && LCS.session()); render(); } });
+      if (new URLSearchParams(location.search).get("tra_cuu") === "1") { state.step = "track"; const c = new URLSearchParams(location.search).get("ma"); if (c) { state.trackToken = c; try { history.replaceState(null, "", location.pathname + "?tra_cuu=1"); } catch { } } } // v44: xóa mã khỏi thanh địa chỉ để không nằm trong lịch sử duyệt web
+      render(); init();
+      // Bấm một báo cáo trong "Báo cáo của tôi" -> tự điền mã và tra cứu ngay
+      if (state.step === "track" && state.trackToken) track().then(() => { const o = $(".track-outcome"); if (o) o.scrollIntoView({ block: "start", behavior: "smooth" }); });
+    })();
+
+  </script>
+  <script src="js/lcs-charcount.js" defer></script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

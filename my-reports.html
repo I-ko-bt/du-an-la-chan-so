@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#00539c" />
+    <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <meta name="description" content="Danh sách báo cáo lừa đảo bạn đã gửi trên Lá Chắn Số." />
+    <title>Lá Chắn Số | Báo cáo của tôi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="js/lcs-font.js"></script>
+    <script src="js/lcs-auth.js"></script>
+    <script src="js/lcs-remember.js"></script>
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/typography.css">
+    <link rel="stylesheet" href="css/home-cards.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <link rel="stylesheet" href="css/font-size.css">
+    <link rel="stylesheet" href="css/elder.css">
+    <link rel="stylesheet" href="css/pages/account.css">
+    <style id="lcs-mr-link">
+        .mr-item {
+            padding: 0 !important;
+            overflow: hidden
+        }
+
+        .mr-link {
+            display: block;
+            padding: 12px 14px;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 12px
+        }
+
+        .mr-link:hover {
+            background: #f4f8fd
+        }
+
+        .mr-link:focus-visible {
+            outline: 3px solid #fad550;
+            outline-offset: -3px
+        }
+
+        .mr-link .mr-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .mr-link .mr-reason {
+            display: block
+        }
+
+        .mr-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #00539c
+        }
+    </style>
+</head>
+
+<body class="has-tabbar">
+    <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+        <symbol id="icon-flag" viewBox="0 0 24 24">
+            <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 24 24">
+            <path d="m5 12 14 0m-6-6 6 6-6 6" />
+        </symbol>
+        <symbol id="icon-left" viewBox="0 0 24 24">
+            <path d="m19 12-14 0m6-6-6 6 6 6" />
+        </symbol>
+        <symbol id="icon-lock" viewBox="0 0 24 24">
+            <rect x="4" y="10" width="16" height="11" rx="2" />
+            <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+        </symbol>
+        <symbol id="icon-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+        </symbol>
+    </svg>
+
+    <div class="site-shell">
+        <div data-lcs-header-slot></div>
+        <main class="acct-wrap" id="main">
+            <div class="acct-card">
+                <span class="acct-eyebrow">Báo cáo của tôi</span>
+                <div id="my-reports-root" aria-live="polite"></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (() => {
+            "use strict";
+            const ICON = (n) => `<svg class="ic" aria-hidden="true"><use href="#icon-${n}"></use></svg>`;
+            const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+            const when = (v) => {
+                const d = new Date(v);
+                return isNaN(+d) ? "" : d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
+            };
+
+            const root = document.getElementById("my-reports-root");
+            let seq = 0;
+
+            function renderGuest() {
+                const nextUrl = encodeURIComponent("my-reports.html");
+                root.innerHTML = `
+          <h1>Báo cáo của tôi</h1>
+          <p class="lead">Đăng nhập để xem lại các báo cáo đã gắn với tài khoản mà không cần nhập lại mã tra cứu.</p>
+          <div class="acct-actions">
+            <a class="btn btn-primary" href="account.html?next=my-reports">${ICON("lock")} Đăng nhập</a>
+            <a class="btn btn-secondary" href="report.html?tra_cuu=1">${ICON("search")} Tra cứu bằng mã</a>
+            <a class="btn btn-secondary" href="report.html">${ICON("flag")} Gửi báo cáo</a>
+          </div>
+          <p class="hint" style="margin-top:12px">Nếu bạn dùng tham số <code>next</code> tùy chỉnh, hãy đảm bảo <code>account.html</code> cho phép chuyển hướng về <code>my-reports.html</code>.</p>
+        `;
+            }
+
+            function renderReports() {
+                const currentSeq = ++seq;
+                const me = window.LCS && LCS.session();
+                if (!me) {
+                    renderGuest();
+                    return;
+                }
+
+                if (me.staff) {
+                    root.innerHTML = `
+            <h1>Báo cáo của tôi</h1>
+            <p class="lead">Tài khoản cán bộ/tình nguyện không dùng mục báo cáo cá nhân này.</p>
+            <div class="acct-actions">
+              <a class="btn btn-primary" href="moderation.html">Vào trung tâm kiểm duyệt</a>
+              <a class="btn btn-secondary" href="account.html">${ICON("left")} Về tài khoản</a>
+            </div>
+          `;
+                    return;
+                }
+
+                root.innerHTML = `
+          <div class="mr-head">
+            <div>
+              <h1>Báo cáo của tôi</h1>
+              <p class="lead" style="margin:4px 0 0">Lịch sử báo cáo của <strong>${esc(me.name)}</strong> (@${esc(me.username)}).</p>
+            </div>
+            <span class="mr-acts">
+              <a class="btn btn-secondary" href="report.html?tra_cuu=1">${ICON("search")} Tra cứu bằng mã</a>
+              <a class="btn btn-primary" href="report.html">${ICON("flag")} Gửi báo cáo mới</a>
+            </span>
+          </div>
+          <div id="mr-list"><p class="hint">Đang tải lịch sử báo cáo…</p></div>
+          <div class="acct-actions">
+            <a class="btn btn-secondary" href="account.html">${ICON("left")} Quay lại tài khoản</a>
+          </div>
+        `;
+
+                const box = document.getElementById("mr-list");
+                const R = window.LCS && LCS.reports;
+                if (!R || typeof R.mine !== "function") {
+                    box.innerHTML = `<div class="form-alert" role="alert">Không tìm thấy mô-đun danh sách báo cáo.</div>`;
+                    return;
+                }
+
+                R.mine().then((list) => {
+                    if (currentSeq !== seq) return;
+                    if (!Array.isArray(list) || !list.length) {
+                        box.innerHTML = `<div class="empty-c"><strong>Chưa có báo cáo nào</strong>Báo cáo bạn gửi khi đang đăng nhập sẽ xuất hiện tại đây.</div>`;
+                        return;
+                    }
+                    box.innerHTML = `<ul class="mr-list">${list.map((r) => `
+            <li class="mr-item st-${esc(r.status)}">
+              <a class="mr-link" href="report.html?tra_cuu=1&amp;ma=${encodeURIComponent(r.reference)}" aria-label="Xem tiến trình và phản hồi kiểm duyệt của báo cáo ${esc(r.reference)}">
+                <span class="mr-top">
+                  <strong>${esc((R.CATS && R.CATS[r.category]) || "Báo cáo")}</strong>
+                  <span class="mr-pill">${esc((R.STATUS && R.STATUS[r.status]) || r.status)}</span>
+                </span>
+                <small>Mã ${esc(r.reference)} · gửi ${when(r.created_at)}${r.updated_at !== r.created_at ? ` · cập nhật ${when(r.updated_at)}` : ""}</small>
+                ${r.reason ? `<span class="mr-reason"><strong>Lý do từ chối:</strong> ${esc(r.reason)}</span>` : ""}
+                <span class="mr-more">Xem tiến trình và phản hồi kiểm duyệt <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span>
+              </a>
+            </li>
+          `).join("")}</ul>`;
+                }).catch((e) => {
+                    if (currentSeq !== seq) return;
+                    box.innerHTML = `<div class="form-alert" role="alert">Chưa tải được lịch sử báo cáo: ${esc(e && e.message ? e.message : e)}</div>`;
+                });
+            }
+
+            window.addEventListener("lcs:auth", renderReports);
+            renderReports();
+        })();
+    </script>
+    <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

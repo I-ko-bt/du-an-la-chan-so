@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Lá Chắn Số | Học tập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+</head>
+
+<body class="has-tabbar">
+  <div data-lcs-header-slot></div>
+  <main id="app" class="st-wrap" tabindex="-1">
+    <style>
+      .st-wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 28px 20px 40px;
+        font-family: "Be Vietnam Pro", system-ui, sans-serif;
+        color: var(--lcs-ink, #10233f)
+      }
+
+      .st-head {
+        padding: 22px 24px;
+        border-radius: 20px;
+        background: var(--lcs-blue-soft, #e3edfa);
+        border: 1px solid var(--lcs-line, #d6e0ec)
+      }
+
+      .st-head h1 {
+        margin: 0;
+        font-size: 32px;
+        line-height: 1.2
+      }
+
+      .st-head p {
+        margin: 8px 0 0;
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--lcs-muted, #51617a)
+      }
+
+      .st-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 20px
+      }
+
+      .st-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 24px;
+        border-radius: 20px;
+        background: #fff;
+        border: 2px solid var(--lcs-line, #d6e0ec);
+        text-decoration: none;
+        color: inherit;
+        min-height: 130px
+      }
+
+      .st-card:hover,
+      .st-card:focus-visible {
+        border-color: var(--lcs-blue, #00539c);
+        outline: none;
+        box-shadow: 0 6px 20px rgba(0, 60, 130, .12)
+      }
+
+      .st-ic {
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: var(--lcs-blue-soft, #e3edfa);
+        color: var(--lcs-blue, #00539c)
+      }
+
+      .st-ic svg {
+        width: 34px;
+        height: 34px
+      }
+
+      .st-card b {
+        display: block;
+        font-size: 24px;
+        line-height: 1.25
+      }
+
+      .st-card small {
+        display: block;
+        margin-top: 6px;
+        font-size: 17px;
+        line-height: 1.45;
+        color: var(--lcs-muted, #51617a)
+      }
+
+      .st-go {
+        flex: none;
+        margin-left: auto;
+        width: 28px;
+        height: 28px;
+        color: var(--lcs-blue, #00539c)
+      }
+
+      @media (max-width:850px) {
+        .st-wrap {
+          padding: 18px 16px 120px
+        }
+
+        .st-head h1 {
+          font-size: 30px
+        }
+
+        .st-list {
+          grid-template-columns: 1fr;
+          gap: 14px
+        }
+
+        .st-card {
+          padding: 20px 18px;
+          min-height: 120px
+        }
+
+        .st-card b {
+          font-size: 24px
+        }
+
+        .st-card small {
+          font-size: 18px
+        }
+      }
+    </style>
+    <section class="st-head">
+      <h1>Học tập</h1>
+      <p>Chọn một mục để bắt đầu.</p>
+    </section>
+    <div class="st-list">
+      <a class="st-card" href="learn.html"><span class="st-ic"><svg width="34" height="34" viewBox="0 0 24 24"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h14" />
+          </svg></span><span><b>Học 1 phút</b><small>Đọc các tình huống lừa đảo thường gặp, mỗi bài khoảng 1
+            phút.</small></span><svg class="st-go" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"
+          fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></a>
+      <a class="st-card" href="quiz.html"><span class="st-ic"><svg width="34" height="34" viewBox="0 0 24 24"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01" />
+          </svg></span><span><b>Quiz</b><small>Trả lời câu hỏi để tự kiểm tra, không giới hạn thời
+            gian.</small></span><svg class="st-go" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"
+          fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></a>
+      <a class="st-card" href="game.html"><span class="st-ic"><svg width="34" height="34" viewBox="0 0 24 24"
+            aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="12" rx="4" />
+            <path d="M7 10v4M5 12h4M15.5 11h.01M18 13h.01" />
+          </svg></span><span><b>Học viện Áo Xanh Số</b><small>Trò chơi 3D: đi qua 10 trạm, chọn cách xử lý tình huống
+            lừa đảo và xem hệ quả.</small></span><svg class="st-go" width="28" height="28" viewBox="0 0 24 24"
+          aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg></a>
+    </div>
+  </main>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

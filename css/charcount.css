@@ -1,0 +1,17 @@
+/* LCS-CHARCOUNT: Bộ đếm ký tự / chữ số cho các ô nhập có giới hạn */
+.lcs-cc {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #5b6b80;
+    font-weight: 500;
+}
+
+.lcs-cc.lcs-cc-low {
+    color: #b45309;
+}
+
+.lcs-cc.lcs-cc-full {
+    color: #b91c1c;
+}

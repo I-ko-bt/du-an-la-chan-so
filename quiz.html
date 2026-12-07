@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Lá Chắn Số | Luyện quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/accents.css">
+  <link rel="stylesheet" href="css/pages/quiz.css">
+  <!-- Dữ liệu nội dung nằm ở file riêng trong thư mục data -->
+  <script src="data/lessons.js"></script>
+  <script src="data/quiz.js"></script>
+  <style id="lcs-size-opt">
+    .size-row {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      max-width: 360px
+    }
+
+    .size-row .size-opt {
+      width: 100%;
+      min-width: 0 !important;
+      margin: 0;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 50px;
+      padding: 10px 12px
+    }
+
+    .size-row .size-opt svg,
+    .size-row .size-opt .icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px
+    }
+  </style>
+</head>
+
+<body class="has-tabbar">
+  <div data-lcs-header-slot></div>
+  <main id="app" tabindex="-1"></main>
+  <script>
+    /* Lá Chắn Số - F05 - Luyện quiz. Tách từ F04_F05_F07_Demo.html. */
+    const START = "F05";
+    const LESSONS = (window.LCS_DATA && window.LCS_DATA.lessons) || [];
+    /* Ngân hàng Quiz = 120 câu của Học 1 phút (data/lessons.js) + 120 câu bổ sung (data/quiz.js) */
+    const QUIZ = [...LESSONS.flatMap(l => (l.questions || []).map(q => ({ ...q, lessonId: q.lessonId || l.id }))), ...((window.LCS_DATA && window.LCS_DATA.quiz) || [])];
+    const LCS_RAND = n => crypto.getRandomValues(new Uint32Array(1))[0] % n;
+    const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = LCS_RAND(i + 1);[a[i], a[j]] = [a[j], a[i]] } return a };
+    const mixQ = q => { const o = shuffle(q.options.map((_, i) => i)); return { ...q, options: o.map(i => q.options[i]), correct: o.indexOf(q.correct) } };
+    'use strict';
+    const $ = s => document.querySelector(s), esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const paths = { shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>', book: '<path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v16h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3Z"/>', quiz: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10l1 1 3-3m-4 8 1 1 3-3m2-4h2m-2 6h2"/>', scan: '<path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M4 12h16"/>', phone: '<path d="M21 16v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2h3l2 5-2 2a14 14 0 0 0 6 6l2-2Z"/>', bank: '<path d="m3 8 9-5 9 5M4 9h16M6 9v9m6-9v9m6-9v9M3 21h18"/>', briefcase: '<rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/>', gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13m0-13C3 8 6 0 12 8c6-8 9 0 0 0"/>', package: '<path d="m3 7 9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>', chart: '<path d="M3 3v18h18M7 17v-5m5 5V9m5 8V5"/>', users: '<circle cx="9" cy="8" r="3"/><path d="M3 20v-3a6 6 0 0 1 12 0v3m3-15a3 3 0 0 1 0 6m4 9v-3a5 5 0 0 0-4-5"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>', cart: '<path d="M2 3h3l3 12h11l3-9H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/>', chev: '<path d="m9 18 6-6-6-6"/>', back: '<path d="M19 12H5m6-6-6 6 6 6"/>', arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>', clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', check: '<path d="m5 12 4 4L19 6"/>', x: '<path d="m6 6 12 12M18 6 6 18"/>', alert: '<path d="M10.3 4.6 2.5 18a2 2 0 0 0 1.8 3h15.4a2 2 0 0 0 1.8-3L13.7 4.6a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/>', speaker: '<path d="M3 9h4l5-4v14l-5-4H3zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>', trophy: '<path d="M8 3h8v7a4 4 0 0 1-8 0V3m0 1H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 3v6m-5 1h10"/>', flag: '<path d="M4 22V4c4-3 8 3 12 0l4-1v12l-4 1c-4 3-8-3-12 0"/>', paste: '<rect x="6" y="6" width="15" height="15" rx="2"/><path d="M3 16V3h13"/>', refresh: '<path d="M20 7v5h-5M4 17v-5h5m11 0a8 8 0 0 0-14-5m-2 5a8 8 0 0 0 14 5"/>' };
+    const ic = n => `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[n] || paths.info}</svg>`;
+    const button = (action, label, cls = 'secondary', attrs = '') => `<button type="button" class="${cls}" data-action="${action}" ${attrs}>${label}</button>`;
+    const notice = (text, tone = '') => `<div class="notice ${tone}">${ic(tone === 'warn' || tone === 'bad' ? 'alert' : tone === 'good' ? 'check' : 'info')}<span>${text}</span></div>`;
+    const progress = (n, t) => `<div class="progress" role="progressbar" aria-valuenow="${n}" aria-valuemin="0" aria-valuemax="${t}" aria-label="Tiến độ"><span style="width:${n / t * 100}%"></span></div>`;
+    const lessonById = id => LESSONS.find(x => x.id === id);
+    let current = START, screen = '', large = false; const app = $('#app');
+    const S = { lessonId: null, lessonAnswer: null, lessonSelected: null, completed: new Set(), quiz: null, quizSelected: null, message: '', msgError: '', result: null, sample: null, ai: false, consent: false, request: 0, reportText: '', reportConsent: false, reportError: '', provider: false, reportRoute: false };
+    const connected = location.protocol === 'http:' || location.protocol === 'https:';
+    function go(mod, next, focus = true) { S.request++; current = mod; screen = next; render(focus) }
+    function start(mod) { if (mod === 'F04') go(mod, 'library'); if (mod === 'F05') go(mod, S.quiz ? (S.quiz.done ? 'score' : 'question') : 'intro'); if (mod === 'F07') go(mod, 'input') }
+    function render(focus = false) { document.querySelectorAll('nav button').forEach(b => { const active = b.dataset.module === current; b.classList.toggle('active', active); active ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current') }); app.innerHTML = (current === 'F04' ? view04() : current === 'F05' ? view05() : view07()) + '<div class="footer">Lá Chắn Số · Tình huống thường gặp để học tập, không phải kết luận pháp lý.</div>'; if (focus) { app.focus({ preventScroll: true }); window.scrollTo(0, 0) } }
+    function choices(q, chosen, locked, action) { return q.options.map((o, i) => { const tone = locked ? (i === q.correct ? 'correct' : i === chosen ? 'wrong' : '') : ''; return `<button class="choice ${tone}" data-action="${action}" data-index="${i}" aria-pressed="${chosen === i}" ${locked ? 'disabled' : ''}><span class="letter">${String.fromCharCode(65 + i)}</span><span>${esc(o)}</span>${locked && i === q.correct ? ic('check') : locked && i === chosen ? ic('x') : ''}</button>` }).join('') }
+    function feedback(q, a) { return `<div class="feedback ${a === q.correct ? 'good' : 'bad'}" role="status"><h3>${ic(a === q.correct ? 'check' : 'info')}${a === q.correct ? 'Chính xác!' : 'Chưa chính xác'}</h3><p>${esc(q.explanation)}</p></div>` }
+    app.addEventListener('click', async e => { const b = e.target.closest('button[data-action]'); if (!b || b.disabled) return; const a = b.dataset.action; await ACT(a, b) });
+    app.addEventListener('input', e => { if (e.target.id === 'message') { S.message = e.target.value; S.sample = null; S.msgError = ''; S.consent = false; S.result = null; $('#msg-count').textContent = `${S.message.length}/2000`; $('#msg-error')?.remove(); e.target.setAttribute('aria-invalid', 'false'); const p = $('#redacted-preview'); if (p) p.textContent = redact(S.message); const c = $('#ai-consent'); if (c) c.checked = false } if (e.target.id === 'redacted-preview') { S.consent = false; const c = $('#ai-consent'); if (c) c.checked = false } if (e.target.id === 'report-text') { S.reportText = e.target.value; S.reportConsent = false; const c = $('#report-consent'); if (c) c.checked = false } });
+    app.addEventListener('change', e => { if (e.target.id === 'ai-toggle') { S.ai = e.target.checked; S.consent = false; render(); $('#ai-toggle')?.focus() } if (e.target.id === 'ai-consent') S.consent = e.target.checked; if (e.target.id === 'report-consent') S.reportConsent = e.target.checked });
+    function init() { if (!LESSONS.length || !QUIZ.length) { app.innerHTML = '<section class="card stack"><h1>Chưa nạp được dữ liệu bài học</h1><p>Không tải được câu hỏi. Vui lòng tải lại trang.</p></section>'; return } loadCompleted(); start(current); initPage(); if (connected) { fetch('/api/f07/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(x => { if (x) { S.provider = x.ai_available === true; S.reportRoute = x.report_route === true; if (current === 'F07' && screen === 'input' && !S.message) render() } }).catch(() => { }) } }
+    /* Tiến độ bài học lưu chung giữa F04 và F05 */
+    function loadCompleted() { try { JSON.parse(localStorage.getItem('lcs_completed') || '[]').forEach(id => { if (lessonById(id)) S.completed.add(id) }) } catch { } }
+    function saveCompleted() { try { localStorage.setItem('lcs_completed', JSON.stringify([...S.completed])) } catch { } }
+    const PAGE = { F00: 'index.html', F03: 'ask-family.html', F01: 'quick-check.html', F02: 'report.html', F04: 'learn.html', F05: 'quiz.html', F07: 'quick-check.html?loai=message', F08: 'check-result.html' };
+    const goPage = (mod, q = '') => location.assign(PAGE[mod] + q);
+    const QS = new URLSearchParams(location.search);
+    /* Mỗi lần làm: lấy ngẫu nhiên 10 hoặc 20 câu từ ngân hàng câu hỏi, xáo thứ tự câu và đáp án */
+    let QN = 20; try { const n = +localStorage.getItem('lcs_quiz_n'); if (n === 20 || n === 40) QN = n } catch { }
+    function quizOrder(id, n) { const pool = shuffle(QUIZ); const first = id ? pool.find(q => q.lessonId === id) : null; const rest = pool.filter(q => q !== first); return (first ? [first, ...rest] : rest).slice(0, Math.min(n, pool.length)).map(mixQ) }
+    function beginQuiz(id = null) { S.quiz = { questions: quizOrder(id, QN), answers: [], i: 0, done: false, origin: id }; S.quizSelected = null; go('F05', 'question') }
+    function scoreQuiz(q) { return q.questions.reduce((n, x, i) => n + (q.answers[i] === x.correct ? 1 : 0), 0) }
+    function view05() { const z = S.quiz; if (screen === 'intro' || !z) { return `<div class="hero"><div class="copy"><p class="eyebrow">Thử tài nhận diện</p><h1>Bạn có nhận ra lừa đảo?</h1><p>Câu hỏi tình huống giúp bạn thực hành quyết định an toàn. Mỗi lần làm là một bộ câu mới.</p></div><div class="art">${ic('quiz')}</div></div><div class="layout"><section class="card stack"><h2>Bài kiểm tra kỹ năng số</h2><div class="row"><span class="pill">Không giới hạn giờ</span><span class="pill">100 điểm</span></div><div class="stack" role="group" aria-label="Chọn số câu"><p class="small" style="margin:0"><strong>Chọn số câu</strong> · lấy ngẫu nhiên từ ${QUIZ.length} câu hỏi, thứ tự câu và đáp án xáo lại mỗi lần</p><div class="row size-row">${[20, 40].map(n => button('quiz-size', (n === QN ? ic('check') + ' ' : '') + n + ' câu', 'secondary size-opt', `data-n="${n}" aria-pressed="${n === QN}"`)).join('')}</div></div><p>Chọn một đáp án cho mỗi câu. Sau khi xác nhận, bạn sẽ biết lý do đúng hoặc sai.</p>${button('quiz-start', 'Bắt đầu bài kiểm tra ' + ic('arrow'), 'primary full')}${button('quiz-library', ic('book') + ' Xem bài học trước', 'secondary full')}</section><aside class="card"><h2>Không áp lực điểm số</h2><p class="sub">Bạn có thể xem lại những câu sai, ôn bài học phù hợp và làm lại.</p></aside></div>` } if (screen === 'question') { const q = z.questions[z.i], locked = z.answers.length > z.i, chosen = locked ? z.answers[z.i] : S.quizSelected; return `<div class="layout"><section class="card stack"><div class="between"><p class="eyebrow">Bài kiểm tra</p><span class="pill">Câu ${z.i + 1}/${z.questions.length}</span></div>${progress(z.answers.length, z.questions.length)}<p class="small">${z.answers.length} câu đã trả lời</p>${z.origin && z.i === 0 ? notice('Câu đầu tiên liên quan bài học bạn vừa xem.') : ''}<h1 class="question">${esc(q.text)}</h1><div class="stack">${choices(q, chosen, locked, 'quiz-select')}</div>${locked ? feedback(q, chosen) : button('quiz-confirm', 'Xác nhận đáp án', 'primary full', chosen === null ? 'disabled' : '')}${locked ? button('quiz-next', z.i === z.questions.length - 1 ? 'Xem kết quả ' + ic('arrow') : 'Câu tiếp theo ' + ic('arrow'), 'primary full') : ''}${button('quiz-exit', 'Về phần giới thiệu', 'quiet full')}</section><aside class="card"><h2>Mẹo nhỏ</h2><p class="sub">Đọc kỹ tình huống và ưu tiên xác minh qua nguồn độc lập trước khi giao dịch.</p></aside></div>` } if (screen === 'score' || screen === 'review') { const correct = scoreQuiz(z), pct = Math.round(correct / z.questions.length * 100); return `<div class="layout"><section class="card stack"><p class="eyebrow">Kết quả bài kiểm tra</p><div class="score">${ic('trophy')}<div class="value">${pct}<span style="font-size:.38em">/100</span></div><h2>${correct}/${z.questions.length} câu đúng</h2><p>${correct === z.questions.length ? 'Bạn đã trả lời đúng tất cả tình huống.' : 'Hãy xem lại các tình huống còn nhầm lẫn.'}</p></div>${progress(correct, z.questions.length)}${button('quiz-review', screen === 'review' ? 'Ẩn phần xem lại' : 'Xem lại đáp án và giải thích', 'secondary full')}${screen === 'review' ? `<div class="stack">${z.questions.map((q, i) => `<section class="signal"><div>${ic(z.answers[i] === q.correct ? 'check' : 'info')}</div><div><h3>Câu ${i + 1} · ${z.answers[i] === q.correct ? 'Đúng' : 'Sai'}</h3><p>${esc(q.text)}</p><p><strong>Bạn chọn:</strong> ${esc(q.options[z.answers[i]])}</p><p><strong>Đáp án đúng:</strong> ${esc(q.options[q.correct])}</p><p>${esc(q.explanation)}</p>${button('review-lesson', 'Ôn bài liên quan', 'quiet', `data-id="${q.lessonId}"`)}</div></section>`).join('')}</div>` : ''}${button('quiz-restart', ic('refresh') + ' Làm bộ câu mới', 'primary full')}${button('quiz-library', 'Về thư viện bài học', 'quiet full')}</section><aside class="card"><h2>Tiếp tục học</h2><p class="sub">Điểm số chỉ phản ánh câu hỏi trong bài, không chứng minh bạn miễn nhiễm với mọi hình thức lừa đảo.</p></aside></div>` } return '' }
+    function act05(a, b) { const z = S.quiz; switch (a) { case 'quiz-start': case 'quiz-restart': beginQuiz(); break; case 'quiz-size': QN = +b.dataset.n === 40 ? 40 : 20; try { localStorage.setItem('lcs_quiz_n', String(QN)) } catch { } render(); app.querySelector(`[data-action="quiz-size"][data-n="${QN}"]`)?.focus(); break; case 'quiz-library': goPage('F04'); break; case 'quiz-select': if (z && z.answers.length === z.i) { S.quizSelected = +b.dataset.index; render(); app.querySelector(`[data-action="quiz-select"][data-index="${S.quizSelected}"]`)?.focus() } break; case 'quiz-confirm': if (z && z.answers.length === z.i && S.quizSelected !== null) { z.answers.push(S.quizSelected); render(); app.querySelector('.feedback')?.scrollIntoView({ block: 'nearest' }) } break; case 'quiz-next': if (z && z.answers.length === z.i + 1) { if (z.i === z.questions.length - 1) { z.done = true; go('F05', 'score') } else { z.i++; S.quizSelected = null; go('F05', 'question') } } break; case 'quiz-exit': go('F05', 'intro'); break; case 'quiz-review': go('F05', screen === 'review' ? 'score' : 'review'); break; case 'review-lesson': goPage('F04', '?lesson=' + encodeURIComponent(b.dataset.id)); break } }
+    function ACT(a, b) { return act05(a, b) }
+    function initPage() { const id = QS.get('lesson'); if (id && lessonById(id)) beginQuiz(id) }
+    init();
+  </script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

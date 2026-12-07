@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#00539c" />
+  <link rel="icon" type="image/png" href="assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="description" content="Đăng nhập hoặc tạo tài khoản Lá Chắn Số." />
+  <title>Lá Chắn Số | Tài khoản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="js/lcs-font.js"></script>
+  <script src="js/lcs-auth.js"></script>
+  <script src="js/lcs-remember.js"></script>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/home-cards.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/mobile-nav.css">
+  <link rel="stylesheet" href="css/font-size.css">
+  <link rel="stylesheet" href="css/elder.css">
+  <link rel="stylesheet" href="css/charcount.css">
+  <link rel="stylesheet" href="css/pages/account.css">
+  <style id="lcs-mr-link">
+    .mr-item {
+      padding: 0 !important;
+      overflow: hidden
+    }
+
+    .mr-link {
+      display: block;
+      padding: 12px 14px;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 12px
+    }
+
+    .mr-link:hover {
+      background: #f4f8fd
+    }
+
+    .mr-link:focus-visible {
+      outline: 3px solid #fad550;
+      outline-offset: -3px
+    }
+
+    .mr-link .mr-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .mr-link .mr-reason {
+      display: block
+    }
+
+    .mr-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #00539c
+    }
+  </style>
+</head>
+
+<body class="has-tabbar">
+  <svg aria-hidden="true" focusable="false" class="icon-defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+      <path d="m9 12 2 2 4-4" />
+    </symbol>
+    <symbol id="icon-flag" viewBox="0 0 24 24">
+      <path d="M4 22V4m0 1c4-3 8 3 12 0 2-1 3-1 4-1v12c-4-2-8 2-12-1-1-.5-3-1-4 0" />
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="m5 12 14 0m-6-6 6 6-6 6" />
+    </symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24">
+      <path d="m19 12-14 0m6-6-6 6 6 6" />
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 5 5L20 7" />
+    </symbol>
+    <symbol id="icon-check-circle" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 3 3 5-6" />
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v6M12 7v.2" />
+    </symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24">
+      <path d="M10.4 4.4 2.2 18.7a2 2 0 0 0 1.8 3h16a2 2 0 0 0 1.8-3L13.6 4.4a1.9 1.9 0 0 0-3.2 0Z" />
+      <path d="M12 9v5m0 3v.2" />
+    </symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24">
+      <path
+        d="M21 16v3a2 2 0 0 1-2 2C9.6 21 3 14.4 3 5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 1.7l.5 2.6a2 2 0 0 1-.6 1.8L8 11a15 15 0 0 0 5 5l1.9-1.9a2 2 0 0 1 1.8-.6l2.6.5A2 2 0 0 1 21 16Z" />
+    </symbol>
+    <symbol id="icon-link" viewBox="0 0 24 24">
+      <path d="M10 13a5 5 0 0 0 7 .3l2-2a5 5 0 0 0-7-7l-1.1 1.1M14 11a5 5 0 0 0-7-.3l-2 2a5 5 0 0 0 7 7L13 18" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="2" />
+      <path d="M2 10h20m-15 5h4" />
+    </symbol>
+    <symbol id="icon-message" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.5 0-2.9-.4-4.1-1L3 20l1.8-5.1a7.5 7.5 0 1 1 15.2-3.4Z" />
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="m21 11.5-9.6 9.6a6 6 0 0 1-8.5-8.5l9.6-9.6a4 4 0 0 1 5.7 5.7L8.6 18.3a2 2 0 0 1-2.8-2.8l8.5-8.5" />
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24">
+      <path d="m3 11 9-8 9 8v10H3V11Zm6 10v-7h6v7" />
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.4-4.8L3 9m0-6v6h6M4 13a8 8 0 0 0 14.4 4.8L21 15m0 6v-6h-6" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5l14 14M19 5 5 19" />
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" />
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20 5a5 5 0 0 0-7 0l-1 1-1-1a5 5 0 0 0-7 7l8 8 8-8a5 5 0 0 0 0-7Z" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 22h14" />
+    </symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14c2.2.7 3.5 2.8 3.5 6" />
+    </symbol>
+    <symbol id="icon-wifi-off" viewBox="0 0 24 24">
+      <path
+        d="m3 3 18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 5.2-2.8M19 13a10 10 0 0 0-2.4-1.7M2 9a15 15 0 0 1 4.2-2.7M22 9a15 15 0 0 0-11-3.9M12 20h.01" />
+    </symbol>
+  </svg>
+  <div class="site-shell">
+    <div data-lcs-header-slot></div>
+    <main class="acct-wrap" id="main">
+      <div class="acct-card"><span class="acct-eyebrow">Tài khoản</span>
+        <div id="acct-root" aria-live="polite"></div>
+      </div>
+      <div class="notice-local"><svg class="ic" aria-hidden="true">
+          <use href="#icon-info"></use>
+        </svg><span id="store-note"><strong>Lưu trên máy này.</strong> Tài khoản chỉ lưu trong trình duyệt này, mật khẩu
+          được mã hóa trước khi lưu và không gửi đi đâu. Không dùng mật khẩu thật bạn đang dùng ở nơi khác.</span></div>
+    </main>
+  </div>
+  <script>
+    /* Lá Chắn Số · Quên mật khẩu, liên kết email / số điện thoại, đổi mật khẩu (chỉ khi chạy máy chủ server.js).
+      Bản demo không gửi email/SMS thật: mã 6 số hiện ở cửa sổ máy chủ ("hộp thư mô phỏng"),
+      hoặc hiện ngay trên trang nếu máy chủ đặt OTP_DEMO_SHOW=true. */
+    window.LCSAcct = (function () {
+      var I = function (n) { return '<svg class="ic" aria-hidden="true"><use href="#icon-' + n + '"></use></svg>' };
+      var E = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) };
+      async function api(method, route, data) {
+        var r; try { r = await fetch("/api/lcs/" + route, { method: method, credentials: "same-origin", cache: "no-store", headers: data ? { "Content-Type": "application/json" } : {}, body: data ? JSON.stringify(data) : undefined }) }
+        catch (e) { throw new Error("Không kết nối được máy chủ Lá Chắn Số.") }
+        var j = null; try { j = await r.json() } catch (e) { }
+        if (!r.ok) { var x = new Error((j && j.message) || "Máy chủ không xử lý được yêu cầu."); x.fields = j && j.fields; x.status = r.status; throw x }
+        return j || {};
+      }
+      var server = function () { return window.LCS && LCS.mode() === "server" };
+      function demoBox(code, to) { return code ? '<div class="otp-demo" role="status"><span>' + I("message") + ' Mã xác minh · gửi tới ' + E(to) + '</span><strong>' + E(code) + '</strong></div>' : '' }
+      function sentNote(to, shown, real) { var email = /@/.test(to || ""); return '<div class="form-ok" role="status">' + I("check-circle") + ' Đã gửi mã 6 số tới <strong>' + E(to) + '</strong>. Mã hết hạn sau 10 phút.' + (real ? ' <span class="otp-where">' + (email ? 'Mở hộp thư email để xem mã. Không thấy thì xem cả mục <strong>Thư rác (Spam)</strong> hoặc <strong>Quảng cáo</strong>.' : 'Mở mục tin nhắn SMS trên điện thoại để xem mã.') + '</span>' : shown ? '' : ' <span class="otp-where">Hiện chưa gửi được mã qua ' + (email ? 'email' : 'SMS') + '. Vui lòng thử lại sau hoặc liên hệ cán bộ Đoàn.</span>') + '</div>' }
+      var codeField = function (id, invalid) { return '<div class="field"><label for="' + id + '">Mã xác minh 6 số</label><input class="input otp-input" id="' + id + '" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••"' + (invalid ? ' aria-invalid="true"' : '') + '/></div>' };
+      var pwField = function (id, label, ac, hint) { return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" type="password" autocomplete="' + ac + '" maxlength="72"/>' + (hint ? '<span class="hint">' + hint + '</span>' : '') + '</div>' };
+
+      /* ---------- Quên mật khẩu ---------- */
+      var F = { step: 1, id: "", to: "", code: "", msg: "", err: "", busy: false, noLink: false, real: false, other: null };
+      function forgot() { return '<h1>Quên mật khẩu</h1><p class="lead">Nhận mã 6 số qua email hoặc số điện thoại bạn đã liên kết với tài khoản, rồi đặt mật khẩu mới.</p><div id="forgot-box"></div>' }
+      function drawForgot(focus) {
+        var box = document.getElementById("forgot-box"); if (!box) return;
+        if (!server()) { box.innerHTML = '<div class="form-alert" role="alert">Chức năng lấy lại mật khẩu tạm thời chưa dùng được. Vui lòng thử lại sau.</div><div class="acct-actions"><button type="button" class="btn btn-secondary" data-back>' + I("left") + ' Quay lại đăng nhập</button></div>'; bindF(); return }
+        var h = '<ol class="mini-steps" aria-label="Các bước"><li class="' + (F.step === 1 ? "on" : "done") + '">Nhận mã</li><li class="' + (F.step === 2 ? "on" : "") + '">Đặt mật khẩu mới</li></ol>';
+        if (F.step === 1) {
+          h += '<form class="acct-form" id="f-forgot" novalidate><div class="field"><label for="fg-id">Tên đăng nhập, email hoặc số điện thoại</label><input class="input" id="fg-id" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="254" value="' + E(F.id) + '"' + (F.err ? ' aria-invalid="true"' : '') + '/><span class="hint">Ví dụ: colan01, ten@gmail.com hoặc 0912345678.</span></div>' +
+            (F.noLink ? '<div class="form-alert" role="alert">Chưa gửi được mã: tên đăng nhập chưa đúng, hoặc tài khoản chưa liên kết email/số điện thoại. Hãy kiểm tra lại, thử nhập email hoặc số điện thoại đã liên kết, hoặc nhờ cán bộ Đoàn hỗ trợ. Sau khi đăng nhập được, vào mục <strong>Bảo mật tài khoản</strong> để liên kết.</div>' : '') +
+            (F.err ? '<div class="form-alert" role="alert">' + E(F.err) + '</div>' : '') +
+            '<button class="btn btn-primary" type="submit" ' + (F.busy ? "disabled" : "") + '>' + (F.busy ? "Đang gửi…" : I("message") + " Gửi mã xác minh") + '</button></form>';
+        } else {
+          h += sentNote(F.to, F.code, F.real) + demoBox(F.code, F.to) + '<form class="acct-form" id="f-reset" novalidate>' + codeField("fg-code", /mã/i.test(F.err)) + pwField("fg-pw", "Mật khẩu mới", "new-password", "8–72 ký tự, có cả chữ và số.") + pwField("fg-pw2", "Nhập lại mật khẩu mới", "new-password") +
+            (F.err ? '<div class="form-alert" role="alert">' + E(F.err) + '</div>' : '') +
+            '<button class="btn btn-primary" type="submit" ' + (F.busy ? "disabled" : "") + '>' + (F.busy ? "Đang lưu…" : I("lock") + " Đặt mật khẩu mới") + '</button>' +
+            '<div class="row-links"><button type="button" class="link-btn" id="fg-resend">Gửi lại mã</button>' + (F.other ? '<button type="button" class="link-btn" id="fg-switch">Gửi qua ' + (F.other.channel === "email" ? "email " : "SMS tới ") + E(F.other.to) + '</button>' : '') + '<button type="button" class="link-btn" id="fg-other">Dùng thông tin khác</button></div></form>';
+        }
+        h += '<div class="acct-actions"><button type="button" class="btn btn-secondary" data-back>' + I("left") + ' Quay lại đăng nhập</button></div>';
+        box.innerHTML = h; bindF(); if (focus) { var t = box.querySelector(focus); if (t) t.focus() }
+      }
+      async function sendCode(channel) {
+        F.busy = true; F.err = ""; F.noLink = false; drawForgot();
+        try {
+          var j = await api("POST", "recover/start", { identifier: F.id, channel: channel || F.channel || undefined }); F.busy = false;
+          if (!j.to) { F.noLink = !!j.no_link; F.err = j.no_link ? "" : "Không tìm thấy tài khoản đã liên kết với thông tin này. Kiểm tra lại, hoặc thử tên đăng nhập."; drawForgot("#fg-id"); return }
+          F.step = 2; F.to = j.to; F.channel = j.channel; F.real = !!j.real; F.other = j.other || null; F.code = j.demo_code || ""; drawForgot("#fg-code")
+        }
+        catch (x) { F.busy = false; F.err = x.message; drawForgot(F.step === 1 ? "#fg-id" : "#fg-code") }
+      }
+      function bindF() {
+        var box = document.getElementById("forgot-box");
+        box.querySelectorAll("[data-back]").forEach(function (b) { b.onclick = function () { F.step = 1; F.err = ""; F.code = ""; api.back && api.back("") } });
+        var f1 = document.getElementById("f-forgot"); if (f1) f1.onsubmit = function (e) { e.preventDefault(); if (F.busy) return; F.id = document.getElementById("fg-id").value.trim(); if (!F.id) { F.err = "Nhập tên đăng nhập, email hoặc số điện thoại."; drawForgot("#fg-id"); return } sendCode() };
+        var rs = document.getElementById("fg-resend"); if (rs) rs.onclick = function () { if (!F.busy) sendCode() };
+        var sw = document.getElementById("fg-switch"); if (sw) sw.onclick = function () { if (!F.busy && F.other) sendCode(F.other.channel) };
+        var ot = document.getElementById("fg-other"); if (ot) ot.onclick = function () { F.step = 1; F.err = ""; F.code = ""; F.channel = null; F.other = null; drawForgot("#fg-id") };
+        var f2 = document.getElementById("f-reset"); if (f2) f2.onsubmit = async function (e) {
+          e.preventDefault(); if (F.busy) return;
+          var c = document.getElementById("fg-code").value, p = document.getElementById("fg-pw").value, p2 = document.getElementById("fg-pw2").value;
+          if (!/^\d{6}$/.test(c.trim())) { F.err = "Nhập đủ mã 6 số."; drawForgot("#fg-code"); return }
+          if (p !== p2) { F.err = "Mật khẩu nhập lại chưa khớp."; drawForgot("#fg-pw2"); return }
+          F.busy = true; F.err = ""; drawForgot();
+          try {
+            var j = await api("POST", "recover/reset", { identifier: F.id, code: c, password: p, confirm: p2 });
+            F = { step: 1, id: "", to: "", code: "", msg: "", err: "", busy: false, noLink: false, real: false, other: null };
+            try { await LCS.login(j.username, p) } catch (x) { api.back && api.back(j.username, "Đã đặt mật khẩu mới. Hãy đăng nhập.") }
+          } catch (x) { F.busy = false; var fl = x.fields || {}; F.err = fl.password || fl.confirm || x.message; drawForgot(fl.password ? "#fg-pw" : fl.confirm ? "#fg-pw2" : "#fg-code") }
+        };
+      }
+
+      /* ---------- Bảo mật tài khoản: liên kết email/SĐT, đổi mật khẩu ---------- */
+      var S = { links: null, err: "", ui: { email: {}, phone: {} }, pw: { open: false, err: "", ok: false, busy: false } };
+      var NAME = { email: "Email", phone: "Số điện thoại" };
+      function show(kind, v) { if (!v) return ""; if (kind === "phone" && v.indexOf("+84") === 0) v = "0" + v.slice(3); return v }
+      function row(kind) {
+        var v = S.links && S.links[kind], u = S.ui[kind], id = "sec-" + kind, h = '<div class="sec-row"><div class="sec-top">' + I(kind === "email" ? "message" : "phone") + '<div class="sec-copy"><strong>' + NAME[kind] + '</strong><small>' + (v ? '<span class="sec-ok">' + I("check-circle") + ' Đã xác minh</span> ' + E(show(kind, v)) : 'Chưa liên kết') + '</small></div>';
+        if (!u.mode) h += '<div class="sec-btns">' + (v ? '<button type="button" class="btn btn-secondary btn-sm" data-act="change" data-k="' + kind + '">Đổi</button><button type="button" class="btn btn-secondary btn-sm" data-act="remove" data-k="' + kind + '">Gỡ</button>' : '<button type="button" class="btn btn-primary btn-sm" data-act="change" data-k="' + kind + '">' + I("link") + ' Liên kết</button>') + '</div>';
+        h += '</div>';
+        if (u.mode === "enter") h += '<form class="sec-form" data-f="enter" data-k="' + kind + '" novalidate><div class="field"><label for="' + id + '-v">' + (kind === "email" ? "Địa chỉ email" : "Số điện thoại di động") + '</label><input class="input" id="' + id + '-v" ' + (kind === "email" ? 'type="email" autocomplete="email" placeholder="ten@gmail.com"' : 'type="tel" inputmode="numeric" pattern="[0-9]*" autocomplete="tel" placeholder="0912345678" maxlength="10" data-digits="phone" data-cc-min="10"') + (kind === "email" ? ' maxlength="254"' : '') + ' value="' + E(u.value || "") + '"/></div>';
+        if (u.mode === "code") h += '<form class="sec-form" data-f="code" data-k="' + kind + '" novalidate>' + sentNote(u.to, u.code, u.real) + demoBox(u.code, u.to) + codeField(id + "-c");
+        if (u.mode === "remove") h += '<form class="sec-form" data-f="remove" data-k="' + kind + '" novalidate><p class="hint" style="margin:0 0 8px">Sau khi gỡ, bạn không lấy lại được mật khẩu qua ' + (kind === "email" ? "email" : "số điện thoại") + ' này nữa.</p>' + pwField(id + "-p", "Nhập mật khẩu hiện tại để xác nhận", "current-password");
+        if (u.mode) h += (u.err ? '<div class="form-alert" role="alert">' + E(u.err) + '</div>' : '') + '<div class="sec-btns"><button class="btn ' + (u.mode === "remove" ? "btn-danger" : "btn-primary") + ' btn-sm" type="submit" ' + (u.busy ? "disabled" : "") + '>' + (u.busy ? "Đang xử lý…" : u.mode === "enter" ? "Gửi mã xác minh" : u.mode === "code" ? "Xác nhận" : "Gỡ liên kết") + '</button>' + (u.mode === "code" ? '<button type="button" class="btn btn-secondary btn-sm" data-act="resend" data-k="' + kind + '">Gửi lại mã</button>' : '') + '<button type="button" class="btn btn-secondary btn-sm" data-act="cancel" data-k="' + kind + '">Hủy</button></div></form>';
+        return h + (u.ok ? '<div class="form-ok" role="status">' + E(u.ok) + '</div>' : '') + '</div>';
+      }
+      function drawSec(focus) {
+        var box = document.getElementById("acct-sec"); if (!box) return;
+        var h = '<h2 id="sec-h">' + I("lock") + ' Bảo mật tài khoản</h2>';
+        if (!server()) { box.innerHTML = h + '<p class="hint">Liên kết email/số điện thoại và đổi mật khẩu tạm thời chưa dùng được. Vui lòng thử lại sau.</p>'; return }
+        h += '<p class="sec-lead">Liên kết email hoặc số điện thoại để tự lấy lại mật khẩu khi quên. Chỉ dùng cho việc này, không hiện cho người khác.</p>';
+        if (S.err) h += '<div class="form-alert" role="alert">' + E(S.err) + '</div>';
+        else if (!S.links) h += '<p class="hint">Đang tải…</p>';
+        else {
+          h += (!S.links.email && !S.links.phone ? '<div class="sec-warn">' + I("alert") + ' Chưa có email hay số điện thoại nào. Nếu quên mật khẩu, bạn sẽ phải nhờ cán bộ Đoàn hỗ trợ.</div>' : '') + row("email") + row("phone");
+          var P = S.pw;
+          h += '<div class="sec-row"><div class="sec-top">' + I("lock") + '<div class="sec-copy"><strong>Mật khẩu</strong><small>Đổi mật khẩu sẽ đăng xuất các thiết bị khác.</small></div>' + (P.open ? '' : '<div class="sec-btns"><button type="button" class="btn btn-secondary btn-sm" id="pw-open">Đổi mật khẩu</button></div>') + '</div>' +
+            (P.open ? '<form class="sec-form" id="f-pw" novalidate>' + pwField("pw-cur", "Mật khẩu hiện tại", "current-password") + pwField("pw-new", "Mật khẩu mới", "new-password", "8–72 ký tự, có cả chữ và số.") + pwField("pw-new2", "Nhập lại mật khẩu mới", "new-password") + (P.err ? '<div class="form-alert" role="alert">' + E(P.err) + '</div>' : '') +
+              '<div class="sec-btns"><button class="btn btn-primary btn-sm" type="submit" ' + (P.busy ? "disabled" : "") + '>' + (P.busy ? "Đang lưu…" : "Lưu mật khẩu mới") + '</button><button type="button" class="btn btn-secondary btn-sm" id="pw-cancel">Hủy</button></div></form>' : '') +
+            (P.ok ? '<div class="form-ok" role="status">Đã đổi mật khẩu.</div>' : '') + '</div>';
+        }
+        box.innerHTML = h; bindSec(); if (focus) { var t = box.querySelector(focus); if (t) t.focus() }
+      }
+      async function linkStart(kind) {
+        var u = S.ui[kind]; u.busy = true; u.err = ""; drawSec();
+        try { var j = await api("POST", "link/start", { kind: kind, value: u.value }); u.busy = false; u.mode = "code"; u.to = j.to; u.real = !!j.real; u.code = j.demo_code || ""; drawSec("#sec-" + kind + "-c") }
+        catch (x) { u.busy = false; u.err = x.message; if (x.status === 401) { S.err = x.message } drawSec(u.mode === "code" ? "#sec-" + kind + "-c" : "#sec-" + kind + "-v") }
+      }
+      function bindSec() {
+        var box = document.getElementById("acct-sec");
+        box.querySelectorAll("[data-act]").forEach(function (b) {
+          b.onclick = function () {
+            var k = b.dataset.k, u = S.ui[k];
+            if (b.dataset.act === "change") { S.ui[k] = { mode: "enter", value: "" }; drawSec("#sec-" + k + "-v") }
+            else if (b.dataset.act === "remove") { S.ui[k] = { mode: "remove" }; drawSec("#sec-" + k + "-p") }
+            else if (b.dataset.act === "resend") { if (!u.busy) linkStart(k) }
+            else { S.ui[k] = {}; drawSec() }
+          }
+        });
+        box.querySelectorAll("form[data-f]").forEach(function (f) {
+          f.onsubmit = async function (e) {
+            e.preventDefault(); var k = f.dataset.k, u = S.ui[k]; if (u.busy) return;
+            if (f.dataset.f === "enter") { u.value = document.getElementById("sec-" + k + "-v").value.trim(); if (!u.value) { u.err = "Nhập " + (k === "email" ? "email" : "số điện thoại") + "."; drawSec("#sec-" + k + "-v"); return } linkStart(k); return }
+            var cv = (document.getElementById("sec-" + k + "-c") || {}).value || "", pv = (document.getElementById("sec-" + k + "-p") || {}).value || "";
+            u.busy = true; u.err = ""; drawSec();
+            try {
+              var j = f.dataset.f === "code" ? await api("POST", "link/verify", { kind: k, code: cv }) : await api("POST", "link/remove", { kind: k, password: pv });
+              S.links = j.links; S.ui[k] = { ok: f.dataset.f === "code" ? "Đã liên kết " + NAME[k].toLowerCase() + ". Từ giờ bạn có thể dùng nó để lấy lại mật khẩu." : "Đã gỡ liên kết " + NAME[k].toLowerCase() + "." }; drawSec()
+            }
+            catch (x) { u.busy = false; u.err = x.message; drawSec() }
+          }
+        });
+        var po = document.getElementById("pw-open"); if (po) po.onclick = function () { S.pw = { open: true }; drawSec("#pw-cur") };
+        var pc = document.getElementById("pw-cancel"); if (pc) pc.onclick = function () { S.pw = { open: false }; drawSec() };
+        var fp = document.getElementById("f-pw"); if (fp) fp.onsubmit = async function (e) {
+          e.preventDefault(); var P = S.pw; if (P.busy) return; P.busy = true; P.err = "";
+          var cur = document.getElementById("pw-cur").value, n = document.getElementById("pw-new").value, n2 = document.getElementById("pw-new2").value; drawSec();
+          try { await api("POST", "password/change", { current: cur, password: n, confirm: n2 }); S.pw = { open: false, ok: true }; drawSec() }
+          catch (x) { var fl = x.fields || {}; P.busy = false; P.err = fl.current || fl.password || fl.confirm || x.message; drawSec(fl.current ? "#pw-cur" : fl.password ? "#pw-new" : "#pw-new2") }
+        };
+      }
+      function sec() {
+        if (!document.getElementById("acct-sec")) return;
+        drawSec(); if (!server()) return;
+        api("GET", "account/links").then(function (j) { S.links = j.links; S.err = ""; drawSec() }).catch(function (x) { S.err = "Chưa tải được thông tin bảo mật: " + x.message; drawSec() });
+      }
+      api.back = null;
+      return { forgot: forgot, drawForgot: drawForgot, sec: sec, reset: function () { S = { links: null, err: "", ui: { email: {}, phone: {} }, pw: { open: false, err: "", ok: false, busy: false } } }, onBack: function (fn) { api.back = fn } };
+    })();
+  </script>
+  <script>
+    var ICON = function (n) { return '<svg class="ic" aria-hidden="true"><use href="#icon-' + n + '"></use></svg>' };
+    var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] }) };
+    (function () {
+      var root = document.getElementById("acct-root");
+      var FILE = { "F00": "index.html", "F01": "quick-check.html", "F02": "report.html", "F03": "ask-family.html", "F04": "learn.html", "F05": "quiz.html", "F06": "volunteer-dashboard.html", "F07": "quick-check.html?loai=message", "F08": "check-result.html", "F09": "trusted-contacts.html", "F12": "moderation.html", "F13": "account.html", "MY_REPORTS": "my-reports.html" };
+      var NEXT = { F00: 1, F01: 1, F02: 1, F03: 1, F04: 1, F05: 1, F06: 1, F07: 1, F08: 1, F09: 1, F12: 1, MY_REPORTS: 1 };
+      var NAMES = { F00: "Trang chủ", F02: "Báo cáo", F03: "Hỏi người thân", F06: "Đội tình nguyện", F09: "Người thân tin cậy", F12: "Trung tâm kiểm duyệt", MY_REPORTS: "Báo cáo của tôi" };
+      var rawNext = (new URLSearchParams(location.search).get("next") || "").trim();
+      var next = rawNext.toLowerCase() === "my-reports" ? "MY_REPORTS" : rawNext.toUpperCase();
+      if (!NEXT[next]) next = "";
+      var tab = new URLSearchParams(location.search).get("tab") === "register" ? "register" : "login", busy = false, err = "", info = "", fields = {}, keep = {};
+      var regOtp = null;
+
+      function isValidEmail(v) {
+        return v.length <= 254 && /^[a-z0-9._%+-]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(v);
+      }
+      function isValidPhone(v) {
+        if (!/^[+0-9\s().-]+$/.test(v)) return false;
+        var n = v.replace(/[\s().-]/g, "");
+        return /^0[35789]\d{8}$/.test(n) || /^\+84[35789]\d{8}$/.test(n);
+      }
+      function go(code) { location.href = FILE[code] }
+      function field(id, label, type, ac, hint, extra) { var e = fields[id]; return '<div class="field"><label for="' + id + '">' + label + '</label><input class="input" id="' + id + '" name="' + id + '" type="' + type + '" autocomplete="' + ac + '" value="' + (type === "password" ? "" : esc(keep[id] || "")) + '"' + (e ? ' aria-invalid="true" aria-describedby="' + id + '-e"' : '') + (extra || "") + '/>' + (e ? '<span class="err" id="' + id + '-e">' + esc(e) + '</span>' : hint ? '<span class="hint">' + hint + '</span>' : '') + '</div>' }
+      function guest() {
+        var L = tab === "login";
+        return '<h1>' + (L ? "Đăng nhập" : "Tạo tài khoản người dân") + '</h1><p class="lead">' + (next ? 'Đăng nhập để tiếp tục đến <strong>' + esc(NAMES[next] || next) + '</strong>.' : L ? "Đăng nhập để dùng danh sách người thân của bạn. Cán bộ Đoàn đăng nhập để vào trang kiểm duyệt." : "Miễn phí, chỉ cần tên hiển thị và mật khẩu. Không cần căn cước. Bạn có thể nhập thêm email hoặc số điện thoại để xác minh và tự lấy lại mật khẩu khi quên.") + '</p>' +
+          '<div class="tabs" role="tablist" aria-label="Chọn cách"><button type="button" role="tab" id="tab-login" aria-selected="' + L + '" data-tab="login">Đăng nhập</button><button type="button" role="tab" id="tab-register" aria-selected="' + !L + '" data-tab="register">Tạo tài khoản</button></div>' +
+          (L
+            ? '<form class="acct-form" id="f-login" novalidate>' + field("username", "Tên đăng nhập, email hoặc số điện thoại", "text", "username", "Ví dụ: colan01, ten@gmail.com hoặc 0912345678.", ' autocapitalize="none" spellcheck="false" maxlength="254"') + field("password", "Mật khẩu", "password", "current-password", "", ' maxlength="72"') +
+            '<div class="pw-row"><label class="show-pw"><input type="checkbox" id="showpw"/> Hiện mật khẩu</label><button type="button" class="link-btn" id="forgot-open">Quên mật khẩu?</button></div>' + (info ? '<div class="form-ok" role="status">' + esc(info) + '</div>' : '') + (err ? '<div class="form-alert" role="alert">' + esc(err) + '</div>' : '') +
+            '<button class="btn btn-primary" type="submit" ' + (busy ? "disabled" : "") + '>' + (busy ? "Đang kiểm tra…" : ICON("lock") + " Đăng nhập") + '</button></form>'
+            : regOtp
+              ? '<form class="acct-form" id="f-register-otp" novalidate>' +
+              '<div class="form-ok" role="status">Đã gửi mã xác minh 6 số tới các kênh bạn đã nhập. Mã hết hạn sau 10 phút.</div>' +
+              regOtp.sent.map(function (item) {
+                var isEm = item.kind === "email";
+                var id = isEm ? "reg-email-code" : "reg-phone-code";
+                var lbl = isEm ? ("Mã xác minh Email (" + esc(item.to) + ")") : ("Mã xác minh Số điện thoại (" + esc(item.to) + ")");
+                var demo = item.demo_code ? '<div class="otp-demo" role="status"><span>Mã xác minh · ' + esc(item.to) + '</span><strong>' + esc(item.demo_code) + '</strong></div>' : '';
+                return demo + '<div class="field"><label for="' + id + '">' + lbl + '</label><input class="input otp-input" id="' + id + '" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="••••••"/></div>';
+              }).join("") +
+              (err ? '<div class="form-alert" role="alert">' + esc(err) + '</div>' : '') +
+              '<button class="btn btn-primary" type="submit" ' + (busy ? "disabled" : "") + '>' + (busy ? "Đang xác nhận…" : ICON("check-circle") + " Xác nhận mã và tạo tài khoản") + '</button>' +
+              '<div class="row-links"><button type="button" class="link-btn" id="reg-otp-back">Sửa lại thông tin</button></div></form>'
+              : '<form class="acct-form" id="f-register" novalidate>' +
+              field("name", "Tên hiển thị", "text", "nickname", "Tên người thân và cán bộ nhìn thấy, ví dụ: Cô Lan.", ' maxlength="50"') +
+              field("username", "Tên đăng nhập", "text", "username", "4–24 ký tự, chỉ gồm chữ không dấu, số và gạch dưới (_), có ít nhất 1 chữ cái.", ' autocapitalize="none" spellcheck="false" maxlength="24"') +
+              field("email", "Email (không bắt buộc)", "email", "email", "Nếu nhập sẽ kiểm tra và gửi mã xác minh. Ví dụ: ten@gmail.com.", ' maxlength="254"') +
+              field("phone", "Số điện thoại (không bắt buộc)", "tel", "tel", "Nếu nhập sẽ kiểm tra và gửi mã xác minh. Ví dụ: 0912345678.", ' inputmode="numeric" maxlength="15"') +
+              field("password", "Mật khẩu", "password", "new-password", "Tối thiểu 8 ký tự, có cả chữ và số. Không dùng lại mật khẩu ngân hàng.", ' maxlength="72"') +
+              field("confirm", "Nhập lại mật khẩu", "password", "new-password", "", ' maxlength="72"') +
+              '<label class="show-pw"><input type="checkbox" id="showpw"/> Hiện mật khẩu</label>' + (err ? '<div class="form-alert" role="alert">' + esc(err) + '</div>' : '') +
+              '<button class="btn btn-primary" type="submit" ' + (busy ? "disabled" : "") + '>' + (busy ? "Đang xử lý…" : ICON("check-circle") + " Tạo tài khoản") + '</button><p class="hint" style="margin:0;font-size:13px;color:#5d667c">Tài khoản tạo ở đây là tài khoản người dân. Tài khoản cán bộ kiểm duyệt và đội tình nguyện do Đoàn cấp.</p></form>');
+      }
+      function profile(a) {
+        return '<h1>Xin chào, ' + esc(a.name) + '</h1><div class="profile"><span class="av" aria-hidden="true">' + esc(a.name.trim().charAt(0).toUpperCase()) + '</span><div><strong>' + esc(a.name) + '</strong><span class="role-pill' + (a.staff ? " staff" : "") + '">' + esc(a.roleLabel) + '</span> <small style="color:#5d667c">@' + esc(a.username) + '</small></div></div>' +
+          (next ? '<div class="form-ok" role="status">Bạn đã đăng nhập. <a href="' + FILE[next] + '" style="color:#0c6639">Tiếp tục đến ' + esc(NAMES[next] || next) + ' →</a></div>' : '') +
+          '<section class="acct-sec" id="acct-sec" aria-labelledby="sec-h"></section>' +
+          '<div class="acct-actions"><button type="button" class="btn btn-secondary" id="logout">' + ICON("close") + ' Đăng xuất</button></div>';
+      }
+      function note() { var n = document.getElementById("store-note"); if (n) n.innerHTML = LCS.mode() === "server" ? "<strong>Đang dùng máy chủ Lá Chắn Số.</strong> Tài khoản và người thân được lưu và mã hóa trên máy chủ; mật khẩu không lưu nguyên văn. Không dùng mật khẩu thật bạn đang dùng ở nơi khác." : "<strong>Chưa kết nối máy chủ.</strong> Tài khoản tạm lưu trong trình duyệt này (mật khẩu đã mã hóa). Không dùng mật khẩu thật bạn đang dùng ở nơi khác." }
+      function when(v) { var d = new Date(v); return isNaN(+d) ? "" : d.toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) }
+      function render(focus) { note(); var a = LCS.session(); if (a && tab === "forgot") tab = "login"; root.innerHTML = a ? profile(a) : tab === "forgot" ? LCSAcct.forgot() : guest(); bind(); if (a) { LCSAcct.sec() } else if (tab === "forgot") LCSAcct.drawForgot(); if (focus) { var t = root.querySelector(focus); if (t) t.focus() } }
+      function bind() {
+        var fo = document.getElementById("forgot-open"); if (fo) fo.onclick = function () { tab = "forgot"; regOtp = null; err = ""; info = ""; fields = {}; render("#fg-id") };
+        root.querySelectorAll("[data-tab]").forEach(function (b) { b.onclick = function () { tab = b.dataset.tab; regOtp = null; err = ""; info = ""; fields = {}; render("#tab-" + tab) } });
+        var sp = document.getElementById("showpw"); if (sp) sp.onchange = function () { root.querySelectorAll('input[type="password"],input[data-pw]').forEach(function (i) { i.type = sp.checked ? "text" : "password"; i.setAttribute("data-pw", "1") }) };
+        root.querySelectorAll("[data-fill]").forEach(function (b) { b.onclick = function () { document.getElementById("username").value = b.dataset.fill; var p = document.getElementById("password"); p.value = LCS.DEMO_PW; p.focus() } });
+        var lo = document.getElementById("logout"); if (lo) lo.onclick = function () {
+          if (window.LCSRemember) LCSRemember.clearStoredCreds();
+          LCSAcct.reset();
+          LCS.logout();
+          regOtp = null;
+          tab = "login";
+          render("h1");
+        };
+        var fl = document.getElementById("f-login"); if (fl) fl.onsubmit = function (e) {
+          e.preventDefault(); if (busy) return; var u = fl.username.value, p = fl.password.value; keep = { username: u }; fields = {};
+          if (!u.trim()) fields.username = "Nhập tên đăng nhập, email hoặc số điện thoại."; if (!p) fields.password = "Nhập mật khẩu."; if (fields.username || fields.password) { err = ""; render(fields.username ? "#username" : "#password"); return }
+          busy = true; err = ""; render();
+          LCS.login(u, p).then(async function () {
+            if (window.LCSRemember && LCSRemember.isEnabled()) {
+              await LCSRemember.saveCredentials(u, p);
+            }
+            busy = false;
+            if (next) go(next);
+            else render("h1");
+          }).catch(function (x) {
+            busy = false;
+            err = x.message;
+            render("#password");
+          });
+        };
+        var fr = document.getElementById("f-register");
+        if (fr) fr.onsubmit = function (e) {
+          e.preventDefault(); if (busy) return;
+          var em = document.getElementById("email").value.trim();
+          var ph = document.getElementById("phone").value.trim();
+          var o = {
+            name: document.getElementById("name").value,
+            username: fr.username.value,
+            email: em,
+            phone: ph,
+            password: fr.password.value,
+            confirm: fr.confirm.value
+          };
+          keep = { name: o.name, username: o.username, email: em, phone: ph };
+          fields = {};
+          if (em && !isValidEmail(em)) fields.email = "Email chưa đúng dạng, ví dụ ten@gmail.com.";
+          if (ph && !isValidPhone(ph)) fields.phone = "Số điện thoại di động Việt Nam gồm 10 số, ví dụ 0912345678.";
+          if (Object.keys(fields).length) {
+            err = "";
+            var firstBad = ["name", "username", "email", "phone", "password", "confirm"].filter(function (k) { return fields[k]; })[0];
+            render(firstBad ? "#" + firstBad : "button[type=submit]");
+            return;
+          }
+          busy = true; err = ""; render();
+          LCS.register(o).then(function (res) {
+            busy = false;
+            if (res && res.need_otp) {
+              regOtp = { sent: res.sent || [], draft: o };
+              render("#reg-email-code, #reg-phone-code");
+              return;
+            }
+            regOtp = null;
+            if (next) go(next); else render("h1");
+          }).catch(function (x) {
+            busy = false;
+            fields = x.fields || {};
+            err = x.fields ? "" : x.message;
+            var f = ["name", "username", "email", "phone", "password", "confirm"].filter(function (k) { return fields[k]; })[0];
+            render(f ? "#" + f : "button[type=submit]");
+          });
+        };
+
+        var fro = document.getElementById("f-register-otp");
+        if (fro && regOtp) {
+          fro.onsubmit = function (e) {
+            e.preventDefault(); if (busy) return;
+            var emIn = document.getElementById("reg-email-code");
+            var phIn = document.getElementById("reg-phone-code");
+            var emCode = emIn ? emIn.value.trim() : "";
+            var phCode = phIn ? phIn.value.trim() : "";
+            if (emIn && !/^\d{6}$/.test(emCode)) { err = "Nhập đủ mã xác minh 6 số gửi tới email."; render("#reg-email-code"); return; }
+            if (phIn && !/^\d{6}$/.test(phCode)) { err = "Nhập đủ mã xác minh 6 số gửi tới số điện thoại."; render("#reg-phone-code"); return; }
+            busy = true; err = ""; render();
+            LCS.register({
+              name: regOtp.draft.name,
+              username: regOtp.draft.username,
+              email: regOtp.draft.email,
+              phone: regOtp.draft.phone,
+              password: regOtp.draft.password,
+              confirm: regOtp.draft.confirm,
+              step: "verify",
+              email_code: emCode,
+              phone_code: phCode
+            }).then(function () {
+              busy = false; regOtp = null;
+              if (next) go(next); else render("h1");
+            }).catch(function (x) {
+              busy = false;
+              err = x.message || "Mã xác minh không đúng.";
+              render("#reg-email-code, #reg-phone-code");
+            });
+          };
+          var rob = document.getElementById("reg-otp-back");
+          if (rob) rob.onclick = function () { regOtp = null; err = ""; fields = {}; render("#name"); };
+        }
+      }
+      LCSAcct.onBack(function (u, msg) { tab = "login"; regOtp = null; err = ""; fields = {}; info = msg || ""; if (u) keep = { username: u }; render(u ? "#password" : "#username") });
+      window.addEventListener("lcs:auth", function () { if (!busy) render() });
+      render();
+    })();
+  </script>
+  <script src="js/lcs-charcount.js" defer></script>
+  <script src="js/lcs-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,796 @@
+/* Lá Chắn Số · Trang chủ bản điện thoại (≤ 850px). Bản desktop giữ nguyên trong index.html.
+   Màu lấy từ css/theme.css */
+#lcs-mobile-home {
+  display: none;
+}
+
+body>.icon-defs {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none;
+}
+
+@media (max-width:850px) {
+  html body {
+    margin: 0;
+    background: var(--lcs-bg);
+  }
+
+  /* Giữ thanh điều hướng xanh giống các trang khác, chỉ ẩn phần nội dung bản máy tính */
+  body>.site-shell> :not(.lcs-hdr) {
+    display: none !important;
+  }
+
+  #lcs-mobile-home .m-head {
+    display: none !important;
+  }
+
+  #lcs-mobile-home {
+    display: block !important;
+  }
+}
+
+#lcs-mobile-home {
+  --m-blue: var(--lcs-blue);
+  --m-light: var(--lcs-blue-soft);
+  --m-danger: var(--lcs-red);
+  --m-warn: var(--lcs-amber);
+  --m-safe: var(--lcs-green);
+  --m-ink: var(--lcs-ink);
+  --m-bg: var(--lcs-bg);
+  --m-muted: var(--lcs-muted);
+  --m-line: var(--lcs-line);
+  position: relative;
+  width: 100%;
+  background: var(--m-bg);
+  color: var(--m-ink);
+  font-family: 'Be Vietnam Pro', system-ui, 'Segoe UI', Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+#lcs-mobile-home *,
+#lcs-mobile-home *::before,
+#lcs-mobile-home *::after {
+  box-sizing: border-box;
+}
+
+#lcs-mobile-home [hidden] {
+  display: none !important;
+}
+
+#lcs-mobile-home a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#lcs-mobile-home h1,
+#lcs-mobile-home h2,
+#lcs-mobile-home p {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+#lcs-mobile-home a:focus-visible,
+#lcs-mobile-home button:focus-visible,
+#lcs-mobile-home summary:focus-visible {
+  outline: 3px solid var(--lcs-focus);
+  outline-offset: 3px;
+}
+
+#lcs-mobile-home .m-icon {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+#lcs-mobile-home .m-head {
+  background: #fff;
+  border-bottom: 1px solid var(--m-line);
+  padding: 12px 16px 8px;
+  padding-top: calc(12px + env(safe-area-inset-top, 0px));
+}
+
+#lcs-mobile-home .m-headrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#lcs-mobile-home .m-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+#lcs-mobile-home .m-mark {
+  width: 48px;
+  flex: 0 0 48px;
+  display: flex;
+  align-items: center;
+}
+
+#lcs-mobile-home .m-mark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#lcs-mobile-home .m-brand strong {
+  display: block;
+  color: var(--lcs-ink);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+
+#lcs-mobile-home .m-brand small {
+  display: block;
+  font-size: 11px;
+  color: var(--m-muted);
+}
+
+#lcs-mobile-home .m-account {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 54px;
+  max-width: 88px;
+  padding: 3px;
+  color: var(--lcs-blue);
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+#lcs-mobile-home .m-account .lcs-acct-t {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#lcs-mobile-home .m-headtools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 5px;
+}
+
+#lcs-mobile-home .m-headtools>span:first-child {
+  font-size: 12px;
+  color: var(--m-muted);
+}
+
+#lcs-mobile-home .lcs-fs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+#lcs-mobile-home .lcs-fs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--m-line);
+  border-radius: 10px;
+  color: var(--lcs-blue);
+  background: #fff;
+  font: 700 15px 'Be Vietnam Pro', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#lcs-mobile-home .lcs-fs button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+#lcs-mobile-home .lcs-fs output {
+  min-width: 38px;
+  text-align: center;
+  color: var(--lcs-text-2);
+  font-size: 12px;
+}
+
+#lcs-mobile-home .m-content {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 16px calc(108px + env(safe-area-inset-bottom, 0px));
+  max-width: none;
+}
+
+#lcs-mobile-home .m-hero {
+  background: var(--m-blue);
+  color: #fff;
+  border-radius: 20px;
+  padding: 19px 17px 17px;
+  position: relative;
+  overflow: hidden;
+}
+
+#lcs-mobile-home .m-hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+#lcs-mobile-home .m-hero-kicker .m-icon {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px;
+}
+
+#lcs-mobile-home .m-hero h1 {
+  color: #fff;
+  font-size: 26px;
+  line-height: 1.21;
+  font-weight: 800;
+}
+
+#lcs-mobile-home .m-hero p {
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+#lcs-mobile-home .m-hero-action {
+  margin-top: 15px;
+  background: #fff;
+  color: var(--lcs-blue);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 11px 12px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+#lcs-mobile-home .m-hero-action .m-icon:last-child {
+  margin-left: auto;
+  width: 20px;
+  height: 20px;
+  flex-basis: 20px;
+}
+
+#lcs-mobile-home .m-section {
+  margin-top: 20px;
+}
+
+#lcs-mobile-home .m-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+#lcs-mobile-home .m-section-title h2 {
+  color: var(--m-ink);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.3;
+}
+
+#lcs-mobile-home .m-section-title a {
+  color: var(--lcs-blue);
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+#lcs-mobile-home .m-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 126px), 1fr));
+  gap: 10px;
+}
+
+#lcs-mobile-home .m-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  min-height: 116px;
+  padding: 12px;
+  border: 1px solid var(--m-line);
+  border-radius: 15px;
+  background: #fff;
+  position: relative;
+}
+
+#lcs-mobile-home .m-tile:active,
+#lcs-mobile-home .m-row:active {
+  background: var(--m-light);
+}
+
+#lcs-mobile-home .m-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  margin-bottom: 2px;
+}
+
+#lcs-mobile-home .m-tile-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+  background: var(--m-light);
+  color: var(--lcs-blue);
+  flex-shrink: 0;
+}
+
+#lcs-mobile-home .m-tile-icon .m-icon {
+  width: 22px;
+  height: 22px;
+}
+
+#lcs-mobile-home .m-tile-top>.m-icon {
+  width: 16px;
+  height: 16px;
+  flex-basis: 16px;
+  color: var(--lcs-subtle);
+}
+
+#lcs-mobile-home .m-tile strong {
+  color: var(--m-ink);
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+#lcs-mobile-home .m-tile small {
+  color: var(--m-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+#lcs-mobile-home .m-report .m-tile-icon {
+  background: var(--lcs-red-soft);
+  color: var(--m-danger);
+}
+
+#lcs-mobile-home .m-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--lcs-amber-line);
+  background: var(--lcs-amber-soft);
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 17px;
+}
+
+#lcs-mobile-home .m-safety>.m-icon {
+  color: var(--lcs-warn-text);
+  width: 22px;
+  height: 22px;
+  flex-basis: 22px;
+}
+
+#lcs-mobile-home .m-safety strong {
+  color: var(--lcs-warn-deep);
+  font-size: 15px;
+}
+
+#lcs-mobile-home .m-safety ul {
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+  color: var(--lcs-warn-deep);
+  font-size: 13px;
+}
+
+#lcs-mobile-home .m-safety li+li {
+  margin-top: 3px;
+}
+
+#lcs-mobile-home .m-safety li::before {
+  content: '• ';
+  font-weight: 800;
+}
+
+#lcs-mobile-home .m-learn .m-tile {
+  min-height: 108px;
+}
+
+#lcs-mobile-home .m-progress {
+  color: var(--lcs-green-dark);
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 8px;
+}
+
+#lcs-mobile-home .m-panel {
+  background: #fff;
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#lcs-mobile-home .m-row {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 60px;
+  padding: 11px 12px;
+}
+
+#lcs-mobile-home .m-row+.m-row {
+  border-top: 1px solid var(--m-line);
+}
+
+#lcs-mobile-home .m-row>.m-icon:first-child {
+  color: var(--lcs-blue);
+}
+
+#lcs-mobile-home .m-row>.m-icon:last-child {
+  color: var(--lcs-subtle);
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+}
+
+#lcs-mobile-home .m-row-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+#lcs-mobile-home .m-row-copy strong {
+  display: block;
+  color: var(--m-ink);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+#lcs-mobile-home .m-row-copy small {
+  display: block;
+  color: var(--m-muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+#lcs-mobile-home .m-staff {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+}
+
+#lcs-mobile-home .m-staff summary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 14px 12px;
+  min-height: 54px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  list-style: none;
+}
+
+#lcs-mobile-home .m-staff summary::-webkit-details-marker {
+  display: none;
+}
+
+#lcs-mobile-home .m-staff summary .m-icon:first-child {
+  color: var(--lcs-blue);
+}
+
+#lcs-mobile-home .m-staff summary .m-icon:last-child {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  color: var(--lcs-subtle);
+}
+
+#lcs-mobile-home .m-staff[open] summary .m-icon:last-child {
+  transform: rotate(90deg);
+}
+
+#lcs-mobile-home .m-staff .m-row {
+  border-top: 1px solid var(--m-line);
+}
+
+#lcs-mobile-home .m-note {
+  color: var(--m-muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--m-light);
+  border-radius: 12px;
+}
+
+#lcs-mobile-home .m-note strong {
+  color: var(--lcs-blue-dark);
+}
+
+#lcs-mobile-home .m-footer {
+  text-align: center;
+  font-size: 11px;
+  color: var(--m-muted);
+  margin-top: 12px;
+}
+
+#lcs-mobile-home .m-nav {
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: #fff;
+  border-top: 1px solid var(--m-line);
+  box-shadow: 0 -4px 16px var(--lcs-ink)0A;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 5px 4px calc(7px + env(safe-area-inset-bottom, 0px));
+  gap: 1px;
+}
+
+#lcs-mobile-home .m-nav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  min-width: 0;
+  min-height: 59px;
+  padding: 4px 0;
+  border-radius: 10px;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: normal;
+}
+
+#lcs-mobile-home .m-nav .m-nav-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  max-width: 100%;
+  height: 29px;
+  border-radius: 9px;
+}
+
+#lcs-mobile-home .m-nav a[aria-current=page] {
+  color: var(--lcs-blue);
+  font-weight: 800;
+}
+
+#lcs-mobile-home .m-nav a[aria-current=page] .m-nav-icon {
+  background: var(--m-light);
+}
+
+@media (max-width:350px) {
+  #lcs-mobile-home .m-content {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #lcs-mobile-home .m-head {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  #lcs-mobile-home .m-nav a {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  #lcs-mobile-home * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Lần 7: điều chỉnh theo nhận diện Đoàn (thay vì bảng màu #2563EB trong bản đánh giá) ---- */
+#lcs-mobile-home .m-mark {
+  width: 52px;
+  flex-basis: 52px
+}
+
+#lcs-mobile-home .m-mark img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px
+}
+
+#lcs-mobile-home .m-brand strong {
+  font-family: "Bai Jamjuree", "Be Vietnam Pro", sans-serif;
+  color: var(--lcs-blue-dark);
+  font-size: 17px
+}
+
+#lcs-mobile-home .m-hero {
+  background: linear-gradient(140deg, var(--lcs-blue) 0%, var(--lcs-blue-dark) 60%, var(--lcs-blue-deep) 100%)
+}
+
+#lcs-mobile-home .m-hero h1 {
+  font-family: "Bai Jamjuree", "Be Vietnam Pro", sans-serif
+}
+
+#lcs-mobile-home .m-hero h1 em {
+  font-style: normal;
+  color: var(--lcs-yellow)
+}
+
+#lcs-mobile-home .m-hero p {
+  color: var(--lcs-blue-mist)
+}
+
+#lcs-mobile-home .m-hero-action {
+  background: var(--lcs-yellow);
+  color: var(--lcs-blue-deep)
+}
+
+#lcs-mobile-home .m-hero-action:active {
+  background: var(--lcs-yellow-hover)
+}
+
+#lcs-mobile-home .m-chips {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  margin: 12px -17px 0;
+  padding: 0 17px 2px;
+  scrollbar-width: none
+}
+
+#lcs-mobile-home .m-chips::-webkit-scrollbar {
+  display: none
+}
+
+#lcs-mobile-home .m-chips a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ffffff1a;
+  border: 1px solid #ffffff40;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 650;
+  white-space: nowrap
+}
+
+#lcs-mobile-home .m-sos {
+  margin-top: 14px;
+  border: 1.5px solid var(--lcs-red-line);
+  border-left: 5px solid var(--lcs-red);
+  border-radius: 14px;
+  background: var(--lcs-white);
+  scroll-margin-top: 12px
+}
+
+#lcs-mobile-home .m-sos summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--lcs-red-dark);
+  font-weight: 800;
+  font-size: 15px
+}
+
+#lcs-mobile-home .m-sos summary::-webkit-details-marker {
+  display: none
+}
+
+#lcs-mobile-home .m-sos summary .m-icon:first-child {
+  color: var(--lcs-red)
+}
+
+#lcs-mobile-home .m-sos summary .m-icon:last-child {
+  margin-left: auto;
+  width: 18px;
+  height: 18px;
+  flex-basis: 18px;
+  color: var(--lcs-subtle);
+  transition: transform .15s
+}
+
+#lcs-mobile-home .m-sos[open] summary .m-icon:last-child {
+  transform: rotate(90deg)
+}
+
+#lcs-mobile-home .m-sos ol {
+  margin: 0;
+  padding: 0 14px 4px 34px;
+  color: var(--lcs-text-2);
+  font-size: 14px;
+  line-height: 1.55
+}
+
+#lcs-mobile-home .m-sos li+li {
+  margin-top: 7px
+}
+
+#lcs-mobile-home .m-sos-act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px
+}
+
+#lcs-mobile-home .m-sos-act a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 14px;
+  border: 1.5px solid var(--lcs-red-line);
+  color: var(--lcs-red-dark)
+}
+
+#lcs-mobile-home .m-sos-act a.call {
+  background: var(--lcs-red);
+  border-color: var(--lcs-red);
+  color: #fff
+}
+
+#lcs-mobile-home .m-sos-act .m-icon {
+  width: 19px;
+  height: 19px;
+  flex-basis: 19px
+}
+
+#lcs-mobile-home .m-content {
+  padding-bottom: 28px
+}
+
+#lcs-mobile-home .lcs-fs {
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none
+}

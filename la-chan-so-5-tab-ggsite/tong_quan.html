@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>Tổng quan — Dự án Lá Chắn Số</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --primary: #2563eb;
+      --teal: #0d9488;
+      --violet: #7c3aed;
+      --amber: #d97706;
+      --text: #0f172a;
+      --secondary-text: #475569;
+      --muted: #64748b;
+      --surface: #fff;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(15, 41, 74, 0.06);
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: transparent;
+      min-height: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h2,
+    h3 {
+      line-height: 1.28;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+      letter-spacing: -0.018em;
+    }
+
+    h3 {
+      font-size: 1.12rem;
+    }
+
+    p {
+      color: var(--secondary-text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 4px 32px;
+      flex: 1;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0b1f3a 0%, var(--navy) 55%, #1d4ed8 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: clamp(22px, 3.5vw, 32px);
+      box-shadow: 0 10px 28px rgba(11, 31, 58, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(147, 197, 253, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #dbeafe;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 {
+      font-size: clamp(21px, 3vw, 29px);
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      max-width: 860px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      color: var(--soft);
+    }
+
+    .pill strong {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    /* Section & Grid */
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-heading {
+      margin-bottom: 16px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .section-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Thẻ tóm tắt từng hạng mục (tĩnh, không có liên kết) */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 11px;
+      border-radius: 8px;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .scope-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-lead {
+      font-size: 0.93rem;
+      color: var(--secondary-text);
+      line-height: 1.6;
+    }
+
+    .highlights {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.89rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+    }
+
+    .highlights strong {
+      color: var(--navy);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    /* Phân màu theo từng phần */
+    .summary-card.nv1 {
+      border-top-color: var(--primary);
+    }
+
+    .summary-card.nv1 .part-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    .summary-card.nv1 .highlights li::marker {
+      color: var(--primary);
+    }
+
+    .summary-card.nv2 {
+      border-top-color: var(--teal);
+    }
+
+    .summary-card.nv2 .part-badge {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .summary-card.nv2 .highlights li::marker {
+      color: var(--teal);
+    }
+
+    .summary-card.nv3 {
+      border-top-color: var(--violet);
+    }
+
+    .summary-card.nv3 .part-badge {
+      background: #f5f3ff;
+      color: #6d28d9;
+    }
+
+    .summary-card.nv3 .highlights li::marker {
+      color: var(--violet);
+    }
+
+    .summary-card.nv4 {
+      border-top-color: var(--amber);
+    }
+
+    .summary-card.nv4 .part-badge {
+      background: #fffbeb;
+      color: #b45309;
+    }
+
+    .summary-card.nv4 .highlights li::marker {
+      color: var(--amber);
+    }
+
+    @media print {
+      .summary-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container" id="main">
+    <div data-page="index" data-title="Tổng quan đồ án">
+      <!-- Banner giới thiệu chung -->
+      <section class="hero">
+        <h2>Tổng quan Đồ án Cuối kỳ · Học phần Nhập môn ngành</h2>
+        <p class="hero-sub">
+          Toàn bộ kết quả thực hiện 4 nhiệm vụ trọng tâm của nhóm: hệ thống hóa kiến thức nền tảng ngành
+          CNTT &amp; GenAI, hoạch định lộ trình phát triển 4 năm cho từng thành viên, xây dựng nguyên mẫu nền tảng phòng
+          tránh lừa đảo trực tuyến "Lá Chắn Số" và tổ chức vận hành nhóm.
+        </p>
+        <div class="meta-pills">
+          <div class="pill"><strong>GVHD:</strong> <span id="meta-gvhd"></span></div>
+          <div class="pill"><strong>Lớp:</strong> <span id="meta-lop"></span></div>
+        </div>
+      </section>
+
+      <!-- Tóm tắt 4 phần còn lại -->
+      <section class="section" aria-label="Tóm tắt nội dung 4 hạng mục">
+
+        <div class="summary-grid">
+          <!-- NV1 -->
+          <article class="summary-card nv1">
+            <div class="card-head">
+              <span class="part-badge">Nhiệm vụ 01 · Kiến thức</span>
+            </div>
+            <h3>Tổng hợp kiến thức Nhập môn ngành</h3>
+            <p class="card-lead">
+              Hệ thống hóa bức tranh ngành Công nghệ Thông tin tại Đại học Lạc Hồng cùng phương pháp học tập và ứng
+              dụng trí tuệ nhân tạo có trách nhiệm.
+            </p>
+            <ul class="highlights">
+              <li><strong>Nền tảng &amp; Chuẩn ABET (Ch. 1–4):</strong> Môi trường đào tạo LHU, 5 chuẩn đầu ra PLO, bản
+                đồ nghề nghiệp, quy trình Scrum và tư duy lập trình chuyên nghiệp.</li>
+              <li><strong>GenAI &amp; Học thuật (Ch. 5–8):</strong> Kỹ thuật viết prompt, tóm tắt tài liệu, dịch thuật,
+                hỗ trợ lập trình, kiểm chứng chống ảo giác AI và bảo mật dữ liệu.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Chuẩn ABET &amp; PLO</span>
+              <span class="chip">Scrum &amp; Nghề nghiệp</span>
+              <span class="chip">Prompt &amp; Kiểm chứng AI</span>
+            </div>
+          </article>
+
+          <!-- NV2 -->
+          <article class="summary-card nv2">
+            <div class="card-head">
+              <span class="part-badge">Nhiệm vụ 02 · Định hướng</span>
+            </div>
+            <h3>Lộ trình học tập &amp; phát triển 4 năm</h3>
+            <p class="card-lead">
+              Kế hoạch cá nhân hóa từ Năm 1 đến Năm 4 cho từng thành viên theo chuyên môn, ngoại ngữ, chứng chỉ và dự án
+              thực tế.
+            </p>
+            <ul class="highlights">
+              <li><strong>Định vị chuyên sâu:</strong> Phân hóa rõ hướng phát triển theo Full-Stack/Hệ thống, AI
+                Application Developer, Backend phân tán &amp; tích hợp AI/IoT.</li>
+              <li><strong>Cột mốc kiểm chứng:</strong> Mục tiêu GPA, chứng chỉ quốc tế (IELTS 6.0–7.0, HSK 3, AWS SAA,
+                PCAP, NVIDIA NCA-GENL), CLB SmartThings và giải thưởng Hackathon/ICPC/Euréka.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Kỹ năng theo năm</span>
+              <span class="chip">IELTS / AWS / PCAP / NVIDIA</span>
+              <span class="chip">CLB &amp; Hackathon</span>
+            </div>
+          </article>
+
+          <!-- NV3 -->
+          <article class="summary-card nv3">
+            <div class="card-head">
+              <span class="part-badge">Nhiệm vụ 03 · Sản phẩm</span>
+            </div>
+            <h3>Ứng dụng GenAI — Nền tảng "Lá Chắn Số"</h3>
+            <p class="card-lead">
+              Giải pháp công nghệ hỗ trợ người dùng nhận diện rủi ro lừa đảo trực tuyến, kết nối người thân xác minh
+              và nâng cao kỹ năng phòng tránh.
+            </p>
+            <ul class="highlights">
+              <li><strong>Kiểm tra &amp; Ứng phó:</strong> Đối chiếu SĐT, URL, số tài khoản, tin nhắn (có lọc dữ liệu
+                nhạy cảm), hỏi người thân tin cậy và hướng dẫn xử lý khẩn cấp 4 bước.</li>
+              <li><strong>Học tập &amp; Cộng đồng:</strong> Bài học 1 phút, quiz, minigame tình huống; hệ thống tiếp
+                nhận, kiểm duyệt báo cáo và thống kê phục vụ tuyên truyền.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Kiểm tra rủi ro</span>
+              <span class="chip">Hỏi người thân tin cậy</span>
+              <span class="chip">Quiz &amp; Minigame</span>
+              <span class="chip">Kiểm duyệt báo cáo</span>
+            </div>
+          </article>
+
+          <!-- NV4 -->
+          <article class="summary-card nv4">
+            <div class="card-head">
+              <span class="part-badge">Nhiệm vụ 04 · Vận hành</span>
+            </div>
+            <h3>Phân công &amp; Quản lý nhóm</h3>
+            <p class="card-lead">
+              Cơ cấu nhân sự rõ vai trò kết hợp bộ công cụ cộng tác đồng bộ nhằm đảm bảo tiến độ và chất lượng nghiệm
+              thu toàn đồ án.
+            </p>
+            <ul class="highlights">
+              <li><strong>Cơ cấu nhân sự:</strong> Phân bổ cụ thể từ Nhóm trưởng/BA/Backend (Lưu Quốc Bảo), UI/UX &amp;
+                Frontend (Vũ Bình Minh, Lê Trung Tín), Biên tập (Nguyễn Thiên An) đến Lead Dev/QA (Phạm Duy Mạnh).</li>
+              <li><strong>Hệ sinh thái công cụ:</strong> Quản lý WBS &amp; tài liệu trên Notion, mã nguồn GitHub (81
+                tệp), minh chứng trên Google Drive, họp review trên Discord và trao đổi nhanh qua Zalo.</li>
+            </ul>
+            <div class="chips">
+              <span class="chip">Notion &amp; WBS</span>
+              <span class="chip">GitHub &amp; Drive</span>
+              <span class="chip">Discord &amp; Zalo</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    'use strict';
+    const CONFIG = {
+      gvhd: 'Văn Đình Vỹ Phương',
+      lop: '26CT113'
+    };
+    const gvhdEl = document.getElementById('meta-gvhd');
+    const lopEl = document.getElementById('meta-lop');
+    if (gvhdEl) gvhdEl.textContent = CONFIG.gvhd;
+    if (lopEl) lopEl.textContent = CONFIG.lop;
+  </script>
+</body>
+
+</html>

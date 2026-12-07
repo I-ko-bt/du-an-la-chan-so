@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>NV2 · Lộ trình 4 năm</title>
+  <style>
+    :root {
+      --navy: #0f294a;
+      --primary: #2563eb;
+      --teal: #0d9488;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --violet-border: #ddd6fe;
+      --text: #0f172a;
+      --secondary-text: #475569;
+      --muted: #64748b;
+      --surface: #fff;
+      --bg: #f4f7fb;
+      --soft: #f8fafc;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px #0f294a0b;
+      --space: 1rem;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    a {
+      color: #1d4ed8;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 3px solid #60a5fa;
+      outline-offset: 3px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      color: var(--navy);
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      letter-spacing: -.035em;
+    }
+
+    h2 {
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      letter-spacing: -.018em;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+    }
+
+    p {
+      color: var(--secondary-text);
+    }
+
+    .container {
+      width: min(100% - 32px, 1180px);
+      margin: 0 auto;
+      padding: 34px 0 56px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      overflow-wrap: anywhere;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      max-width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .86rem;
+      line-height: 1.5;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      min-width: 100px;
+      overflow-wrap: anywhere;
+    }
+
+    th {
+      background: #eaf1fa;
+      color: var(--navy);
+      font-weight: 750;
+    }
+
+    td {
+      color: var(--secondary-text);
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr:hover {
+      background: #f5f9ff;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+      text-decoration: none;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    @media (min-width:620px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+
+    }
+
+    @media (min-width:1050px) {
+      .header-inner {
+        flex-wrap: nowrap;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .container {
+        padding-top: 44px;
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+    
+    .member-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 14px;
+    }
+
+    .member-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .member-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .member-role {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 12px;
+    }
+.member-card[data-member="bao"] {
+  border-top-color: #2563eb;
+}
+.member-card[data-member="bao"] .member-role {
+  color: #1d4ed8;
+  background: #dbeafe;
+  border-color: #93c5fd;
+}
+
+.member-card[data-member="minh"] {
+  border-top-color: #7c3aed;
+}
+.member-card[data-member="minh"] .member-role {
+  color: #5b21b6;
+  background: #ede9fe;
+  border-color: #ddd6fe;
+}
+
+.member-card[data-member="tin"] {
+  border-top-color: #e11d48;
+}
+.member-card[data-member="tin"] .member-role {
+  color: #be123c;
+  background: #ffe4e6;
+  border-color: #fecdd3;
+}
+
+.member-card[data-member="an"] {
+  border-top-color: #d97706;
+}
+.member-card[data-member="an"] .member-role {
+  color: #b45309;
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.member-card[data-member="manh"] {
+  border-top-color: #059669;
+}
+.member-card[data-member="manh"] .member-role {
+  color: #047857;
+  background: #d1fae5;
+  border-color: #a7f3d0;
+}
+
+/* Màu nút tab khi đang chọn (.active) theo từng thành viên */
+.member-btn[data-target-member="bao"].active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+.member-btn[data-target-member="minh"].active {
+  background: #7c3aed;
+  border-color: #7c3aed;
+  color: #fff;
+}
+.member-btn[data-target-member="tin"].active {
+  background: #e11d48;
+  border-color: #e11d48;
+  color: #fff;
+}
+.member-btn[data-target-member="an"].active {
+  background: #d97706;
+  border-color: #d97706;
+  color: #fff;
+}
+.member-btn[data-target-member="manh"].active {
+  background: #059669;
+  border-color: #059669;
+  color: #fff;
+}
+    .matrix-title {
+      font-size: 1rem;
+      font-weight: 750;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .table {
+      min-width: 720px;
+    }
+
+    .table ul {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 5px;
+    }
+
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 6px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .member-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--navy);
+      font-size: 0.9rem;
+      font-weight: 700;
+      transition: background .15s ease, color .15s ease, border-color .15s ease;
+    }
+
+    .member-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .member-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 760px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .summary-item {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+.summary-item:nth-child(1) {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+    }
+
+    .summary-item:nth-child(2) {
+      background: var(--violet-soft);
+      border-color: var(--violet-border);
+      border-left: 4px solid var(--violet);
+    }
+
+    .summary-item:nth-child(3) {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      border-left: 4px solid var(--teal);
+    }
+
+    .summary-item:nth-child(4) {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      border-left: 4px solid var(--amber);
+    }
+    .year-pill {
+      display: inline-block;
+      background: #eaf2ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .year-pill.year-1 {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .year-pill.year-2 {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border-color: #bfdbfe;
+    }
+
+    .year-pill.year-3 {
+      background: #f5f3ff;
+      color: #6d28d9;
+      border-color: #ddd6fe;
+    }
+
+    .year-pill.year-4 {
+      background: #fffbeb;
+      color: #b45309;
+      border-color: #fde68a;
+    }
+    /* Tối ưu khi nhúng vào Google Sites (dùng thanh điều hướng riêng của Google Sites) */
+    body {
+      background: transparent;
+      min-height: auto;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      padding: 12px 4px 28px;
+    }/* === TIMELINE LỘ TRÌNH 4 NĂM === */
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      padding-left: 28px;
+      margin-top: 4px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 16px;
+      bottom: 16px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), #bfdbfe);
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      /* 10px (tâm line) - 28px (padding-left của .timeline) = -18px */
+      left: -18px;
+      top: 22px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 0 3px #dbeafe;
+      transform: translateX(-50%);
+    }
+
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 820px) {
+      .timeline-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .timeline-col {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      min-width: 0;
+    }
+
+    .timeline-col-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    
+    .timeline-col:nth-child(1) {
+      border-top: 3px solid var(--primary);
+      background: linear-gradient(180deg, #f8fbff 0%, var(--surface) 42%);
+    }
+
+    .timeline-col:nth-child(2) {
+      border-top: 3px solid var(--teal);
+      background: linear-gradient(180deg, var(--teal-soft) 0%, var(--surface) 42%);
+    }
+
+    .timeline-col:nth-child(2) .timeline-col-title {
+      color: #0f766e;
+    }
+
+    .timeline-col:nth-child(3) {
+      border-top: 3px solid var(--amber);
+      background: linear-gradient(180deg, var(--amber-soft) 0%, var(--surface) 42%);
+    }
+
+    .timeline-col:nth-child(3) .timeline-col-title {
+      color: #b45309;
+    }
+
+    .timeline-col ul {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: var(--secondary-text);
+      line-height: 1.55;
+    }
+
+    .timeline-col li {
+      overflow-wrap: anywhere;
+    }/* Thêm vào trong <style> */
+.page-header-nv {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.page-eyebrow-nv {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0f766e;
+  background: var(--teal-soft);
+  border: 1px solid var(--teal-border);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.page-header-nv h1 {
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  color: var(--navy);
+  margin: 0;
+}
+  </style>
+</head>
+
+<body>
+  <main class="container" id="main">
+    <div data-page="lo-trinh" data-title="Lộ trình học tập 4 năm">
+      <header class="page-header-nv">
+  <span class="page-eyebrow-nv">Nhiệm vụ 02</span>
+  <h1>Lộ trình học tập 4 năm</h1>
+</header>
+      <div class="selector-bar" role="tablist" aria-label="Chọn thành viên xem lộ trình">
+        <button type="button" class="member-btn active" role="tab" aria-selected="true" data-target-member="bao">1.
+          Lưu Quốc Bảo</button>
+        <button type="button" class="member-btn" role="tab" aria-selected="false" data-target-member="minh">2.
+          Vũ Bình Minh</button>
+        <button type="button" class="member-btn" role="tab" aria-selected="false" data-target-member="tin">3. Lê
+          Trung Tín</button>
+          <button type="button" class="member-btn" role="tab" aria-selected="false" data-target-member="an">4.
+          Nguyễn Thiên An</button>
+        <button type="button" class="member-btn" role="tab" aria-selected="false" data-target-member="manh">5. Phạm
+          Duy Mạnh</button>
+      </div>
+      <div class="member-list">
+
+        <!-- 1. LƯU QUỐC BẢO -->
+        <article class="member-card" data-member="bao">
+          <div class="member-header">
+            <h2 class="member-name">Lưu Quốc Bảo</h2>
+            <span class="member-role">Phát triển phần mềm (Front-End / Back-End / Hệ thống)</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Nền tảng Toán CC1, Nhập môn/Kỹ thuật lập trình, UI/UX; Tiếng Anh từ mức ~4.0; hòa nhập CLB SmartThings và
+              rút kinh nghiệm từ Hackathon 11/2026.
+            </div>
+            <div class="summary-item">
+              <strong>Học thuật</strong>
+              GPA &gt;= 3.60 (săn Học bổng; mục tiêu tốt nghiệp Giỏi/Xuất sắc GPA &gt;= 3.6).
+            </div>
+            <div class="summary-item">
+              <strong>Ngoại ngữ</strong>
+              Tiếng Anh 5.0+ (Năm 1) → IELTS 6.0 (Năm 2) → IELTS 6.5–7.0 (Năm 3) → IELTS 7.0 &amp; HSK 1–2 (hè Năm 2) →
+              HSK 3 (đầu HK7 Năm 4).
+            </div>
+            <div class="summary-item">
+              <strong>Cuộc thi &amp; CLB</strong>
+              Hackathon 2027 (Chung kết / Top 5), Hackathon 2028 (đạt giải); phát triển từ thành viên lên Core (Năm 2),
+              Senior CLB SmartThings (Năm 3) và bàn giao (Năm 4).
+            </div>
+          </div>
+          <h3 class="matrix-title">Lộ trình 4 năm</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-1">Năm 1</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Nắm vững Toán CC1, Nhập môn LT, Kỹ thuật LT, Thiết kế UI/UX.</li>
+                    <li>Học sớm OOP và tự làm 2 sản phẩm Web riêng.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Kéo Tiếng Anh 4.0 → 5.0+.</li>
+                    <li>Hòa nhập CLB SmartThings, mổ xẻ bài học từ Hackathon 11/2026.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>GPA &gt;= 3.60 (săn Học bổng).</li>
+                    <li>Hoàn thành 50 bài thuật toán &amp; 2 sản phẩm Web riêng.</li>
+                    <li>Tiếng Anh 5.0+.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-2">Năm 2</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Chinh phục CTDL&amp;GT, CSDL, Mạng MT, OOP, Front-End.</li>
+                    <li>Học vượt Back-End &amp; tự bù kiến thức Hệ điều hành.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>IELTS chạm 6.0 → bắt đầu học HSK 1–2 dịp hè.</li>
+                    <li>Thi Hackathon 2027 &amp; lên Core CLB SmartThings.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Chung kết / Top 5 Hackathon 2027.</li>
+                    <li>Hoàn thành đợt Kiến tập doanh nghiệp.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-3">Năm 3</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Đi sâu Back-End, PTTK Hệ thống, cụm môn Python, Mobile/Web.</li>
+                    <li>Rèn tư duy hệ thống chịu tải &amp; học Rust.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi lấy chứng chỉ IELTS 7.0 vào Hè 2029.</li>
+                    <li>Thi Hackathon 2028 &amp; lên Senior CLB SmartThings.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Có bằng IELTS 6.5–7.0.</li>
+                    <li>Đạt giải Hackathon 2028.</li>
+                    <li>Giữ vai trò Senior CLB SmartThings.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-4">Năm 4</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Hoàn tất cụm môn Kỹ nghệ phần mềm (HK7).</li>
+                    <li>Thực tập doanh nghiệp (6hs) &amp; Khóa luận tốt nghiệp (8hs).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi lấy bằng HSK 3 đầu HK7.</li>
+                    <li>Rèn tác phong làm việc chuyên nghiệp &amp; bàn giao CLB.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Tốt nghiệp Giỏi/Xuất sắc (GPA &gt;= 3.6).</li>
+                    <li>Đủ IELTS 7.0 + HSK 3 + Offer việc làm.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. VŨ BÌNH MINH -->
+        <article class="member-card" data-member="minh" hidden="">
+          <div class="member-header">
+            <h2 class="member-name">Vũ Bình Minh</h2>
+            <span class="member-role">AI Application Developer (Python → ML, Deep Learning/PyTorch, RAG &amp; AI
+              Agents)</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Mới nắm Python cơ bản; ưu tiên xây nền lập trình, tư duy giải quyết vấn đề, dữ liệu và tiếng Anh kỹ thuật
+              trước khi đi sâu ML/DL/AI Agents.
+            </div>
+            <div class="summary-item">
+              <strong>Năng lực đầu ra (2030)</strong>
+              Tự viết/đọc/sửa/bảo trì Python, Git, SQL, API, DB; xử lý dữ liệu &amp; mô hình ML/DL phù hợp; tích hợp
+              LLM, RAG, AI Agents vào ứng dụng hoàn chỉnh; ứng tuyển Junior Python Developer / AI Application Developer
+              / phần mềm tích hợp AI.
+            </div>
+            <div class="summary-item">
+              <strong>Hồ sơ ứng tuyển</strong>
+              3–4 dự án tốt trên GitHub, 1 sản phẩm AI hoàn chỉnh và đồ án tốt nghiệp có thể demo.
+            </div>
+            <div class="summary-item">
+              <strong>Ngân sách chứng chỉ AI dự kiến</strong>
+              Phương án cốt lõi 5,86–7,15 triệu đồng (dự phòng 10%: ~6,5–7,9 triệu đồng); Có thêm AI-103: 10,20–11,48
+              triệu đồng (dự phòng 10%: ~11,2–12,7 triệu đồng) theo tỷ giá tham khảo 26.280 VND/USD ngày 06/12/2026.
+            </div>
+          </div>
+          <h3 class="matrix-title">Lộ trình 4 năm</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-1">Năm 1</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Python nền tảng (kiểu dữ liệu, điều kiện, vòng lặp, hàm, cấu trúc dữ liệu cơ bản, file, try/except, module, OOP nhập môn).</li>
+                    <li>Git/GitHub, terminal, môi trường ảo, pip; SQL &amp; SQLite (SELECT, WHERE, JOIN, GROUP BY); đại số/hàm số/vector-ma trận/xác suất-thống kê; NumPy/Pandas nhập môn.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Mỗi tuần đọc tài liệu tiếng Anh ngắn, ghi từ vựng kỹ thuật.</li>
+                    <li>Chứng nhận đề xuất (0đ): Kaggle Learn – Python, Pandas, Intro to SQL (completion certificate).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Dự án 1: Ứng dụng quản lý cá nhân (SQLite, CLI/Tkinter).</li>
+                    <li>Dự án 2: Phân tích dữ liệu công khai (Pandas, 3–5 biểu đồ &amp; nhận xét).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-2">Năm 2</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Củng cố OOP, chia lớp/module, logging, xử lý lỗi, CTDL&amp;GT cơ bản.</li>
+                    <li>NumPy/Pandas (làm sạch dữ liệu, EDA, trực quan hóa); toán cho AI; ML (regression, classification, clustering, scikit-learn, train/test, MAE/RMSE, accuracy/precision/recall/F1, confusion matrix, data leakage).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Duy trì đọc tài liệu kỹ thuật tiếng Anh.</li>
+                    <li>Khóa học/chứng chỉ: Machine Learning Specialization (DeepLearning.AI/Stanford trên Coursera) — 2–3 tháng (~98–147 USD ≈ 2,58–3,86 triệu đồng).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Dự án ML đầu-cuối (dự đoán giá nhà / dự báo nhu cầu / phân loại phản hồi) có đánh giá &gt;= 2 mô hình và API/giao diện demo tái lập được.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-3">Năm 3</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>PyTorch (tensor, forward, loss, optimizer, backprop, overfitting, dataloader, train/eval, checkpoint).</li>
+                    <li>Chọn 1 nhánh chuyên sâu (CV hoặc NLP/LLM); FastAPI, JSON, validation, Docker, env, logging, test, secrets; RAG (chunking, embeddings, vector search, dẫn nguồn &amp; chống bịa thông tin).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Chứng chỉ năm 3: Không bắt buộc chứng chỉ trả phí (0đ thi); ưu tiên sản phẩm &amp; thực hành PyTorch.</li>
+                    <li>Cuối năm 3 bắt đầu ôn NCA-GENL để thi ở Năm 4.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Dự án Trợ lý AI hỏi đáp trên tài liệu PDF (30–50 câu hỏi kiểm thử, đo độ trễ/chi phí, có README, sơ đồ kiến trúc &amp; video demo).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-4">Năm 4</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Triển khai hệ thống (auth/RBAC, xử lý lỗi, Docker, Linux, chọn Azure hoặc AWS); AI Agents (tool/function calling, giới hạn quyền, xác nhận thao tác, log).</li>
+                    <li>Unit/API/integration test, bảo mật (không lộ API key, đánh giá hallucination &amp; prompt injection); thực tập/làm nhóm, CV 1 trang, ghim 3 dự án GitHub, luyện phỏng vấn.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Chứng chỉ ưu tiên: NVIDIA NCA-GENL (125 USD ≈ 3,29 triệu đồng, hiệu lực 2 năm).</li>
+                    <li>Tùy chọn: Microsoft AI-103 (165 USD ≈ 4,34 triệu đồng) nếu dự án/thực tập dùng Azure.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Dự án tốt nghiệp / hồ sơ: Nền tảng Trợ lý AI có RAG &amp; Agent (&gt;= 50 câu hỏi đánh giá, bảng chất lượng/độ trễ/chi phí, triển khai trực tuyến &amp; video demo).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. LÊ TRUNG TÍN -->
+        <article class="member-card" data-member="tin" hidden="">
+          <div class="member-header">
+            <h2 class="member-name">Lê Trung Tín</h2>
+            <span class="member-role">Công nghệ thông tin — Phát triển phần mềm, Ứng dụng AI &amp; Sản phẩm thực
+              tế</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Sinh viên năm nhất, đang học Python cơ bản và IELTS 3.5; từng tiếp cận Arduino, website và dự án Hackathon
+              Lá Chắn Số – Endeavor.
+            </div>
+            <div class="summary-item">
+              <strong>Ngoại ngữ &amp; Quốc tế</strong>
+              IELTS 4.5 (Năm 1) → 5.5–6.0 (Năm 2) → đạt IELTS 6.5 trước/khi bắt đầu Năm 3; trao đổi sinh viên tại Trung
+              Quốc (Năm 3) &amp; tiếng Trung giao tiếp khi phù hợp.
+            </div>
+            <div class="summary-item">
+              <strong>Cuộc thi &amp; Sản phẩm</strong>
+              Tham gia và phấn đấu đạt giải Hackathon (Năm 3); phát triển dự án trọng tâm Endeavor 2.0 và các sản phẩm
+              thực tế.
+            </div>
+            <div class="summary-item">
+              <strong>Học thuật &amp; Nghề nghiệp</strong>
+              Phấn đấu GPA từ 3.2/4.0 (Năm 1); hoàn thành thực tập, đồ án tốt nghiệp, CV/GitHub/portfolio và ứng tuyển
+              vị trí phù hợp (Năm 4).
+            </div>
+          </div>
+          <h3 class="matrix-title">Lộ trình 4 năm</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-1">Năm 1</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>HK1: Python cơ bản, thuật toán/lưu đồ/chia nhỏ bài toán, Giải tích/logic/toán rời rạc, VS Code, Git/GitHub.</li>
+                    <li>HK2: OOP, module, xử lý tệp; HTML/CSS/JS cơ bản, SQL/MySQL; TCP/IP/DNS/HTTP, CCNA, API, nguyên lý AI; làm việc nhóm GitHub.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Củng cố ngữ pháp, từ vựng, phát âm và 4 kỹ năng tiếng Anh; hướng tới IELTS ~4.5.</li>
+                    <li>Tham gia Hackathon để học hỏi.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>3 dự án nhỏ: quản lý sinh viên (Python), website cá nhân, quản lý chi tiêu (tùy chọn cải tiến Arduino / chức năng Endeavor).</li>
+                    <li>IELTS ~4.5, GPA phấn đấu &gt;= 3.2/4.0.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-2">Năm 2</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>HK1: CTDL&amp;GT, OOP, JS/React cơ bản, UI/UX; Python với FastAPI/Django, REST API, JSON, SQL/PostgreSQL; xác thực, phân quyền, bảo mật.</li>
+                    <li>HK2: ML cơ bản, tích hợp AI qua API; Linux, Docker, hosting, kiểm thử, CI/CD cơ bản; phân tích người dùng &amp; tài liệu.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Đạt IELTS 5.5–6.0, hướng tới 6.5 trước đầu Năm 3; học tiếng Trung cơ bản nếu phù hợp.</li>
+                    <li>Tìm hiểu chương trình trao đổi Trung Quốc; xây dựng đội thi Hackathon.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Dự án trọng tâm Endeavor 2.0 (phòng chống lừa đảo: web → API backend → DB → AI).</li>
+                    <li>2 dự án demo được (&gt;= 1 triển khai); chuẩn bị CV, bảng điểm, hồ sơ trao đổi.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-3">Năm 3</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Chọn hướng chính (Backend hoặc AI ứng dụng); tìm hiểu LLM, RAG, AI Agent, cloud, CI/CD, thiết kế hệ thống &amp; bảo mật ứng dụng.</li>
+                    <li>Tìm cơ hội thực tập sớm nếu lịch học và trao đổi cho phép.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Đạt chứng chỉ IELTS 6.5; luyện phỏng vấn, giấy tờ, tín chỉ &amp; tiếng Trung giao tiếp cho kỳ trao đổi Trung Quốc.</li>
+                    <li>Thi Hackathon mục tiêu đạt giải (mô hình đội 5 người tham khảo).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Đạt IELTS 6.5 &amp; ứng tuyển/hoàn thành trao đổi tại Trung Quốc.</li>
+                    <li>1 sản phẩm nổi bật có README, demo &amp; minh chứng đóng góp cá nhân.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-4">Năm 4</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>HK1: Chọn vị trí Backend / Full-stack / AI Application Developer; luyện phỏng vấn kỹ thuật, thuật toán, SQL, API, trình bày dự án; xác định đề tài đồ án.</li>
+                    <li>HK2: Hoàn thành thực tập &amp; đồ án (kiểm thử, tài liệu, demo, bảo vệ); ứng tuyển fresher/junior.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Duy trì tiếng Anh chuyên ngành, cập nhật kỹ thuật có chọn lọc và chuẩn bị kế hoạch sau tốt nghiệp.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Hoàn thành yêu cầu tốt nghiệp &amp; trải nghiệm thực tập/dự án thực tế.</li>
+                    <li>CV tiếng Việt/Anh, GitHub, portfolio với 2–3 dự án tiêu biểu.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+<!-- 4. NGUYỄN THIÊN AN -->
+        <article class="member-card" data-member="an" hidden="">
+          <div class="member-header">
+            <h2 class="member-name">Nguyễn Thiên An</h2>
+            <span class="member-role">Backend Developer (Hệ thống phân tán &amp; Tích hợp AI — System &amp; AI-Integrated
+              Backend Engineer)</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Phát triển theo mô hình "T-Shaped Evolution" qua 4 phiên bản nâng cấp hệ thống (v1.0 → v4.0), hoạt động
+              trọng điểm tại CLB SmartThings, Đồng Nai &amp; khu vực phía Nam.
+            </div>
+            <div class="summary-item">
+              <strong>Học thuật &amp; Kinh nghiệm</strong>
+              GPA &gt;= 8.0 / 10 xuyên suốt 4 năm (đủ điều kiện xét học bổng, NCKH Euréka); tích lũy 6–12 tháng kinh
+              nghiệm thực chiến tại doanh nghiệp vào Năm 4.
+            </div>
+            <div class="summary-item">
+              <strong>Ngoại ngữ</strong>
+              Chứng chỉ IELTS &gt;= 6.0 vào cuối Năm 2 để đọc tài liệu gốc (AWS, RFC) và làm việc trong môi trường quốc
+              tế.
+            </div>
+            <div class="summary-item">
+              <strong>Chứng chỉ chuyên môn</strong>
+              PCAP (Python) &amp; AWS Solutions Architect – Associate (AWS SAA-C03) trong Năm 3.
+            </div>
+          </div>
+          <h3 class="matrix-title">Lộ trình 4 năm</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-1">Năm 1</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Chọn Python làm ngôn ngữ chủ lực (thuật toán, IoT, PCAP); làm quen Node.js (bất đồng bộ).</li>
+                    <li>Giải tối thiểu 80+ bài thuật toán (LeetCode / Codeforces) về cấu trúc dữ liệu cơ bản.</li>
+                    <li>Thành thạo SQL thuần, thiết kế &gt;= 1 Database chuẩn 3NF (8–10 bảng) và xây dựng API nhận dữ liệu cảm biến.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Gia nhập thành viên chính thức CLB SmartThings.</li>
+                    <li>Cọ xát thực tế tại Hackathon Đoàn TP. Đồng Nai và Vòng loại ICPC cấp trường.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Smart Sensor Collector (v1.0): Hệ thống Python/Node.js + SQL (3NF) thu thập dữ liệu cảm biến.</li>
+                    <li>Hoàn thành 80+ bài thuật toán &amp; GPA &gt;= 8.0/10.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-2">Năm 2</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Áp dụng nguyên lý SOLID &amp; Design Patterns.</li>
+                    <li>Xây dựng hệ thống RESTful API (15–20 endpoints) tích hợp xác thực/phân quyền JWT &amp; RBAC.</li>
+                    <li>Làm chủ Indexing, Transaction, ACID; tích hợp Redis (Caching), RabbitMQ/Kafka và Docker (ép độ trễ API dưới 50ms).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi đạt chứng chỉ IELTS &gt;= 6.0 (cuối Năm 2).</li>
+                    <li>Tham chiến ICPC Khu vực/Quốc gia, AI Discovery Hackathon &amp; Hội thi Sáng tạo Kỹ thuật Đồng Nai.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>SmartThings Core Platform (v2.0): Nền tảng RESTful API hoàn chỉnh (độ trễ dưới 50ms, đóng gói Docker).</li>
+                    <li>Dùng làm sản phẩm Báo cáo Kiến tập &amp; thi Sáng tạo Kỹ thuật.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-3">Năm 3</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Chuyển dịch từ Monolith sang kiến trúc Microservices (3–4 services giao tiếp qua gRPC, quản lý bằng API Gateway, bảo vệ bằng Rate Limiting).</li>
+                    <li>Thiết lập quy trình kiểm thử &amp; triển khai tự động CI/CD qua GitHub Actions.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi đỗ chứng chỉ PCAP (Python) &amp; AWS Solutions Architect – Associate (SAA-C03).</li>
+                    <li>Tham dự giải thưởng NCKH Sinh viên Euréka.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Distributed Smart Cloud (v3.0): Hệ thống Microservices deploy thực tế lên AWS.</li>
+                    <li>Hoàn thiện 3–4 dự án Backend trên CV (kèm link deploy &amp; API docs) để săn Intern.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-4">Năm 4</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Tự cấu hình &amp; vận hành 1 Server Production trên VPS/AWS từ đầu (Nginx Reverse Proxy, SSL, Firewall, Docker, Monitoring/Logging).</li>
+                    <li>Nghiên cứu và tích hợp AI Agent / RAG vào hệ thống Backend.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Tích lũy 6–12 tháng kinh nghiệm làm việc thực tế (Intern / Fresher Backend) tại doanh nghiệp.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>AI-Powered Smart Ecosystem (v4.0): Hệ thống Production tích hợp AI Agent / RAG.</li>
+                    <li>Hoàn thành Khóa luận tốt nghiệp &amp; cán mốc Junior Backend Developer.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <!-- 5. PHẠM DUY MẠNH -->
+        <article class="member-card" data-member="manh" hidden="">
+          <div class="member-header">
+            <h2 class="member-name">Phạm Duy Mạnh</h2>
+            <span class="member-role">Backend Developer (Backend + IoT, Microservices, AI Agent / RAG)</span>
+          </div>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <strong>Điểm xuất phát &amp; Bối cảnh</strong>
+              Xây dựng nền tảng lập trình Backend, thuật toán, cơ sở dữ liệu quan hệ và kết nối dữ liệu cảm biến/IoT từ
+              Năm 1.
+            </div>
+            <div class="summary-item">
+              <strong>GPA mục tiêu</strong>
+              Tối thiểu 8.5 / 10.
+            </div>
+            <div class="summary-item">
+              <strong>Ngoại ngữ</strong>
+              Chứng chỉ IELTS ít nhất 6.0.
+            </div>
+            <div class="summary-item">
+              <strong>Chứng chỉ kỹ thuật</strong>
+              AWS Solutions Architect – Associate, PCAP (Certified Associate in Python Programming).
+            </div>
+          </div>
+          <h3 class="matrix-title">Lộ trình 4 năm</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-1">Năm 1</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Chọn Python, Node.js làm ngôn ngữ Backend chủ lực.</li>
+                    <li>Giải &gt; 80 bài thuật toán (LeetCode / Codeforces).</li>
+                    <li>Thiết kế &gt;= 1 Database chuẩn 3NF (8–10 bảng) &amp; thành thạo SQL.</li>
+                    <li>Xây dựng 1 API Backend đầu tiên nhận dữ liệu cảm biến.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Gia nhập chính thức CLB SmartThings.</li>
+                    <li>Tham dự thi Hackathon Đoàn TP. Đồng Nai.</li>
+                    <li>Thi vòng loại ICP cấp trường.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Database 3NF (8–10 bảng) &amp; API Backend nhận dữ liệu cảm biến đầu tiên.</li>
+                    <li>&gt; 80 bài thuật toán hoàn thành.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-2">Năm 2</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Nắm vững Indexing, Transaction, ACID trong SQL.</li>
+                    <li>Xây dựng 1 hệ thống RESTful API (15–20 endpoints) có phân quyền JWT / RBAC.</li>
+                    <li>Áp dụng SOLID, Design Patterns.</li>
+                    <li>Tích hợp Redis (Caching), RabbitMQ/Kafka và Docker (tối ưu API phản hồi &lt; 50ms).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi đạt chứng chỉ IELTS &gt;= 6.0.</li>
+                    <li>Thi ICP Quốc gia / Khu vực.</li>
+                    <li>Tham gia AI Discovery Hackathon &amp; Sáng tạo Kỹ thuật Đồng Nai.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Hệ thống RESTful API hoàn chỉnh (15–20 endpoints, độ trễ &lt; 50ms).</li>
+                    <li>Dùng sản phẩm Backend + IoT để báo cáo Kiến tập.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-3">Năm 3</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Thiết kế kiến trúc Microservices (3–4 services, gRPC, API Gateway, Rate Limiting).</li>
+                    <li>Thiết lập quy trình CI/CD tự động (GitHub Actions).</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Thi chứng chỉ ngôn ngữ PCAP (Python).</li>
+                    <li>Thi đỗ chứng chỉ cloud AWS Solutions Architect – Associate.</li>
+                    <li>Tham gia NCKH Euréka.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Hoàn thiện 3–4 dự án Backend có link deploy thực tế trên CV.</li>
+                    <li>Sẵn sàng ứng tuyển vị trí Intern Backend.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-head">
+                <span class="year-pill year-4">Năm 4</span>
+              </div>
+              <div class="timeline-grid">
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chuyên môn &amp; Kỹ năng cốt lõi</div>
+                  <ul>
+                    <li>Tự cấu hình &amp; vận hành 1 server trên VPS/Cloud (Nginx, SSL, Docker, Firewall, Monitoring).</li>
+                    <li>Tích hợp AI Agent / RAG vào hệ thống Backend.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Chứng chỉ &amp; Hoạt động</div>
+                  <ul>
+                    <li>Tích lũy 6–12 tháng kinh nghiệm làm việc thực tế tại doanh nghiệp.</li>
+                  </ul>
+                </div>
+                <div class="timeline-col">
+                  <div class="timeline-col-title">Sản phẩm / Mốc kiểm tra</div>
+                  <ul>
+                    <li>Hệ thống vận hành thực tế trên VPS/Cloud có AI Agent / RAG.</li>
+                    <li>6–12 tháng kinh nghiệm doanh nghiệp thực tế.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </main>
+  <script>
+    'use strict';
+    (function () {
+      const MEMBER_ORDER = ['bao', 'minh', 'tin', 'an', 'manh'];
+      const buttons = Array.from(document.querySelectorAll('.member-btn'));
+      const cards = Array.from(document.querySelectorAll('.member-card[data-member]'));
+      if (!buttons.length || !cards.length) return;
+
+      const listContainer = cards[0].parentElement;
+      if (listContainer) {
+        MEMBER_ORDER.forEach((key) => {
+          const matchedCard = cards.find((card) => card.dataset.member === key);
+          if (matchedCard) listContainer.appendChild(matchedCard);
+        });
+      }
+
+      function selectMember(memberKey) {
+        const validKey = MEMBER_ORDER.includes(memberKey) ? memberKey : MEMBER_ORDER[0];
+        buttons.forEach((btn) => {
+          const isSelected = btn.dataset.targetMember === validKey;
+          btn.classList.toggle('active', isSelected);
+          btn.setAttribute('aria-selected', String(isSelected));
+        });
+
+        cards.forEach((card) => {
+          card.hidden = card.dataset.member !== validKey;
+        });
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectMember(btn.dataset.targetMember);
+        });
+      });
+
+      selectMember(MEMBER_ORDER[0]);
+    })();
+
+  </script>
+</body>
+
+</html>
