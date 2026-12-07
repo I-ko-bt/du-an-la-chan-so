@@ -1,8 +1,0 @@
-.env
-node_modules/
-data/.secret-key
-data/.staff-password
-data/*.lcsdb
-data/*.lcsdb.tmp
-data/evidence/
-data/.staff-password-applied
